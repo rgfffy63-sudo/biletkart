@@ -398,7 +398,7 @@ let PROVIDERS = {
   deepseek: { title: "DeepSeek", model: "deepseek-chat", vision: false },
   openai: { title: "OpenAI", model: "gpt-4o-mini", vision: true },
   anthropic: { title: "Claude (Anthropic)", model: "claude-haiku-5-5", vision: true },
-  gemini: { title: "Google Gemini", model: "gemini-2.5-flash", vision: true },
+  gemini: { title: "Google Gemini", model: "gemini-3.5-flash-lite", vision: true },
   openrouter: { title: "OpenRouter (любые модели одним ключом)", model: "deepseek/deepseek-chat", vision: false },
   groq: { title: "Groq", model: "llama-3.3-70b-versatile", vision: false },
   mistral: { title: "Mistral", model: "mistral-small-latest", vision: false },
@@ -410,7 +410,18 @@ function deckList() { const ids = S.meta.order.filter(id => S.decks[id]); Object
 function deckMaterials(deck) { return Object.values(S.materials).filter(m => m.deckId === deck.id).sort((a, b) => a.addedAt - b.addedAt); }
 function chunkById(cid) { const [mid, n] = String(cid).split(":"); const m = S.materials[mid]; if (!m) return null; const c = m.chunks[+n]; return c == null ? null : { mat: m, n: +n, text: c }; }
 function isPro() { return STANDALONE || !!(ACC && ACC.user && ACC.user.plan === "pro"); }
-function serverAi() { return !STANDALONE && !!(AICFG.useServer && isPro() && ACC && ACC.user && ACC.user.server_ai); }
+const SERVER_CFG = {};
+function testMode() { return !STANDALONE && !!SERVER_CFG.test_mode; }
+function serverAi() { return !STANDALONE && !!(AICFG.useServer && (testMode() || (isPro() && ACC && ACC.user && ACC.user.server_ai))); }
+/* Достаём API-ключ из текста файла (.txt, .env, .json) и угадываем провайдера по виду ключа */
+function parseKeyFile(text) {
+  text = String(text || "");
+  const pats = [[/AIza[0-9A-Za-z_\-]{30,}/, "gemini"], [/sk-ant-[A-Za-z0-9_\-]{20,}/, "anthropic"], [/sk-or-[A-Za-z0-9_\-]{20,}/, "openrouter"], [/gsk_[A-Za-z0-9]{20,}/, "groq"]];
+  for (const [re, prov] of pats) { const m = text.match(re); if (m) return { key: m[0], provider: prov }; }
+  const m = text.match(/sk-[A-Za-z0-9_\-]{16,}/); if (m) return { key: m[0], provider: null };
+  const line = (text.split(/\r?\n/).map(x => x.trim()).find(x => x && !x.startsWith("#")) || "").replace(/^[A-Za-z_]+\s*[=:]\s*/, "").replace(/^["']|["',]+$/g, "");
+  return /^[\w.\-]{16,}$/.test(line) ? { key: line, provider: null } : null;
+}
 function aiOn() { return serverAi() || !!(AICFG.provider && (AICFG.provider === "custom" ? AICFG.base_url : AICFG.key)); }
 function visionOn() { if (serverAi()) return true; const p = PROVIDERS[AICFG.provider]; return !!(p && (p.vision || AICFG.provider === "custom" || AICFG.provider === "openrouter")); }
 
@@ -688,7 +699,7 @@ async function directAI(c, prompt, images, maxTokens, signal) {
     body = { model, max_tokens: maxTokens, messages: [{ role: "user", content }] };
   }
   let r;
-  try { r = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal }); }
+  try { r = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal: signal || (window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(90000) : undefined) }); }
   catch (e) { if (e && e.name === "AbortError") throw { code: "cancelled" }; throw { code: "provider_unreachable", message: "Не достучался до провайдера. Проверь интернет. Если это локальная модель (Ollama), разреши в ней доступ с этой страницы (OLLAMA_ORIGINS=*)" }; }
   let j = {}; try { j = await r.json(); } catch (e) { }
   if (!r.ok) {
@@ -717,9 +728,16 @@ async function ai(prompt, o = {}) {
 }
 function openAiSetup() {
   openModal(`<div class="modal-h"><div><div class="eyebrow m">нейросеть</div><h2>Подключи свою нейросеть</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
-    <p>Карточки, проверку ответов и объяснения делает нейросеть, которую ты выберешь: DeepSeek, ChatGPT, Claude, Gemini и другие. Нужен только API-ключ из личного кабинета провайдера. Это бесплатно в любом тарифе.</p>
-    <p class="note">Ключ хранится только на этом устройстве. Сервер БилетКарт передаёт запрос провайдеру и не сохраняет ключ.</p>
-    <div class="modal-f"><button class="btn ghost" data-act="close">Позже</button><button class="btn pri" data-act="goto-ai">Открыть настройки</button></div>`);
+    <p>Карточки, проверку ответов и объяснения делает нейросеть, которую ты выберешь: Gemini, DeepSeek, ChatGPT, Claude и другие. Нужен только API-ключ из личного кабинета провайдера. Это бесплатно в любом тарифе.</p>
+    <p class="note">Ключ хранится только на этом устройстве. Если ключ лежит в файле, загрузи его кнопкой ниже: Gemini подключится сразу.</p>
+    <div class="modal-f"><button class="btn ghost" data-act="close">Позже</button><label class="btn" for="keyFile2" style="margin-left:auto">Ключ из файла</label><input type="file" id="keyFile2" data-keyfile accept=".txt,.env,.json,.key,text/plain,application/json" hidden><button class="btn pri" data-act="goto-ai">Открыть настройки</button></div>`);
+}
+async function loadKeyFromFile(file) {
+  let r = null; try { r = parseKeyFile(await file.text()); } catch (e) { }
+  if (!r) { toast("В файле не нашёл ключ. Нужна одна строка с ключом (для Gemini он начинается с AIza)", "err"); return false; }
+  AICFG = Object.assign({}, AICFG, { key: r.key, provider: r.provider || AICFG.provider, model: r.provider ? "" : AICFG.model, useServer: false });
+  LS.set("bk:ai", AICFG); AIDRAFT = null; updateSide(); closeModal();
+  toast(`Ключ загружен из файла: ${(PROVIDERS[AICFG.provider] || {}).title || AICFG.provider}`, "ai"); return true;
 }
 function needPro(what) {
   openModal(`<div class="modal-h"><div><div class="eyebrow" style="color:var(--yellow)">БилетКарт Pro</div><h2>${esc(what)} — в Pro</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
@@ -1065,9 +1083,9 @@ function vDeck() {
     body = `<label class="drop" id="drop" for="fileIn">
         <input type="file" id="fileIn" multiple accept=".pdf,.docx,.txt,.md,.markdown,image/png,image/jpeg,image/webp" hidden>
         <b>Перетащи файлы сюда или нажми, чтобы выбрать</b><br>
-        <span class="mono" style="font-size:12px">PDF · DOCX · TXT · MD · фото конспекта (распознаёт ИИ)</span>
+        <span class="mono" style="font-size:12px">PDF · DOCX · TXT · MD · фото конспекта (распознаёт ИИ) · или «Из MCP»</span>
       </label>
-      <div class="row" style="margin:12px 0 18px"><button class="btn" data-act="paste-mat">Вставить текст вручную</button>${MATBUSY ? `<span class="muted"><span class="spin"></span> ${esc(MATBUSY)}</span>` : ""}</div>
+      <div class="row" style="margin:12px 0 18px"><button class="btn" data-act="paste-mat">Вставить текст вручную</button><button class="btn" data-act="mcp-mat">Из MCP</button>${MATBUSY ? `<span class="muted"><span class="spin"></span> ${esc(MATBUSY)}</span>` : ""}</div>
       ${mats.length ? `<div class="tlist">${mats.map(m => `<div class="mat"><span class="ftype">${esc(m.kind)}</span>
         <div class="grow"><b>${esc(m.name)}</b><div class="mlab">${pl(m.chunks.length, "фрагмент", "фрагмента", "фрагментов")} · ${Math.round(sum(m.chunks.map(c => c.length)) / 1000)} тыс. знаков</div></div>
         <div class="tacts"><button class="btn sm" data-act="view-mat" data-mid="${m.id}">Открыть</button><button class="ib" data-act="del-mat" data-mid="${m.id}" title="Удалить материал" aria-label="Удалить материал">${ICON.del}</button></div></div>`).join("")}</div>`
@@ -1207,6 +1225,19 @@ async function pdfToText(file) {
     pages.push(lines.join("\n"));
   }
   return pages.join("\n\n");
+}
+/* Текст из файла: PDF, DOCX, TXT/MD/CSV, фото (через ИИ). Возвращает { text, kind } или null */
+async function fileText(f, imgPrompt) {
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  if (ext === "pdf") return { text: await pdfToText(f), kind: "PDF" };
+  if (ext === "docx") { await loadLib("mammoth"); return { text: (await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value, kind: "DOCX" }; }
+  if (["txt", "md", "markdown", "csv", "text"].includes(ext)) return { text: await f.text(), kind: ext.toUpperCase() };
+  if (/^image\//.test(f.type)) {
+    if (!aiOn()) { openAiSetup(); return null; }
+    if (!visionOn()) { toast("Выбранная модель не понимает фото. Переключись на Claude, OpenAI или Gemini в профиле", "err"); return null; }
+    return { text: await ai(imgPrompt || "Перепиши весь текст с изображения максимально точно, по порядку. Выведи только текст.", { images: [f] }), kind: "ФОТО" };
+  }
+  toast(`Формат .${ext} не поддерживается. Подойдут PDF, DOCX, TXT, MD и фото`, "err"); return null;
 }
 async function addFiles(d, files) {
   for (const f of Array.from(files)) {
@@ -1696,6 +1727,35 @@ function parseTicketList(text) {
   }
   return out;
 }
+/* Достаём билеты из текста файла: сначала разбором, при неудаче через ИИ */
+async function ticketsFromFile(f, subject) {
+  const r = await fileText(f, "На изображении — список экзаменационных вопросов или билетов. Перепиши его как есть, по одному вопросу в строке, с номерами. Выведи только список.");
+  if (!r) return null;
+  const txt = String(r.text || "").trim(); if (!txt) throw { message: "В файле не нашёл текста" };
+  const lines = parseTicketList(txt).filter(x => x.title.length > 5);
+  const numbered = txt.split(/\r?\n/).filter(l => /^\s*(?:[-•*]\s*)?(?:билет|вопрос|тема)?\s*№?\s*\d{1,3}\s*[.):\-–—|]/i.test(l)).length;
+  if (lines.length >= 3 && (numbered >= 3 || txt.length < 6000)) return lines;
+  if (!aiOn()) { if (lines.length) return lines; openAiSetup(); return null; }
+  const out = await ai(`В тексте ниже — файл с экзаменационными вопросами или билетами${subject ? " по предмету «" + subject + "»" : ""}. Найди в нём список вопросов и выведи их построчно в виде «номер. формулировка». Если номеров нет, пронумеруй по порядку. Ничего не добавляй от себя и не пиши пояснений.\n\n${txt.slice(0, 24000)}`, { tier: "quick" });
+  const res = parseTicketList(out); if (!res.length) throw { message: "Не удалось найти билеты в файле" };
+  return res;
+}
+function attachZone(m, ta, upd, subject) {
+  const inp = $("#tkFile", m), zone = $("#tkDrop", m); if (!inp || !zone) return;
+  const run = async f => {
+    if (!f) return; zone.classList.add("busy"); const old = zone.innerHTML; zone.innerHTML = `<span class="spin"></span> Читаю ${esc(f.name)}…`;
+    try {
+      const list = await ticketsFromFile(f, subject);
+      if (list && list.length) { const cur = ta.value.trim(); ta.value = (cur ? cur + "\n" : "") + list.map(x => x.num + ". " + x.title).join("\n"); upd(); toast(`Из файла: ${pl(list.length, "билет", "билета", "билетов")}. Проверь список и добавь`); }
+    } catch (e) { toast(e && e.code ? aiErrText(e) : ((e && e.message) || "Не удалось прочитать файл"), "err"); }
+    zone.classList.remove("busy"); zone.innerHTML = old;
+  };
+  inp.addEventListener("change", () => { const f = inp.files[0]; inp.value = ""; run(f); });
+  ["dragenter", "dragover"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove("over"); }));
+  zone.addEventListener("drop", e => run(e.dataTransfer.files[0]));
+}
+const ATTACH_HTML = `<label class="drop" id="tkDrop" for="tkFile" style="display:block;cursor:pointer;margin:0 0 10px;padding:12px 14px;text-align:center">Прикрепи файл со списком билетов или перетащи сюда <span class="mono" style="font-size:12px">PDF · DOCX · TXT · MD · фото</span></label><input type="file" id="tkFile" accept=".pdf,.docx,.txt,.md,.markdown,.csv,image/*" hidden>`;
 function addTickets(d, list) {
   let add = 0, skip = 0;
   for (const it of list) { if (d.tickets.some(t => t.num === it.num)) { skip++; continue; } d.tickets.push({ id: "t" + uid(), num: it.num, title: it.title }); add++; }
@@ -1704,11 +1764,11 @@ function addTickets(d, list) {
 function modalNewDeck() {
   const m = openModal(`<div class="modal-h"><div><div class="eyebrow">новая колода</div><h2>Предмет</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
     <div class="stack"><div><label class="lbl" for="ndName">Название</label><input type="text" id="ndName" placeholder="Например, Гражданское право" autofocus></div>
-    <div><label class="lbl" for="ndList">Список билетов (можно позже)</label><textarea id="ndList" rows="7" placeholder="1. Понятие и признаки юридического лица&#10;2. Сделки: виды и форма&#10;3. ..."></textarea><div class="mlab" id="ndCount"></div></div>
+    <div><label class="lbl" for="ndList">Список билетов (можно позже)</label>${ATTACH_HTML}<textarea id="ndList" rows="7" placeholder="1. Понятие и признаки юридического лица&#10;2. Сделки: виды и форма&#10;3. ..."></textarea><div class="mlab" id="ndCount"></div></div>
     <label class="switch"><input type="checkbox" id="ndStrict" checked> Строго по материалам: ИИ не добавляет ничего от себя</label></div>
     <div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="ndOk">Создать</button></div>`);
   const upd = () => { const n = parseTicketList($("#ndList", m).value).length; $("#ndCount", m).textContent = n ? "распознано: " + pl(n, "билет", "билета", "билетов") : ""; };
-  $("#ndList", m).addEventListener("input", upd);
+  $("#ndList", m).addEventListener("input", upd); attachZone(m, $("#ndList", m), upd, "");
   $("#ndOk", m).onclick = () => {
     const name = $("#ndName", m).value.trim(); if (!name) { $("#ndName", m).focus(); return; }
     const id = "d" + uid(); const d = { id, name, strict: $("#ndStrict", m).checked, createdAt: Date.now(), tickets: [], cards: [] };
@@ -1735,10 +1795,10 @@ function modalDeckSettings(d) {
 function modalImport(d) {
   const m = openModal(`<div class="modal-h"><div><div class="eyebrow">импорт билетов</div><h2>Список вопросов к экзамену</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
     <p class="muted" style="margin:0 0 10px;font-size:13.5px">Вставь список из методички: по одному билету в строке. Номера распознаются сами («1.», «Билет 2», «№3»).</p>
-    <textarea id="imText" rows="10" autofocus placeholder="1. ...&#10;2. ..."></textarea><div class="mlab" id="imCount"></div>
+    ${ATTACH_HTML}<textarea id="imText" rows="10" autofocus placeholder="1. ...&#10;2. ..."></textarea><div class="mlab" id="imCount"></div>
     <div class="modal-f">${deckMaterials(d).length ? `<button class="btn ai" id="imAi" style="margin-right:auto">${ICON.spark} Найти билеты в материалах</button>` : ""}<button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="imOk">Добавить</button></div>`);
   const ta = $("#imText", m), upd = () => { const n = parseTicketList(ta.value).length; $("#imCount", m).textContent = n ? "распознано: " + pl(n, "билет", "билета", "билетов") : ""; };
-  ta.addEventListener("input", upd);
+  ta.addEventListener("input", upd); attachZone(m, ta, upd, d.name);
   $("#imOk", m).onclick = () => { const r = addTickets(d, parseTicketList(ta.value)); closeModal(); render(); toast(`Добавлено: ${r.add}${r.skip ? `, пропущено с повторным номером: ${r.skip}` : ""}`); };
   const aiB = $("#imAi", m);
   if (aiB) aiB.onclick = async () => {
@@ -1945,17 +2005,19 @@ function vProfile() {
       <p class="note">Оплата картой появится позже. Сейчас Pro включается промокодом.</p>
       <div class="keyrow"><input type="text" id="promo" placeholder="Промокод" aria-label="Промокод" ${u ? "" : "disabled"}><button class="btn pro" data-act="redeem" ${u ? "" : "disabled"}>Активировать</button></div>
       ${u ? "" : `<p class="note">Чтобы активировать промокод, войди в аккаунт.</p>`}`;
-  const srvAi = pro && u && u.server_ai;
-  const aiSec = `${srvAi ? `<label class="switch"><input type="checkbox" id="aiServer" ${AIDRAFT.useServer ? "checked" : ""}> Встроенный ИИ (без своего ключа)</label>` : ""}
+  const srvAi = testMode() || (pro && u && u.server_ai);
+  const aiSec = `${testMode() ? `<div class="okline" style="margin-bottom:4px"><b>Тестовый режим.</b> Встроенный Gemini работает без твоего ключа: до ${SERVER_CFG.ai_daily || 40} запросов в день на человека. Для безлимита подключи свой ключ ниже.</div>` : ""}
+    ${srvAi ? `<label class="switch"><input type="checkbox" id="aiServer" ${AIDRAFT.useServer ? "checked" : ""}> Встроенный ИИ${testMode() ? " (Gemini, тестовый режим)" : " (без своего ключа)"}</label>` : ""}
     <div class="stack" ${srvAi && AIDRAFT.useServer ? "hidden" : ""}>
       <div><label class="lbl" for="aiProv">Провайдер</label><select id="aiProv">${Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}" ${k === AIDRAFT.provider ? "selected" : ""}>${esc(p.title)}</option>`).join("")}</select></div>
       ${AIDRAFT.provider === "custom" ? `<div><label class="lbl" for="aiBase">Адрес API</label><input type="url" id="aiBase" value="${esc(AIDRAFT.base_url)}" placeholder="https://.../v1"></div>` : ""}
       <div><label class="lbl" for="aiModel">Модель</label><input type="text" id="aiModel" value="${esc(AIDRAFT.model)}" placeholder="${esc(P.model || "название модели")}"><p class="note" style="margin-top:4px">Оставь пустым, чтобы взять модель по умолчанию. Названия моделей у провайдеров меняются: актуальные смотри в их документации.</p></div>
+      <div class="row"><label class="btn" for="keyFile">Ключ из файла</label><input type="file" id="keyFile" data-keyfile accept=".txt,.env,.json,.key,text/plain,application/json" hidden><button class="btn ghost" data-act="ai-gemini">Выбрать Gemini</button><span class="note grow" style="min-width:160px">Выбери файл, где лежит ключ: он подставится сам, ключ не показывается.</span></div>
       <div><label class="lbl" for="aiKey">API-ключ</label><div class="keyrow"><input type="${PF.showKey ? "text" : "password"}" id="aiKey" value="${esc(AIDRAFT.key)}" placeholder="sk-..." autocomplete="off" spellcheck="false"><button class="ib" data-act="key-toggle" title="${PF.showKey ? "Скрыть" : "Показать"} ключ" aria-label="Показать или скрыть ключ">${PF.showKey ? "◡" : "◉"}</button></div>
         ${help ? `<p class="note" style="margin-top:4px">Ключ создаётся в личном кабинете: <a href="${help[1]}" target="_blank" rel="noopener">${help[0]}</a></p>` : ""}</div>
       ${P.vision ? `<p class="note">Эта модель понимает фото конспектов.</p>` : AIDRAFT.provider === "custom" || AIDRAFT.provider === "openrouter" ? "" : `<p class="note">Фото конспектов эта модель не распознаёт. Для фото выбери Claude, OpenAI или Gemini.</p>`}
     </div>
-    <p class="note">Ключ хранится только на этом устройстве и не синхронизируется. Сервер передаёт запрос провайдеру и ключ не сохраняет.</p>
+    <p class="note">Ключ хранится только на этом устройстве и не синхронизируется. ${STANDALONE ? "Запросы идут напрямую провайдеру." : "Сервер передаёт запрос провайдеру и ключ не сохраняет."}</p>
     ${PF.test ? `<div class="${PF.test.ok ? "okline" : "errline"}">${esc(PF.test.msg)}</div>` : ""}
     <div class="row"><button class="btn pri" data-act="ai-save">Сохранить</button><button class="btn" data-act="ai-test" ${PF.testing ? "disabled" : ""}>${PF.testing ? `<span class="spin"></span> Проверяю…` : "Проверить подключение"}</button></div>`;
   const rate = (S.meta.settings && S.meta.settings.rate) || 1;
@@ -1964,6 +2026,7 @@ function vProfile() {
     <div class="set-grid">
       <section class="panel stack" id="accSec"><h2 style="margin:0">Аккаунт</h2>${acc}</section>
       <section class="panel stack" id="aiSec"><div class="row"><h2 style="margin:0" class="grow">Нейросеть</h2>${aiOn() ? `<span class="tag ai">подключена</span>` : `<span class="tag">не подключена</span>`}</div>${aiSec}</section>
+      <section class="panel stack" id="mcpSec">${mcpSection()}</section>
       <section class="panel stack" id="proSec"><div class="row"><h2 style="margin:0" class="grow">Подписка</h2><span class="tag ${pro ? "pro" : ""}">${pro ? "PRO" : "Free"}</span></div>${plan}</section>
       <section class="panel stack"><h2 style="margin:0">Голос</h2>
         ${CAP.tts ? `<div><div class="lbl">Скорость озвучки</div><div class="seg">${[0.8, 1, 1.2, 1.4].map(r => `<button data-act="voice-rate" data-v="${r}" aria-pressed="${rate === r}">${r}×</button>`).join("")}</div></div>
@@ -2004,11 +2067,12 @@ Object.assign(ACT, {
     try { const j = await api("POST", "/api/billing/redeem", { code }); setAccount({ token: ACC.token, user: j.user }); toast("Pro активирован", "ai"); syncPull(); render(); }
     catch (e) { toast(e.message || "Не получилось", "err"); }
   },
+  "ai-gemini": () => { readAiForm(); AIDRAFT.provider = "gemini"; AIDRAFT.model = ""; AIDRAFT.useServer = false; PF.test = null; render(); setTimeout(() => $("#aiKey")?.focus(), 30); },
   "key-toggle": () => { readAiForm(); PF.showKey = !PF.showKey; render(); },
   "ai-save": () => { readAiForm(); AICFG = Object.assign({}, AIDRAFT); LS.set("bk:ai", AICFG); updateSide(); PF.test = null; toast("Настройки нейросети сохранены"); render(); },
   "ai-test": async () => {
     readAiForm(); PF.testing = true; PF.test = null; render();
-    const d = AIDRAFT, body = d.useServer && isPro() ? { use_server_ai: true } : { provider: d.provider, model: d.model, key: d.key, base_url: d.base_url };
+    const d = AIDRAFT, body = d.useServer && (testMode() || isPro()) ? { use_server_ai: true } : { provider: d.provider, model: d.model, key: d.key, base_url: d.base_url };
     try { const t = STANDALONE ? await directAI(d, "Ответь одним словом: работает", [], 20) : (await api("POST", "/api/ai/test", body)).text; PF.test = { ok: true, msg: "Работает. Ответ модели: " + String(t).slice(0, 100) }; }
     catch (e) { PF.test = { ok: false, msg: aiErrText(e) }; }
     PF.testing = false; render();
@@ -2024,6 +2088,183 @@ document.addEventListener("change", e => {
   if (e.target.id === "aiProv") { readAiForm(); AIDRAFT.model = ""; PF.test = null; render(); }
   if (e.target.id === "aiServer") { readAiForm(); render(); }
   if (e.target.id === "bkIn" && e.target.files[0]) importBackup(e.target.files[0]);
+  if (e.target.matches && e.target.matches("[data-keyfile]") && e.target.files[0]) { const f = e.target.files[0]; e.target.value = ""; loadKeyFromFile(f).then(ok => { if (ok && UI.view === "profile") { render(); ACT["ai-test"](); } }); }
+});
+</script>
+<script>
+/* ============ MCP: подключение внешних серверов (Streamable HTTP) ============ */
+const MCP = { servers: LS.get("bk:mcp", []), st: {} };
+let _mcpId = 1;
+const mcpSave = () => LS.set("bk:mcp", MCP.servers);
+const mcpSrv = id => MCP.servers.find(x => x.id === id);
+
+async function mcpPost(srv, message) {
+  const st = MCP.st[srv.id] || (MCP.st[srv.id] = {});
+  const hdr = { "Content-Type": "application/json", "Accept": "application/json, text/event-stream" };
+  if (srv.token) hdr.Authorization = "Bearer " + srv.token;
+  if (st.session) hdr["Mcp-Session-Id"] = st.session;
+  if (st.proto) hdr["MCP-Protocol-Version"] = st.proto;
+  const viaProxy = async () => { const j = await api("POST", "/api/mcp", { url: srv.url, token: srv.token || "", session: st.session || "", message }); return { status: j.status, session: j.session, ctype: j.ctype, text: j.text }; };
+  let res;
+  if (st.proxy) res = await viaProxy();
+  else {
+    try {
+      const r = await fetch(srv.url, { method: "POST", headers: hdr, body: JSON.stringify(message) });
+      res = { status: r.status, session: r.headers.get("mcp-session-id") || "", ctype: r.headers.get("content-type") || "", text: await r.text() };
+    } catch (e) {
+      if (STANDALONE) throw { message: "Браузер не смог обратиться к серверу. Скорее всего, сервер не разрешает запросы с сайтов (CORS) или адрес указан неверно. В версии для ПК такой сервер подключается через встроенный прокси" };
+      try { res = await viaProxy(); st.proxy = true; } catch (e2) { throw { message: e2.message || "MCP-сервер недоступен" }; }
+    }
+  }
+  if (res.session) st.session = res.session;
+  return res;
+}
+function mcpParse(res, id) {
+  const t = res.text || "";
+  if (/event-stream/i.test(res.ctype)) {
+    let found = null;
+    for (const block of t.split(/\r?\n\r?\n/)) {
+      const data = block.split(/\r?\n/).filter(l => l.startsWith("data:")).map(l => l.slice(5).trimStart()).join("\n");
+      if (!data) continue;
+      try { const m = JSON.parse(data); if (m.id === id || (!found && (m.result || m.error))) found = m; } catch (e) { }
+    }
+    return found;
+  }
+  try { const m = JSON.parse(t); return Array.isArray(m) ? m.find(x => x.id === id) : m; } catch (e) { return null; }
+}
+async function mcpRpc(srv, method, params, retry = true) {
+  const id = _mcpId++, st = MCP.st[srv.id] || (MCP.st[srv.id] = {});
+  const res = await mcpPost(srv, { jsonrpc: "2.0", id, method, params });
+  if (res.status === 404 && st.session && retry && method !== "initialize") { st.ready = false; await mcpInit(srv, true); return mcpRpc(srv, method, params, false); }
+  if (res.status === 401 || res.status === 403) throw { message: "Сервер не пустил: проверь токен доступа" };
+  if (res.status >= 400) throw { message: `MCP-сервер ответил ${res.status}: ${String(res.text || "").slice(0, 160)}` };
+  const m = mcpParse(res, id);
+  if (!m) throw { message: "Сервер ответил не по протоколу MCP. Проверь адрес: нужен адрес Streamable HTTP, обычно оканчивается на /mcp" };
+  if (m.error) throw { message: m.error.message || "Ошибка MCP", code: m.error.code };
+  return m.result || {};
+}
+async function mcpInit(srv, force) {
+  const st = MCP.st[srv.id] || (MCP.st[srv.id] = {});
+  if (st.ready && !force) return st;
+  st.session = ""; st.proto = "";
+  const r = await mcpRpc(srv, "initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "BiletKart", version: "1.0" } }, false);
+  st.info = r.serverInfo || {}; st.proto = r.protocolVersion || "2025-06-18"; st.caps = r.capabilities || {};
+  try { await mcpPost(srv, { jsonrpc: "2.0", method: "notifications/initialized" }); } catch (e) { }
+  st.ready = true; return st;
+}
+async function mcpList(srv, method, key) {
+  const out = []; let cursor;
+  for (let i = 0; i < 10; i++) { const r = await mcpRpc(srv, method, cursor ? { cursor } : {}); out.push(...(r[key] || [])); if (!r.nextCursor) break; cursor = r.nextCursor; }
+  return out;
+}
+async function mcpLoad(srv) {
+  const st = await mcpInit(srv);
+  st.tools = await mcpList(srv, "tools/list", "tools").catch(() => []);
+  st.resources = await mcpList(srv, "resources/list", "resources").catch(() => []);
+  return st;
+}
+async function mcpCall(srv, name, args) {
+  await mcpInit(srv);
+  const r = await mcpRpc(srv, "tools/call", { name, arguments: args || {} });
+  const txt = (r.content || []).map(c => c.type === "text" ? c.text : c.type === "resource" && c.resource && c.resource.text ? c.resource.text : `[${c.type}]`).join("\n\n");
+  if (r.isError) throw { message: txt || "Инструмент вернул ошибку" };
+  return txt || (r.structuredContent ? JSON.stringify(r.structuredContent, null, 2) : "");
+}
+async function mcpRead(srv, uri) {
+  await mcpInit(srv);
+  const r = await mcpRpc(srv, "resources/read", { uri });
+  return (r.contents || []).map(c => c.text || "").filter(Boolean).join("\n\n");
+}
+function mcpSkeleton(schema) {
+  const o = {}, pr = (schema && schema.properties) || {};
+  for (const k in pr) { const t = pr[k].type; o[k] = pr[k].default !== undefined ? pr[k].default : t === "number" || t === "integer" ? 0 : t === "boolean" ? false : t === "array" ? [] : t === "object" ? {} : ""; }
+  return JSON.stringify(o, null, 2);
+}
+
+/* --- раздел в профиле --- */
+function mcpSection() {
+  const dr = PF.mcpDraft || {};
+  const list = MCP.servers.map(sv => {
+    const st = MCP.st[sv.id] || {};
+    const info = st.err ? `<div class="errline" style="margin-top:6px">${esc(st.err)}</div>`
+      : st.tools ? `<div class="mlab">${st.info && st.info.name ? esc(st.info.name) + " · " : ""}инструментов: ${st.tools.length} · ресурсов: ${st.resources.length}${st.proxy ? " · через сервер" : ""}</div>
+        ${st.tools.length || st.resources.length ? `<details style="margin-top:6px"><summary class="note" style="cursor:pointer">Что умеет сервер</summary><div class="note" style="margin-top:4px">${st.tools.map(t => `<div><b>${esc(t.name)}</b>${t.description ? ": " + esc(String(t.description).slice(0, 140)) : ""}</div>`).join("")}${st.resources.map(r => `<div><b>${esc(r.name || r.uri)}</b> <span class="mono">${esc(r.uri)}</span></div>`).join("")}</div></details>` : ""}` : "";
+    return `<div class="mat"><span class="ftype">MCP</span><div class="grow" style="min-width:0"><b>${esc(sv.name)}</b><div class="mlab" style="overflow-wrap:anywhere">${esc(sv.url)}</div>${info}</div>
+      <div class="tacts"><button class="btn sm" data-act="mcp-test" data-id="${sv.id}" ${st.busy ? "disabled" : ""}>${st.busy ? `<span class="spin"></span>` : st.tools ? "Обновить" : "Подключить"}</button><button class="ib" data-act="mcp-del" data-id="${sv.id}" title="Удалить сервер" aria-label="Удалить сервер">${ICON.del}</button></div></div>`;
+  }).join("");
+  return `<div class="row"><h2 style="margin:0" class="grow">Подключения MCP</h2><span class="tag ${MCP.servers.length ? "ai" : ""}">${MCP.servers.length ? "серверов: " + MCP.servers.length : "не подключено"}</span></div>
+    <p class="note" style="margin:0">MCP даёт приложению доступ к внешним сервисам: заметкам, документам, базам знаний. Результат инструмента или ресурса можно добавить в колоду как материал (вкладка «Материалы» → «Из MCP»). Подходят серверы с адресом Streamable HTTP, обычно он оканчивается на <span class="mono">/mcp</span>.</p>
+    ${list ? `<div class="tlist">${list}</div>` : ""}
+    <form id="mcpForm" class="stack" autocomplete="off">
+      <div class="row" style="align-items:flex-end"><div class="grow" style="min-width:140px"><label class="lbl" for="mcpName">Название</label><input type="text" id="mcpName" value="${esc(dr.name || "")}" placeholder="Например, Заметки"></div>
+      <div class="grow" style="min-width:220px;flex:2"><label class="lbl" for="mcpUrl">Адрес сервера</label><input type="url" id="mcpUrl" value="${esc(dr.url || "")}" placeholder="https://example.com/mcp" required></div></div>
+      <div class="row" style="align-items:flex-end"><div class="grow" style="min-width:200px"><label class="lbl" for="mcpToken">Токен доступа (если нужен)</label><input type="password" id="mcpToken" value="${esc(dr.token || "")}" placeholder="Bearer-токен" autocomplete="off" spellcheck="false"></div>
+      <button class="btn pri" type="submit">Добавить сервер</button></div>
+    </form>
+    <p class="note" style="margin:0">Адрес и токен хранятся только на этом устройстве. ${STANDALONE ? "Сервер должен разрешать запросы с сайтов (CORS)." : "Если сервер не принимает запросы из браузера, обращение пойдёт через сервер БилетКарт."}</p>`;
+}
+function mcpKeepDraft() { PF.mcpDraft = { name: $("#mcpName")?.value || "", url: $("#mcpUrl")?.value || "", token: $("#mcpToken")?.value || "" }; }
+async function mcpConnect(id) {
+  const sv = mcpSrv(id); if (!sv) return;
+  const st = MCP.st[id] || (MCP.st[id] = {}); st.busy = true; st.err = ""; mcpKeepDraft(); if (UI.view === "profile") render();
+  try { st.ready = false; await mcpLoad(sv); }
+  catch (e) { st.err = (e && e.message) || "Не удалось подключиться"; st.tools = null; }
+  st.busy = false; if (UI.view === "profile") render();
+}
+
+/* --- материал из MCP --- */
+function modalMcp(d) {
+  if (!MCP.servers.length) {
+    openModal(`<div class="modal-h"><div><div class="eyebrow">MCP</div><h2>Сервер не подключён</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+      <p>Чтобы брать материалы из внешних сервисов, подключи MCP-сервер в профиле.</p>
+      <div class="modal-f"><button class="btn ghost" data-act="close">Закрыть</button><button class="btn pri" data-act="goto-mcp">Открыть профиль</button></div>`);
+    return;
+  }
+  const m = openModal(`<div class="modal-h"><div><div class="eyebrow">материал из MCP</div><h2>${esc(d.name)}</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+    <div class="stack"><div><label class="lbl" for="mcS">Сервер</label><select id="mcS">${MCP.servers.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></div>
+    <div id="mcBody" class="stack"></div>
+    <div><label class="lbl" for="mcOut">Текст для материала</label><textarea id="mcOut" rows="8" placeholder="Здесь появится ответ сервера. Его можно поправить перед добавлением."></textarea></div></div>
+    <div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="mcAdd" disabled>Добавить как материал</button></div>`, { wide: true });
+  const out = $("#mcOut", m), add = $("#mcAdd", m), body = $("#mcBody", m); let label = "";
+  out.addEventListener("input", () => add.disabled = !out.value.trim());
+  const load = async () => {
+    const sv = mcpSrv($("#mcS", m).value); body.innerHTML = `<div class="muted"><span class="spin"></span> Подключаюсь…</div>`; out.value = ""; add.disabled = true;
+    let st; try { st = MCP.st[sv.id] && MCP.st[sv.id].tools ? MCP.st[sv.id] : await mcpLoad(sv); } catch (e) { body.innerHTML = `<div class="errline">${esc((e && e.message) || "Не удалось подключиться")}</div>`; return; }
+    const items = [...st.tools.map(t => ({ k: "t", n: t.name, t })), ...st.resources.map(r => ({ k: "r", n: r.name || r.uri, r }))];
+    if (!items.length) { body.innerHTML = `<div class="note">У сервера нет инструментов и ресурсов.</div>`; return; }
+    body.innerHTML = `<div><label class="lbl" for="mcI">Что взять</label><select id="mcI">${items.map((x, i) => `<option value="${i}">${x.k === "t" ? "Инструмент" : "Ресурс"}: ${esc(x.n)}</option>`).join("")}</select></div><div id="mcD" class="stack"></div>`;
+    const draw = () => {
+      const it = items[+$("#mcI", m).value], D = $("#mcD", m); out.value = ""; add.disabled = true;
+      if (it.k === "t") {
+        D.innerHTML = `${it.t.description ? `<p class="note" style="margin:0">${esc(String(it.t.description).slice(0, 300))}</p>` : ""}<div><label class="lbl" for="mcArgs">Параметры (JSON)</label><textarea id="mcArgs" rows="4" class="mono" spellcheck="false">${esc(mcpSkeleton(it.t.inputSchema))}</textarea></div><div><button class="btn" id="mcRun">Вызвать инструмент</button></div>`;
+        $("#mcRun", m).onclick = async el => { const b = $("#mcRun", m); let args; try { args = JSON.parse($("#mcArgs", m).value || "{}"); } catch (e) { toast("Параметры: неверный JSON", "err"); return; }
+          b.disabled = true; b.innerHTML = `<span class="spin"></span> Вызываю…`;
+          try { out.value = await mcpCall(sv, it.n, args); label = `${sv.name}: ${it.n}`; add.disabled = !out.value.trim(); if (!out.value.trim()) toast("Сервер вернул пустой ответ", "err"); } catch (e) { toast((e && e.message) || "Ошибка вызова", "err"); }
+          b.disabled = false; b.textContent = "Вызвать инструмент"; };
+      } else {
+        D.innerHTML = `<p class="note mono" style="margin:0;overflow-wrap:anywhere">${esc(it.r.uri)}</p><div><button class="btn" id="mcRun">Прочитать ресурс</button></div>`;
+        $("#mcRun", m).onclick = async () => { const b = $("#mcRun", m); b.disabled = true; b.innerHTML = `<span class="spin"></span> Читаю…`;
+          try { out.value = await mcpRead(sv, it.r.uri); label = `${sv.name}: ${it.n}`; add.disabled = !out.value.trim(); if (!out.value.trim()) toast("В ресурсе нет текста", "err"); } catch (e) { toast((e && e.message) || "Ошибка чтения", "err"); }
+          b.disabled = false; b.textContent = "Прочитать ресурс"; };
+      }
+    };
+    $("#mcI", m).onchange = draw; draw();
+  };
+  $("#mcS", m).onchange = load; load();
+  add.onclick = () => { const n = addMaterialText(d, label || "MCP", "MCP", out.value); if (n) { closeModal(); render(); toast(`Добавлено в материалы: ${pl(n, "фрагмент", "фрагмента", "фрагментов")}`); } };
+}
+Object.assign(ACT, {
+  "mcp-test": el => mcpConnect(el.dataset.id),
+  "mcp-del": el => { MCP.servers = MCP.servers.filter(x => x.id !== el.dataset.id); delete MCP.st[el.dataset.id]; mcpSave(); mcpKeepDraft(); render(); toast("Сервер удалён"); },
+  "mcp-mat": () => modalMcp(S.decks[UI.deckId]),
+  "goto-mcp": () => { closeModal(); go("profile"); setTimeout(() => $("#mcpSec")?.scrollIntoView({ block: "start", behavior: "smooth" }), 60); },
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "mcpForm") return; e.preventDefault();
+  const url = $("#mcpUrl").value.trim(), token = $("#mcpToken").value.trim();
+  if (!/^https?:\/\//i.test(url)) { toast("Адрес должен начинаться с https://", "err"); return; }
+  let name = $("#mcpName").value.trim(); if (!name) { try { name = new URL(url).hostname; } catch (er) { name = "MCP"; } }
+  const id = "s" + uid(); MCP.servers.push({ id, name, url, token }); mcpSave(); PF.mcpDraft = null; render(); mcpConnect(id);
 });
 </script>
 <script>
@@ -2040,7 +2281,8 @@ document.addEventListener("change", e => {
   configLibs();
   route();
   loadLib("mathjax").catch(() => { });
-  api("GET", "/api/config").then(c => { SERVER_OK.v = true; if (c.providers) for (const k in c.providers) PROVIDERS[k] = Object.assign(PROVIDERS[k] || {}, c.providers[k]); if (UI.view === "profile") render(); }).catch(() => { SERVER_OK.v = false; });
+  api("GET", "/api/config").then(c => { SERVER_OK.v = true; Object.assign(SERVER_CFG, c);
+    if (c.test_mode && !AICFG.key && !LS.get("bk:ai:auto", false)) { AICFG.useServer = true; LS.set("bk:ai", AICFG); LS.set("bk:ai:auto", true); AIDRAFT = null; updateSide(); } if (c.providers) for (const k in c.providers) PROVIDERS[k] = Object.assign(PROVIDERS[k] || {}, c.providers[k]); if (UI.view === "profile") render(); }).catch(() => { SERVER_OK.v = false; });
   if (ACC) { await refreshMe(); if (isPro()) syncPull(); if (UI.view === "profile") render(); }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && isPro()) syncPull(); });
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !isNative()) navigator.serviceWorker.register("sw.js").catch(() => { });
