@@ -311,7 +311,11 @@ mjx-container[display="true"]{margin:.3em 0!important}
   .trow .tacts{grid-column:1 / -1;justify-content:flex-start}
   .tcards{padding-left:16px}
   .grades{grid-template-columns:repeat(2,1fr)}
-  .qcard{padding:22px}
+  .qcard{padding:22px;min-width:0;overflow-wrap:anywhere}
+  .qcard pre,.qcard table{max-width:100%;overflow-x:auto;display:block}
+  main{overflow-x:hidden}
+  .row:has(> [data-act="rv-check"]){position:sticky;bottom:calc(78px + var(--safe-b));z-index:20;padding:10px;border-radius:16px;background:rgba(20,15,43,.94);border:1px solid var(--line)}
+  .toolbar{flex-wrap:wrap}
   .toast-wrap{bottom:calc(84px + var(--safe-b));left:16px;right:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -381,7 +385,7 @@ function loadLib(name) {
 
 /* ============ состояние ============ */
 let S = { decks: {}, materials: {}, meta: defaultMeta() };
-const UI = { view: "decks", deckId: null, tab: "tickets", open: new Set(), busy: new Set(), q: "" };
+const UI = { view: "decks", deckId: null, tab: "tickets", open: new Set(), busy: new Set(), q: "", weak: false };
 const CAP = { tts: null, dict: null };
 let cloudReady = false;
 const dirty = new Set(), removed = new Set();
@@ -1066,7 +1070,7 @@ function vDeck() {
   let body = "";
   if (UI.tab === "tickets") {
     const q = UI.q.trim().toLowerCase();
-    const ts = sortedTickets(d).filter(t => !q || t.title.toLowerCase().includes(q) || String(t.num) === q);
+    const ts = sortedTickets(d).filter(t => !q || t.title.toLowerCase().includes(q) || String(t.num) === q).filter(t => { if (!UI.weak) return true; const m = ticketStat(d, t).m; return m != null && m < 0.75; });
     body = `<div class="toolbar">
       <button class="btn" data-act="import-tickets">Импорт списка билетов</button>
       <button class="btn" data-act="add-ticket">${ICON.plus} Билет</button>
@@ -1074,6 +1078,7 @@ function vDeck() {
         ? `<span class="btn ai" aria-live="polite"><span class="spin"></span> ИИ: ${BATCH.done} из ${BATCH.total}</span><button class="btn sm ghost" data-act="batch-stop">Остановить</button>`
         : `<button class="btn ai" data-act="gen-all" ${noCards ? "" : "disabled"}>${ICON.spark} Карточки для билетов без карточек${noCards ? ` (${noCards})` : ""}</button>`}
       <div class="grow"></div>
+      <button class="btn ${UI.weak ? "ai solid" : ""}" data-act="toggle-weak" aria-pressed="${UI.weak}" title="Показать только билеты с ошибками и слабыми ответами">Только проблемные</button>
       <input type="text" id="tq" placeholder="Поиск по билетам" value="${esc(UI.q)}" style="max-width:220px" aria-label="Поиск по билетам">
     </div>
     ${!mats.length && d.tickets.length ? `<div class="today" style="border-left-color:var(--pink);background:linear-gradient(90deg,rgba(255,61,154,.07),transparent 70%)"><span>Загрузи конспекты или PDF во вкладке «Материалы»: в режиме «строго по материалам» ИИ отвечает только по ним.</span><div class="grow"></div><button class="btn sm" data-act="tab" data-tab="mats">Открыть материалы</button></div>` : ""}
@@ -1918,6 +1923,7 @@ const ACT = {
   "rv-start": () => startReview(RVSET.decks.filter(id => S.decks[id]), RVSET.mode, RVSET.method),
   "rv-reveal": () => { if (RV) { RV.answer = ($("#rvAns")?.value || "").trim(); RV.revealed = true; render(); } },
   "rv-check": () => rvCheck(),
+  "toggle-weak": () => { UI.weak = !UI.weak; render(); },
   "rv-grade": el => rvGrade(+el.dataset.g),
   "rv-exit": () => { RV = null; render(); },
   "rv-weak-again": () => startReview(RV ? RV.deckIds : deckList().map(d => d.id), "weak", RV ? RV.method : RVSET.method),
@@ -2014,7 +2020,7 @@ function vProfile() {
       <div><label class="lbl" for="aiModel">Модель</label><input type="text" id="aiModel" value="${esc(AIDRAFT.model)}" placeholder="${esc(P.model || "название модели")}"><p class="note" style="margin-top:4px">Оставь пустым, чтобы взять модель по умолчанию. Названия моделей у провайдеров меняются: актуальные смотри в их документации.</p></div>
       <div class="row"><label class="btn" for="keyFile">Ключ из файла</label><input type="file" id="keyFile" data-keyfile accept=".txt,.env,.json,.key,text/plain,application/json" hidden><button class="btn ghost" data-act="ai-gemini">Выбрать Gemini</button><span class="note grow" style="min-width:160px">Выбери файл, где лежит ключ: он подставится сам, ключ не показывается.</span></div>
       <div><label class="lbl" for="aiKey">API-ключ</label><div class="keyrow"><input type="${PF.showKey ? "text" : "password"}" id="aiKey" value="${esc(AIDRAFT.key)}" placeholder="sk-..." autocomplete="off" spellcheck="false"><button class="ib" data-act="key-toggle" title="${PF.showKey ? "Скрыть" : "Показать"} ключ" aria-label="Показать или скрыть ключ">${PF.showKey ? "◡" : "◉"}</button></div>
-        ${help ? `<p class="note" style="margin-top:4px">Ключ создаётся в личном кабинете: <a href="${help[1]}" target="_blank" rel="noopener">${help[0]}</a></p>` : ""}</div>
+        ${help ? `<p class="note" style="margin-top:4px">Ключ создаётся в личном кабинете: <a href="${help[1]}" target="_blank" rel="noopener">${help[0]}</a></p><ol class="note" style="margin:6px 0 0 18px;padding:0"><li>Открой ссылку выше и войди в аккаунт.</li><li>Нажми «Create API key» («Создать ключ») и скопируй ключ.</li><li>Вставь ключ в поле ниже, нажми «Сохранить», затем «Проверить подключение».</li></ol>` : ""}</div>
       ${P.vision ? `<p class="note">Эта модель понимает фото конспектов.</p>` : AIDRAFT.provider === "custom" || AIDRAFT.provider === "openrouter" ? "" : `<p class="note">Фото конспектов эта модель не распознаёт. Для фото выбери Claude, OpenAI или Gemini.</p>`}
     </div>
     <p class="note">Ключ хранится только на этом устройстве и не синхронизируется. ${STANDALONE ? "Запросы идут напрямую провайдеру." : "Сервер передаёт запрос провайдеру и ключ не сохраняет."}</p>
