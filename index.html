@@ -27,19 +27,36 @@
   --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --shadow:0 12px 40px rgba(8,2,28,.45);
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  --side-bg:rgba(20,15,43,.55); --side-bg-m:rgba(20,15,43,.92); --field:rgba(10,6,28,.55); --field2:rgba(10,6,28,.45); --card2:rgba(20,14,46,.55);
+  --pink-soft:#ffc2dc; --code-c:#c6f4ff; --pre-bg:rgba(8,4,22,.7); --pre-c:#e2dcff; --modal-bg:linear-gradient(170deg,#2a1f52,#1d1540); --toast-bg:#2a1f52;
+  --ticket-bg:linear-gradient(160deg,rgba(56,42,104,.7),rgba(30,22,62,.7)); --pri-a:#5fe3ff; --pri-b:#7d9bff; --hover:rgba(255,255,255,.05);
+  --aur1:rgba(255,111,174,.28); --aur2:rgba(95,227,255,.20); --aur3:rgba(255,228,107,.12); --bg-lin:linear-gradient(180deg,#171033 0%,#140f2b 45%,#1a1236 100%); --grid-dot:rgba(255,255,255,.09);
   color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f5f2fc; --bg2:#ece7f8; --panel:rgba(255,255,255,.8); --panel-solid:#ffffff; --panel2:rgba(240,235,252,.85);
+  --line:rgba(45,25,100,.09); --line2:rgba(45,25,100,.17);
+  --text:#1d1538; --muted:#5f5783; --dim:#9289b5;
+  --cyan:#0796bb; --pink:#df3a83; --yellow:#a87d00; --violet:#6a4ce0; --good:#0f9e68; --bad:#dc3b58; --amber:#c97a12;
+  --lv0:rgba(45,25,100,.10); --shadow:0 10px 30px rgba(70,45,140,.10);
+  --side-bg:rgba(255,255,255,.72); --side-bg-m:rgba(255,255,255,.95); --field:rgba(255,255,255,.95); --field2:rgba(246,243,253,.95); --card2:rgba(255,255,255,.9);
+  --pink-soft:#b8256a; --code-c:#06708c; --pre-bg:#f6f3fd; --pre-c:#2a2150; --modal-bg:linear-gradient(170deg,#ffffff,#f5f1ff); --toast-bg:#ffffff;
+  --ticket-bg:linear-gradient(160deg,#ffffff,#f2edfe); --pri-a:#36c9ee; --pri-b:#7b8dff; --hover:rgba(45,25,100,.05);
+  --aur1:rgba(255,111,174,.20); --aur2:rgba(54,201,238,.18); --aur3:rgba(255,200,60,.16); --bg-lin:linear-gradient(180deg,#f8f5ff 0%,#f4f1fb 45%,#efeafa 100%); --grid-dot:rgba(45,25,100,.10);
+  color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--text);font:15.5px/1.6 var(--f-body);overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(900px 520px at 85% -10%, rgba(255,111,174,.28), transparent 65%),
-    radial-gradient(800px 500px at -10% 110%, rgba(95,227,255,.20), transparent 60%),
-    radial-gradient(500px 300px at 60% 115%, rgba(255,228,107,.12), transparent 70%),
-    linear-gradient(180deg,#171033 0%,#140f2b 45%,#1a1236 100%)}
+    radial-gradient(900px 520px at 85% -10%, var(--aur1), transparent 65%),
+    radial-gradient(800px 500px at -10% 110%, var(--aur2), transparent 60%),
+    radial-gradient(500px 300px at 60% 115%, var(--aur3), transparent 70%),
+    var(--bg-lin);background-size:120% 120%;animation:aurora 26s ease-in-out infinite alternate}
+@keyframes aurora{0%{background-position:0% 0%}50%{background-position:60% 30%}100%{background-position:100% 100%}}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
-  background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.2px);background-size:22px 22px;
+  background-image:radial-gradient(var(--grid-dot) 1px, transparent 1.2px);background-size:22px 22px;
   -webkit-mask-image:radial-gradient(ellipse at 100% 0%, #000 0%, transparent 55%);mask-image:radial-gradient(ellipse at 100% 0%, #000 0%, transparent 55%)}
 button,input,textarea,select{font:inherit;color:inherit}
 a{color:var(--cyan)}
@@ -47,7 +64,7 @@ a{color:var(--cyan)}
 ::selection{background:rgba(255,111,174,.4)}
 
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%}
-.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px;padding:24px 16px;border-right:1px solid var(--line);background:rgba(20,15,43,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px;padding:24px 16px;border-right:1px solid var(--line);background:var(--side-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .brand{display:flex;gap:12px;align-items:center;padding:0 6px}
 .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font:600 14px var(--f-display);color:#1a0f35;
   background:linear-gradient(135deg,var(--yellow),var(--pink) 55%,var(--violet));box-shadow:0 6px 22px rgba(255,111,174,.35)}
@@ -56,7 +73,7 @@ a{color:var(--cyan)}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;background:none;border:0;border-radius:12px;cursor:pointer;text-align:left;color:var(--muted);font-weight:600;transition:background .2s,color .2s}
 .nav button svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.nav button:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav button:hover{color:var(--text);background:var(--hover)}
 .nav button[aria-current="page"]{color:var(--text);background:linear-gradient(90deg,rgba(95,227,255,.18),rgba(155,123,255,.10));box-shadow:inset 0 0 0 1px rgba(95,227,255,.25)}
 .nav button[aria-current="page"] svg{color:var(--cyan)}
 .nav .badge{margin-left:auto;font:700 11px var(--f-mono);background:var(--pink);color:#2a0717;padding:1px 8px;border-radius:999px}
@@ -80,39 +97,39 @@ h3{font:700 15px/1.4 var(--f-body);margin:0}
 .grow{flex:1 1 auto;min-width:0}
 .stack{display:flex;flex-direction:column;gap:14px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s,color .2s}
-.btn:hover{background:rgba(255,255,255,.1);border-color:rgba(95,227,255,.5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;background:var(--hover);border:1px solid var(--line2);border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--hover);border-color:var(--cyan);transform:translateY(-1px)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.btn.pri{background:linear-gradient(135deg,var(--cyan),#7d9bff);color:#0e0a26;border-color:transparent;box-shadow:0 6px 22px rgba(95,227,255,.28)}
+.btn.pri{background:linear-gradient(135deg,var(--pri-a),var(--pri-b));color:#0e0a26;border-color:transparent;box-shadow:0 6px 22px rgba(95,227,255,.28)}
 .btn.pri:hover{box-shadow:0 8px 30px rgba(95,227,255,.45)}
-.btn.ai{border-color:rgba(255,111,174,.45);color:#ffc2dc;background:rgba(255,111,174,.1)}
-.btn.ai:hover{border-color:var(--pink);color:#fff;box-shadow:0 6px 22px rgba(255,111,174,.25)}
+.btn.ai{border-color:rgba(255,111,174,.45);color:var(--pink-soft);background:rgba(255,111,174,.1)}
+.btn.ai:hover{border-color:var(--pink);color:var(--text);box-shadow:0 6px 22px rgba(255,111,174,.25)}
 .btn.ai.solid{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;border-color:transparent;box-shadow:0 6px 22px rgba(255,111,174,.32)}
-.btn.pro{background:linear-gradient(135deg,var(--yellow),#ffb36b);color:#2a1a00;border-color:transparent;box-shadow:0 6px 22px rgba(255,228,107,.25)}
+.btn.pro{background:linear-gradient(135deg,#ffe46b,#ffb36b);color:#2a1a00;border-color:transparent;box-shadow:0 6px 22px rgba(255,228,107,.25)}
 .btn.ghost{background:none;border-color:transparent;color:var(--muted)}
-.btn.ghost:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.btn.ghost:hover{color:var(--text);background:var(--hover)}
 .btn.sm{padding:6px 11px;font-size:13px;border-radius:10px}
 .btn.danger:hover{border-color:var(--bad);color:var(--bad)}
 .btn svg,.ib svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ib{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:10px;cursor:pointer;transition:all .2s}
+.ib{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;background:var(--hover);border:1px solid var(--line2);border-radius:10px;cursor:pointer;transition:all .2s}
 .ib:hover{border-color:var(--cyan);color:var(--cyan)}
 .ib.live{border-color:var(--pink);color:var(--pink);box-shadow:0 0 16px rgba(255,111,174,.45)}
-.lock{font:700 10px var(--f-mono);padding:1px 6px;border-radius:6px;background:var(--yellow);color:#2a1a00;letter-spacing:.04em}
+.lock{font:700 10px var(--f-mono);padding:1px 6px;border-radius:6px;background:#ffe46b;color:#2a1a00;letter-spacing:.04em}
 
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
-.tag{display:inline-block;font:700 11px var(--f-body);letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted)}
-.tag.ai{background:rgba(255,111,174,.16);color:#ffb3d3}
+.tag{display:inline-block;font:700 11px var(--f-body);letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:var(--lv0);color:var(--muted)}
+.tag.ai{background:rgba(255,111,174,.16);color:var(--pink-soft)}
 .tag.ex{background:rgba(255,228,107,.14);color:var(--yellow)}
 .tag.ok{background:rgba(116,240,189,.14);color:var(--good)}
 .tag.pro{background:rgba(255,228,107,.18);color:var(--yellow)}
 
-input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],textarea,select{width:100%;background:rgba(10,6,28,.55);border:1px solid var(--line2);padding:10px 12px;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],textarea,select{width:100%;background:var(--field);border:1px solid var(--line2);padding:10px 12px;border-radius:12px;transition:border-color .2s,box-shadow .2s}
 textarea{resize:vertical;min-height:90px;line-height:1.55}
 select option{background:var(--panel-solid)}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(95,227,255,.18)}
 .lbl{display:block;font:700 12px var(--f-body);letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
-.seg{display:inline-flex;padding:3px;gap:3px;background:rgba(10,6,28,.45);border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
+.seg{display:inline-flex;padding:3px;gap:3px;background:var(--field2);border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
 .seg button{background:none;border:0;padding:7px 13px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:700;font-size:13.5px}
 .seg button[aria-pressed="true"]{background:rgba(95,227,255,.16);color:var(--text);box-shadow:inset 0 0 0 1px rgba(95,227,255,.35)}
 .seg button:disabled{opacity:.4}
@@ -141,12 +158,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan);bo
 /* колода */
 .tabs{display:flex;gap:6px;margin-bottom:18px}
 .tabs button{background:none;border:0;padding:9px 16px;border-radius:12px;cursor:pointer;color:var(--muted);font-weight:700}
-.tabs button[aria-selected="true"]{color:var(--text);background:rgba(255,255,255,.08)}
+.tabs button[aria-selected="true"]{color:var(--text);background:var(--lv0)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .tlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
 .trow{display:grid;grid-template-columns:56px minmax(0,1fr) 150px auto;gap:14px;align-items:center;padding:13px 16px;border-top:1px solid var(--line)}
 .trow:first-child{border-top:0}
-.trow.open{background:rgba(255,255,255,.04)}
+.trow.open{background:var(--hover)}
 .tnum{font:700 13px var(--f-mono);color:var(--cyan);background:rgba(95,227,255,.1);border-radius:10px;text-align:center;padding:5px 0}
 .ttitle{font-weight:600;min-width:0}
 .ttitle small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:500}
@@ -154,16 +171,16 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan);bo
 .mbar i{position:absolute;inset:0 auto 0 0;display:block;border-radius:999px}
 .mlab{font-size:12px;color:var(--muted);margin-top:5px}
 .tacts{display:flex;gap:6px;justify-content:flex-end}
-.tcards{padding:8px 16px 18px 86px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
-.citem{border:1px solid var(--line);background:rgba(20,14,46,.55);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.tcards{padding:8px 16px 18px 86px;background:var(--hover);display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+.citem{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .citem .cq{font-weight:700}
 .citem details summary{cursor:pointer;font-weight:700;font-size:12.5px;color:var(--muted);list-style:none}
 .citem details summary::before{content:"▸ ";color:var(--cyan)}
 .citem details[open] summary::before{content:"▾ "}
 .citem details[open] summary{margin-bottom:6px}
 .cfoot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
-.src{font:600 12px var(--f-body);background:rgba(255,111,174,.12);border:1px solid rgba(255,111,174,.3);color:#ffc2dc;padding:3px 10px;border-radius:999px;cursor:pointer;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.src:hover{border-color:var(--pink);color:#fff}
+.src{font:600 12px var(--f-body);background:rgba(255,111,174,.12);border:1px solid rgba(255,111,174,.3);color:var(--pink-soft);padding:3px 10px;border-radius:999px;cursor:pointer;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src:hover{border-color:var(--pink);color:var(--text)}
 .chk{font:600 12px var(--f-body);border:1px dashed rgba(255,228,107,.5);color:var(--yellow);padding:3px 10px;border-radius:999px}
 .spin{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -184,7 +201,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan);bo
 .qtext{font-size:19.5px;font-weight:600;line-height:1.5}
 .atext{margin-top:22px;padding-top:20px;border-top:1px solid var(--line2)}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.grades button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:14px;cursor:pointer;font-weight:700;transition:all .2s}
+.grades button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;background:var(--hover);border:1px solid var(--line2);border-radius:14px;cursor:pointer;font-weight:700;transition:all .2s}
 .grades button small{font-size:12px;color:var(--muted);font-weight:500}
 .grades button kbd{font:10px var(--f-mono);color:var(--dim)}
 .grades .g0:hover,.grades .g0.sug{border-color:var(--bad);color:var(--bad);background:rgba(255,123,149,.08)}
@@ -207,7 +224,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan);bo
 .chip[aria-pressed="true"]{border-color:var(--cyan);color:var(--text);background:rgba(95,227,255,.12)}
 
 /* экзамен */
-.exam-ticket{border:1px solid var(--line2);border-radius:20px;background:linear-gradient(160deg,rgba(56,42,104,.7),rgba(30,22,62,.7));padding:26px 28px;position:relative;box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.exam-ticket{border:1px solid var(--line2);border-radius:20px;background:var(--ticket-bg);padding:26px 28px;position:relative;box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .exam-ticket .hdr{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap}
 .exam-ticket .hdr b{font:600 20px var(--f-display)}
 .timer{font:700 26px var(--f-mono);color:var(--cyan);font-variant-numeric:tabular-nums}
@@ -252,19 +269,19 @@ table.t td{padding:9px 10px;border-bottom:1px solid var(--line);font-variant-num
 
 /* модальные окна */
 .modal-bg{position:fixed;inset:0;background:rgba(10,5,28,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:50}
-.modal{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(170deg,#2a1f52,#1d1540);border:1px solid var(--line2);border-radius:22px;padding:24px 26px;box-shadow:0 30px 90px rgba(5,0,20,.6)}
+.modal{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--modal-bg);animation:modalIn .22s cubic-bezier(.2,.9,.3,1.2);border:1px solid var(--line2);border-radius:22px;padding:24px 26px;box-shadow:0 30px 90px rgba(5,0,20,.6)}
 .modal.wide{width:min(1100px,100%)}
 .modal-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
 .modal-f{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
 .ed-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .ed-tools{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
-.ed-tools button{font:600 12.5px var(--f-body);padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line2);cursor:pointer;color:var(--muted)}
+.ed-tools button{font:600 12.5px var(--f-body);padding:5px 10px;border-radius:8px;background:var(--hover);border:1px solid var(--line2);cursor:pointer;color:var(--muted)}
 .ed-tools button:hover{border-color:var(--cyan);color:var(--text)}
-.preview{border:1px solid var(--line);background:rgba(10,6,28,.45);border-radius:14px;padding:14px;min-height:120px;overflow:auto}
+.preview{border:1px solid var(--line);background:var(--field2);border-radius:14px;padding:14px;min-height:120px;overflow:auto}
 .frag{border-left:3px solid var(--pink);padding:6px 0 6px 14px;white-space:pre-wrap}
-mark{background:rgba(255,111,174,.35);color:#fff;padding:0 3px;border-radius:4px}
+mark{background:rgba(255,111,174,.35);color:var(--text);padding:0 3px;border-radius:4px}
 .toast-wrap{position:fixed;right:18px;bottom:calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:8px;z-index:60}
-.toast{background:#2a1f52;border:1px solid var(--line2);border-left:4px solid var(--cyan);border-radius:14px;padding:11px 15px;max-width:360px;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);animation:draw .25s ease-out}
+.toast{background:var(--toast-bg);border:1px solid var(--line2);border-left:4px solid var(--cyan);border-radius:14px;padding:11px 15px;max-width:360px;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);animation:draw .25s ease-out}
 .toast.err{border-left-color:var(--bad)}.toast.ai{border-left-color:var(--pink)}
 .cheat{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:8px}
 .cheat code{font:12px var(--f-mono);color:var(--yellow)}
@@ -274,17 +291,17 @@ mark{background:rgba(255,111,174,.35);color:#fff;padding:0 3px;border-radius:4px
 .rich>*:first-child{margin-top:0}.rich>*:last-child{margin-bottom:0}
 .rich p{margin:.45em 0}
 .rich ul,.rich ol{margin:.4em 0;padding-left:1.4em}
-.rich code{font:13px var(--f-mono);background:rgba(95,227,255,.1);padding:1px 6px;border-radius:6px;color:#c6f4ff}
-.rich pre.code{background:rgba(8,4,22,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;margin:.6em 0}
-.rich pre.code code{background:none;padding:0;color:#e2dcff;font-size:13px;line-height:1.6}
+.rich code{font:13px var(--f-mono);background:rgba(95,227,255,.1);padding:1px 6px;border-radius:6px;color:var(--code-c)}
+.rich pre.code{background:var(--pre-bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;margin:.6em 0}
+.rich pre.code code{background:none;padding:0;color:var(--pre-c);font-size:13px;line-height:1.6}
 .rich table{border-collapse:collapse;margin:.6em 0;display:block;overflow-x:auto}
 .rich th,.rich td{border:1px solid var(--line2);padding:6px 11px;text-align:left}
-.rich th{background:rgba(255,255,255,.06);font-weight:700}
+.rich th{background:var(--lv0);font-weight:700}
 .rich blockquote{margin:.5em 0;padding-left:12px;border-left:3px solid var(--pink);color:var(--muted)}
 .math-d{overflow-x:auto;overflow-y:hidden;margin:.55em 0;padding:2px 0}
 mjx-container{color:inherit}
 mjx-container[display="true"]{margin:.3em 0!important}
-.graph-box,.mermaid-box{margin:.6em 0;border:1px solid var(--line);border-radius:12px;background:rgba(8,4,22,.6);padding:8px;overflow-x:auto}
+.graph-box,.mermaid-box{margin:.6em 0;border:1px solid var(--line);border-radius:12px;background:var(--pre-bg);padding:8px;overflow-x:auto}
 .graph-box canvas{display:block;width:100%;height:240px}
 .graph-leg{display:flex;gap:12px;flex-wrap:wrap;font:12px var(--f-mono);padding:6px 4px 0}
 .mermaid-box svg{max-width:100%;height:auto}
@@ -294,17 +311,153 @@ mjx-container[display="true"]{margin:.3em 0!important}
 .hljs-number,.hljs-literal{color:var(--yellow)}
 .hljs-comment{color:#8576b3;font-style:italic}
 .hljs-title,.hljs-title.function_{color:var(--cyan)}
-.hljs-params,.hljs-variable{color:#e2dcff}
+.hljs-params,.hljs-variable{color:var(--pre-c)}
+[data-theme="light"] .hljs-keyword,[data-theme="light"] .hljs-built_in{color:#c2185b}[data-theme="light"] .hljs-string{color:#0f8a5f}[data-theme="light"] .hljs-comment{color:#8a80ad}
 .hljs-type{color:#ffd28a}
 
+
+/* ===== живой интерфейс: анимации, тема, новые экраны ===== */
+main.enter>*{animation:fadeUp .38s cubic-bezier(.2,.8,.2,1) both}
+main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animation-delay:.08s}main.enter>*:nth-child(4){animation-delay:.12s}main.enter>*:nth-child(5){animation-delay:.16s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.logo{background-size:200% 200%;animation:logoShift 8s ease-in-out infinite}
+@keyframes logoShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.dot.pulse{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.6}}
+.sub{margin:6px 0 0;font-size:14px;max-width:64ch}
+.deck{position:relative;overflow:hidden}
+.deck::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;pointer-events:none}
+.deck:hover::after,.deck:focus-visible::after{opacity:1}
+.deck:hover{box-shadow:0 18px 50px rgba(95,227,255,.12),var(--shadow)}
+.atext{animation:fadeUp .35s ease-out}
+.aires{animation:fadeUp .3s ease-out}
+.side-tools{display:flex;gap:6px;align-items:center}
+.theme-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line2);border-radius:10px;padding:6px 10px;cursor:pointer;color:var(--muted);font-weight:600;font-size:12.5px}
+.theme-btn:hover{color:var(--text);border-color:var(--cyan)}
+.theme-fab{display:none;position:fixed;top:calc(10px + var(--safe-t));right:12px;z-index:31;width:38px;height:38px;border-radius:12px;place-items:center;background:var(--side-bg-m);border:1px solid var(--line2);cursor:pointer;font-size:17px;box-shadow:var(--shadow)}
+.notice{position:fixed;left:calc(50% + 120px);bottom:calc(18px + var(--safe-b));transform:translateX(-50%);z-index:45;display:flex;gap:12px;align-items:center;width:min(720px,calc(100% - 24px));padding:10px 12px 10px 16px;border-radius:16px;background:var(--modal-bg);border:1px solid rgba(255,111,174,.4);box-shadow:var(--shadow);animation:fadeUp .4s ease-out}
+.notice[hidden]{display:none}.notice-ic{font-size:18px}
+.shared-box{border:1px solid rgba(116,240,189,.35);background:linear-gradient(135deg,rgba(116,240,189,.10),rgba(95,227,255,.06));border-radius:14px;padding:12px 14px}
+.shared-box.off{border-color:rgba(255,196,107,.4);background:rgba(255,196,107,.08)}
+.mini-ring{flex:none;color:var(--text)}
+.streak-chip{font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,160,60,.16);color:#ffb35c}
+[data-theme="light"] .streak-chip,[data-theme="light"] .streak{color:#c76a00}
+.exam-strip{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 16px;margin:-6px 0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.es-ic{font-size:22px}.exam-strip .grow{flex:1 1 260px}
+.cnote{font-size:13.5px;padding:8px 12px;border-radius:10px;background:rgba(255,228,107,.10);border-left:3px solid var(--yellow)}
+.how{margin-top:14px;padding:14px 16px}.how summary{cursor:pointer}
+.chat{display:flex;flex-direction:column}
+.chat-log{display:flex;flex-direction:column;gap:12px;max-height:min(60vh,560px);overflow-y:auto;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);min-height:220px}
+.chat-empty{margin:auto;text-align:center;max-width:44ch}.chat-empty .em-ic{font-size:36px}
+.msg{display:flex}.msg.u{justify-content:flex-end}
+.bubble{max-width:min(78%,640px);padding:11px 15px;border-radius:18px;animation:fadeUp .25s ease-out;overflow-wrap:anywhere}
+.msg.u .bubble{background:linear-gradient(135deg,var(--pri-a),var(--pri-b));color:#0e0a26;border-bottom-right-radius:6px;font-weight:600;white-space:pre-wrap}
+.msg.a .bubble{background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.src.mini{display:inline-block;padding:0 7px;font-size:11px;vertical-align:1px;margin:0 2px}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:typing 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{30%{transform:translateY(-5px);opacity:1}0%,60%,100%{opacity:.4}}
+.chat-in{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.chat-in textarea{min-height:64px}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+/* админка */
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;align-items:start}
+.adm-login{max-width:480px;margin:20px auto;text-align:center;align-items:center}
+.adm-login .keyrow{width:100%}
+.adm-lock{font-size:42px;filter:drop-shadow(0 6px 18px rgba(255,111,174,.4))}
+.adm-status.on{border-color:rgba(116,240,189,.35)}.adm-status.off{border-color:rgba(255,123,149,.35)}
+.adm-orb{width:16px;height:16px;border-radius:50%;background:var(--bad);box-shadow:0 0 14px var(--bad)}
+.adm-status.on .adm-orb{background:var(--good);box-shadow:0 0 0 0 rgba(116,240,189,.6);animation:orb 2s infinite}
+@keyframes orb{0%{box-shadow:0 0 0 0 rgba(116,240,189,.55)}70%{box-shadow:0 0 0 14px rgba(116,240,189,0)}100%{box-shadow:0 0 0 0 rgba(116,240,189,0)}}
+.adm-status .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-status .kpi{padding:10px 12px}.adm-status .kpi b{font-size:20px}
+.qr-box{display:grid;place-items:center;background:#fff;border-radius:16px;padding:10px;width:200px;max-width:100%;aspect-ratio:1;margin:0 auto}
+.qr-box svg{width:100%;height:100%}
+.qr-box.big{width:min(420px,80vw)}
+.ib.danger:hover,.ib.armed{border-color:var(--bad);color:var(--bad)}
+/* тесты */
+.quiz-card .qz-ic{font-size:22px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--lv0)}
+.spark-row{display:flex;align-items:flex-end;gap:4px;height:34px}
+.spark-row i{flex:1;max-width:22px;border-radius:5px 5px 2px 2px;min-height:4px;transition:height .4s}
+.big-empty{padding:44px 24px}.big-empty .em-ic{font-size:44px;margin-bottom:8px}.big-empty p{max-width:46ch;margin:8px auto 16px}
+.mode-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mode-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line2);background:var(--hover);cursor:pointer;transition:all .2s}
+.mode-card .mc-ic{font-size:22px}.mode-card small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.mode-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.mode-card[aria-pressed="true"]{border-color:var(--cyan);background:linear-gradient(135deg,rgba(95,227,255,.16),rgba(155,123,255,.10));box-shadow:0 0 0 1px var(--cyan) inset}
+.btn.big{padding:12px 24px;font-size:15.5px;border-radius:14px}
+.hist-svg{width:100%;height:auto;margin-bottom:6px}
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qitem{display:flex;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);backdrop-filter:blur(14px)}
+.qnum{font:700 13px var(--f-mono);color:var(--cyan);background:rgba(95,227,255,.1);border-radius:10px;min-width:34px;height:30px;display:grid;place-items:center}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-top:8px}
+.qopt{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:6px 10px;border-radius:10px;background:var(--hover);color:var(--muted)}
+.qopt.ok{background:rgba(116,240,189,.12);color:var(--text);box-shadow:inset 0 0 0 1px rgba(116,240,189,.45)}
+.qopt .ol,.qz-opt .ol{font:700 12px var(--f-mono);min-width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--lv0);color:var(--muted);flex:none}
+.qopt.ok .ol{background:var(--good);color:#06291c}
+.qz-card{transition:box-shadow .3s,border-color .3s}
+.qz-card.is-right{border-color:rgba(116,240,189,.5);box-shadow:0 0 0 1px rgba(116,240,189,.25),0 18px 60px rgba(116,240,189,.12)}
+.qz-card.is-wrong{border-color:rgba(255,123,149,.5)}
+.qz-card.pop{animation:pop .45s ease-out}
+@keyframes pop{30%{transform:scale(1.015)}100%{transform:none}}
+.qz-opts{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.qz-opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line2);background:var(--hover);cursor:pointer;font-size:16px;font-weight:600;transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+.qz-opt:hover:not(:disabled){border-color:var(--cyan);transform:translateX(3px);background:rgba(95,227,255,.06)}
+.qz-opt:disabled{cursor:default}
+.qz-opt.chosen{border-color:var(--cyan);background:rgba(95,227,255,.12);box-shadow:0 0 0 1px var(--cyan) inset}
+.qz-opt.chosen .ol{background:var(--cyan);color:#06202a}
+.qz-opt.right{border-color:var(--good);background:rgba(116,240,189,.14);animation:rightIn .4s ease-out}
+.qz-opt.right .ol{background:var(--good);color:#06291c}
+.qz-opt.wrong{border-color:var(--bad);background:rgba(255,123,149,.12);animation:shake .4s}
+.qz-opt.wrong .ol{background:var(--bad);color:#2a0710}
+.qz-opt.dim{opacity:.5}
+.qz-opt .mk{font-weight:800;font-size:18px}.qz-opt.right .mk{color:var(--good)}.qz-opt.wrong .mk{color:var(--bad)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes rightIn{50%{transform:scale(1.02)}}
+.qz-fb{margin-top:16px;padding:14px 16px;border-radius:14px;animation:fadeUp .3s ease-out}
+.qz-fb.ok{background:rgba(116,240,189,.10);border:1px solid rgba(116,240,189,.35)}
+.qz-fb.bad{background:rgba(255,123,149,.08);border:1px solid rgba(255,123,149,.35)}
+.gain{font:700 18px var(--f-display);color:var(--yellow);animation:floatUp .9s ease-out both}
+@keyframes floatUp{from{opacity:0;transform:translateY(10px) scale(.8)}to{opacity:1;transform:none}}
+.blitz-pts{font:600 15px var(--f-display);color:var(--yellow)}
+.streak{font:700 14px var(--f-body);padding:2px 10px;border-radius:999px;background:rgba(255,160,60,.18);color:#ffb35c;animation:pop .4s}
+.blitz-bar{height:5px;border-radius:999px;background:var(--lv0);overflow:hidden;margin:-12px 0 16px}
+.blitz-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--yellow),var(--bad));transform-origin:left;animation:drain linear forwards}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.timer.sm{font-size:16px}
+.qe-row input[type=text]{flex:1}
+.qe-ok{display:flex;align-items:center;gap:6px;cursor:pointer;font:700 12px var(--f-mono);color:var(--muted)}
+.qe-ok input{width:18px;height:18px;accent-color:var(--good)}
+.qz-result .res-top{display:flex;gap:28px;align-items:center;flex-wrap:wrap}.qz-result .res-top>.stack{flex:1 1 300px}
+.ring-wrap{position:relative;width:150px;height:150px;flex:none}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--lv0);stroke-width:10}
+.ring-fg{fill:none;stroke-width:10;stroke-linecap:round;animation:ringIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringIn{from{stroke-dashoffset:327}}
+.ring-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px}
+.ring-txt b{font:600 40px var(--f-display);font-variant-numeric:tabular-nums}.ring-txt span{font-weight:700;color:var(--muted);margin-top:12px}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:80}
+.gen-ov{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(10,5,28,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadeUp .25s}
+.gen-card{width:min(420px,calc(100% - 32px));background:var(--modal-bg);border:1px solid var(--line2);border-radius:24px;padding:28px;text-align:center;box-shadow:0 30px 90px rgba(5,0,20,.5)}
+.gen-card p{margin:6px 0 16px}
+.gen-orb{position:relative;width:64px;height:64px;margin:0 auto 14px}
+.gen-orb span{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:var(--pink);animation:sp 1.2s linear infinite}
+.gen-orb span:nth-child(2){inset:8px;border-top-color:var(--cyan);animation-duration:1.6s;animation-direction:reverse}
+.gen-orb span:nth-child(3){inset:16px;border-top-color:var(--yellow);animation-duration:.9s}
+.skel-list{display:flex;flex-direction:column;gap:10px;text-align:left}
+.skel{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--hover)}
+.skel i{display:block;height:9px;border-radius:6px;background:linear-gradient(90deg,var(--lv0) 0%,rgba(255,255,255,.18) 50%,var(--lv0) 100%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.skel i:nth-child(1){width:80%}.skel i:nth-child(2){width:55%}.skel i:nth-child(3){width:65%}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (max-width:820px){.mode-cards{grid-template-columns:1fr}.mode-card{flex-direction:row;align-items:center;gap:12px}.mode-card small{display:none}.qz-opt{font-size:15px;padding:12px 14px}.ring-wrap{width:120px;height:120px}.notice{left:50%;bottom:calc(84px + var(--safe-b))}}
 @media (max-width:980px){.two{grid-template-columns:1fr}.ed-grid{grid-template-columns:1fr}}
 @media (max-width:820px){
   .app{grid-template-columns:1fr}
   main{padding:calc(20px + var(--safe-t)) 16px calc(100px + var(--safe-b))}
-  .side{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;height:auto;flex-direction:row;padding:8px 10px calc(8px + var(--safe-b));border-right:0;border-top:1px solid var(--line);background:rgba(20,15,43,.88)}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;height:auto;flex-direction:row;padding:6px 6px calc(6px + var(--safe-b));border-right:0;border-top:1px solid var(--line);background:var(--side-bg-m)}
   .brand,.side-foot{display:none}
   .nav{flex-direction:row;justify-content:space-around;width:100%;gap:2px}
-  .nav button{flex-direction:column;gap:3px;padding:6px 4px;font-size:11px;flex:1;align-items:center;position:relative}
+  .nav button{flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;flex:1;align-items:center;position:relative;min-width:0}
+  .nav button .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .theme-fab{display:grid!important}
   .nav button .badge{position:absolute;top:0;right:14%;margin:0;font-size:10px;padding:0 6px}
   .trow{grid-template-columns:48px minmax(0,1fr)}
   .trow .tm{grid-column:2}
@@ -314,7 +467,7 @@ mjx-container[display="true"]{margin:.3em 0!important}
   .qcard{padding:22px;min-width:0;overflow-wrap:anywhere}
   .qcard pre,.qcard table{max-width:100%;overflow-x:auto;display:block}
   main{overflow-x:hidden}
-  .row:has(> [data-act="rv-check"]){position:sticky;bottom:calc(78px + var(--safe-b));z-index:20;padding:10px;border-radius:16px;background:rgba(20,15,43,.94);border:1px solid var(--line)}
+  .row:has(> [data-act="rv-check"]){position:sticky;bottom:calc(78px + var(--safe-b));z-index:20;padding:10px;border-radius:16px;background:var(--side-bg-m);border:1px solid var(--line)}
   .toolbar{flex-wrap:wrap}
   .toast-wrap{bottom:calc(84px + var(--safe-b));left:16px;right:16px}
 }
@@ -323,6 +476,7 @@ mjx-container[display="true"]{margin:.3em 0!important}
 <script>
 window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],processEscapes:false},
   svg:{fontCache:"local"},startup:{typeset:false},options:{enableMenu:false}};
+(function(){var t;try{t=JSON.parse(localStorage.getItem("bk:theme"))}catch(e){}t=t||"dark";var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();
 </script>
 </head>
 <body>
@@ -332,6 +486,7 @@ window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],proc
     <nav class="nav" id="nav">
       <button data-nav="decks"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg><span class="l">Колоды</span></button>
       <button data-nav="review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v5h5"/></svg><span class="l">Повторение</span><span class="badge" id="dueBadge" hidden></span></button>
+      <button data-nav="quiz"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h1M8 12h1M8 16h1M12 8h4M12 12h4M12 16h4"/></svg><span class="l">Тесты</span></button>
       <button data-nav="exam"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-7-4-7 4V5a2 2 0 0 1 2-2z"/></svg><span class="l">Экзамен</span></button>
       <button data-nav="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7"/></svg><span class="l">Статистика</span></button>
       <button data-nav="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="l">Профиль</span></button>
@@ -340,10 +495,13 @@ window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],proc
       <div id="planStat"></div>
       <div id="syncStat"><span class="dot"></span>данные: на этом устройстве</div>
       <div id="aiStat"><span class="dot"></span>ИИ: не подключён</div>
+      <div class="side-tools"><button class="theme-btn" data-act="theme-toggle" id="themeBtn" title="Сменить тему">🌙 Тёмная тема</button></div>
     </div>
   </aside>
   <main id="main" aria-live="polite"></main>
+  <div class="notice" id="notice" hidden></div>
 </div>
+<button class="theme-fab" data-act="theme-toggle" id="themeFab" aria-label="Сменить тему">🌙</button>
 <div class="toast-wrap" id="toasts"></div>
 <div id="modalRoot"></div>
 <script>
@@ -371,6 +529,7 @@ const LIBS = {
   pdfw: ["vendor/pdf.worker.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"],
   pdf: ["vendor/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"],
   mammoth: ["vendor/mammoth.browser.min.js", "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"],
+  qr: ["vendor/qrcode.min.js", "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"],
 };
 const _libs = {}, LIBSRC = {};
 function loadOne(src) {
@@ -384,7 +543,7 @@ function loadLib(name) {
 }
 
 /* ============ состояние ============ */
-let S = { decks: {}, materials: {}, meta: defaultMeta() };
+let S = { decks: {}, materials: {}, quizzes: {}, meta: defaultMeta() };
 const UI = { view: "decks", deckId: null, tab: "tickets", open: new Set(), busy: new Set(), q: "", weak: false };
 const CAP = { tts: null, dict: null };
 let cloudReady = false;
@@ -394,10 +553,23 @@ const LS = {
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } },
 };
 const API = ((window.BK_CONFIG && BK_CONFIG.apiBase) || "").replace(/\/$/, "");
+/* --- тема: тёмная, светлая или как в системе --- */
+function themeNow() { return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+function applyTheme(t) {
+  const l = t === "light" || (t === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+  document.documentElement.setAttribute("data-theme", l ? "light" : "dark");
+  const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = l ? "#f5f2fc" : "#140f2b";
+  const b = document.getElementById("themeBtn"); if (b) b.textContent = l ? "☀️ Светлая тема" : "🌙 Тёмная тема";
+  const f = document.getElementById("themeFab"); if (f) f.textContent = l ? "☀️" : "🌙";
+}
+function setTheme(t) { LS.set("bk:theme", t); applyTheme(t); if (typeof _mmInit !== "undefined") _mmInit = false; if (typeof render === "function" && !(UI.view === "review" && RV && RV.answer) && !(UI.view === "quiz" && QZ.run && !QZ.run.done)) render(); }
 /* Автономный режим: сайт открыт как файл (или так задано в config) и сервера нет. Нейросеть зовём напрямую, Pro открыт локально. */
 const STANDALONE = location.protocol === "file:" || !!(window.BK_CONFIG && BK_CONFIG.standalone);
 let ACC = LS.get("bk:auth", null);           // {token, user}
-let AICFG = Object.assign({ provider: "deepseek", model: "", key: "", base_url: "", useServer: false }, LS.get("bk:ai", {}));
+let AICFG = Object.assign({ provider: "gemini", model: "", key: "", base_url: "", mode: "auto" }, LS.get("bk:ai", {}));
+/* Общий ИИ: ключ администратора хранится на прокси (Cloudflare Worker или server.py), пользователю ключ не нужен */
+const SHARED_BASE = (window.BK_CONFIG && BK_CONFIG.aiProxy && !/YOUR-/.test(BK_CONFIG.aiProxy)) ? String(BK_CONFIG.aiProxy).replace(/\/$/, "") : (STANDALONE ? "" : API);
+const SHARED = { st: null, base: SHARED_BASE, avail: !!SHARED_BASE || !STANDALONE };
 let PROVIDERS = {
   deepseek: { title: "DeepSeek", model: "deepseek-chat", vision: false },
   openai: { title: "OpenAI", model: "gpt-4o-mini", vision: true },
@@ -415,8 +587,10 @@ function deckMaterials(deck) { return Object.values(S.materials).filter(m => m.d
 function chunkById(cid) { const [mid, n] = String(cid).split(":"); const m = S.materials[mid]; if (!m) return null; const c = m.chunks[+n]; return c == null ? null : { mat: m, n: +n, text: c }; }
 function isPro() { return STANDALONE || !!(ACC && ACC.user && ACC.user.plan === "pro"); }
 const SERVER_CFG = {};
-function testMode() { return !STANDALONE && !!SERVER_CFG.test_mode; }
-function serverAi() { return !STANDALONE && !!(AICFG.useServer && (testMode() || (isPro() && ACC && ACC.user && ACC.user.server_ai))); }
+function ownAi() { return !!(AICFG.provider && (AICFG.provider === "custom" ? AICFG.base_url : AICFG.key)); }
+function sharedOn() { return !!(SHARED.st && SHARED.st.on); }
+/* Какой ИИ сейчас отвечает: свой ключ пользователя или общий. mode: auto — свой, если есть, иначе общий */
+function serverAi() { if (!sharedOn()) return false; if (AICFG.mode === "shared") return true; if (AICFG.mode === "own") return !ownAi(); return !ownAi(); }
 /* Достаём API-ключ из текста файла (.txt, .env, .json) и угадываем провайдера по виду ключа */
 function parseKeyFile(text) {
   text = String(text || "");
@@ -426,8 +600,29 @@ function parseKeyFile(text) {
   const line = (text.split(/\r?\n/).map(x => x.trim()).find(x => x && !x.startsWith("#")) || "").replace(/^[A-Za-z_]+\s*[=:]\s*/, "").replace(/^["']|["',]+$/g, "");
   return /^[\w.\-]{16,}$/.test(line) ? { key: line, provider: null } : null;
 }
-function aiOn() { return serverAi() || !!(AICFG.provider && (AICFG.provider === "custom" ? AICFG.base_url : AICFG.key)); }
-function visionOn() { if (serverAi()) return true; const p = PROVIDERS[AICFG.provider]; return !!(p && (p.vision || AICFG.provider === "custom" || AICFG.provider === "openrouter")); }
+function aiOn() { return serverAi() || ownAi(); }
+function visionOn() { if (serverAi()) return !!SHARED.st.vision; const p = PROVIDERS[AICFG.provider]; return !!(p && (p.vision || AICFG.provider === "custom" || AICFG.provider === "openrouter")); }
+async function sharedFetch(method, path, body, extra = {}) {
+  if (!SHARED.base && STANDALONE) throw { code: "no_proxy", message: "Общий ИИ не настроен: в config.js не указан адрес прокси (aiProxy)" };
+  const h = { "Content-Type": "application/json" }; if (extra.admin != null) h["X-Admin-Password"] = extra.admin;
+  let r;
+  try { r = await fetch(SHARED.base + path, { method, headers: h, body: body !== undefined ? JSON.stringify(body) : undefined, signal: extra.signal || (window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(95000) : undefined) }); }
+  catch (e) { if (e && e.name === "AbortError") throw { code: "cancelled" }; throw { code: "offline", message: "Общий ИИ недоступен: нет связи с прокси. Проверь интернет" }; }
+  let j = {}; try { j = await r.json(); } catch (e) { }
+  if (!r.ok) throw { code: j.error || "http_" + r.status, message: j.message || "Прокси ответил ошибкой " + r.status };
+  return j;
+}
+async function loadShared() {
+  if (!SHARED.avail) { SHARED.st = null; return; }
+  try { SHARED.st = await sharedFetch("GET", "/api/shared/status"); } catch (e) { SHARED.st = { on: false, err: e.message }; }
+  updateSide(); showNotice();
+}
+function showNotice() {
+  const n = SHARED.st && SHARED.st.notice, el = $("#notice"); if (!el) return;
+  const seen = LS.get("bk:notice", "");
+  if (!n || seen === n) { el.hidden = true; return; }
+  el.hidden = false; el.innerHTML = `<span class="notice-ic">📣</span><span class="grow">${esc(n)}</span><button class="ib" data-act="notice-x" aria-label="Скрыть объявление">✕</button>`;
+}
 
 /* --- сервер --- */
 async function api(method, path, body, signal) {
@@ -457,6 +652,7 @@ function touch(key) {
   if (key === "meta") S.meta._upd = now;
   else if (key.startsWith("deck-") && S.decks[key.slice(5)]) S.decks[key.slice(5)]._upd = now;
   else if (key.startsWith("mat-") && S.materials[key.slice(4)]) S.materials[key.slice(4)]._upd = now;
+  else if (key.startsWith("quiz-") && S.quizzes[key.slice(5)]) S.quizzes[key.slice(5)]._upd = now;
   dirty.add(key); saveLocalSoon(); saveCloudSoon();
 }
 let _lt = 0, _ct = 0;
@@ -474,6 +670,7 @@ async function flushCloud() {
       if (key === "meta") body = { kind: "meta", meta: S.meta };
       else if (key.startsWith("deck-")) { const d = S.decks[key.slice(5)]; if (d) body = { kind: "deck", deck: d }; }
       else if (key.startsWith("mat-")) { const m = S.materials[key.slice(4)]; if (m) body = { kind: "mat", mat: m }; }
+      else if (key.startsWith("quiz-")) { const z = S.quizzes[key.slice(5)]; if (z) body = { kind: "quiz", quiz: z }; }
       if (!body) continue;
       try { await api("PUT", "/api/sync/" + key, body); }
       catch (e) {
@@ -490,21 +687,23 @@ async function syncPull() {
   setSync("warn", "синхронизация…");
   try {
     const { docs } = await api("GET", "/api/sync");
-    if (_pristine && docs.length) { S = { decks: {}, materials: {}, meta: defaultMeta() }; }
+    if (_pristine && docs.length) { S = { decks: {}, materials: {}, quizzes: {}, meta: defaultMeta() }; }
     const seen = new Set();
     for (const d of docs) {
       const v = d.body || {}; seen.add(d.key);
       if (v.kind === "deck" && v.deck) { const loc = S.decks[v.deck.id]; if (!loc || (v.deck._upd || 0) > (loc._upd || 0)) S.decks[v.deck.id] = v.deck; else if ((loc._upd || 0) > (v.deck._upd || 0)) dirty.add(d.key); }
       else if (v.kind === "mat" && v.mat) { const loc = S.materials[v.mat.id]; if (!loc || (v.mat._upd || 0) > (loc._upd || 0)) S.materials[v.mat.id] = v.mat; else if ((loc._upd || 0) > (v.mat._upd || 0)) dirty.add(d.key); }
+      else if (v.kind === "quiz" && v.quiz) { const loc = S.quizzes[v.quiz.id]; if (!loc || (v.quiz._upd || 0) > (loc._upd || 0)) S.quizzes[v.quiz.id] = v.quiz; else if ((loc._upd || 0) > (v.quiz._upd || 0)) dirty.add(d.key); }
       else if (v.kind === "meta" && v.meta) { if ((v.meta._upd || 0) > (S.meta._upd || 0)) S.meta = Object.assign(defaultMeta(), v.meta); else if ((S.meta._upd || 0) > (v.meta._upd || 0)) dirty.add("meta"); }
     }
     if (!_pristine || !docs.length) {
       Object.keys(S.decks).forEach(id => { if (!seen.has("deck-" + id)) dirty.add("deck-" + id); });
       Object.keys(S.materials).forEach(id => { if (!seen.has("mat-" + id)) dirty.add("mat-" + id); });
+      Object.keys(S.quizzes).forEach(id => { if (!seen.has("quiz-" + id)) dirty.add("quiz-" + id); });
       if (!seen.has("meta")) dirty.add("meta");
     }
     cloudReady = true; saveLocalSoon(); setSync("on", "синхронизировано");
-    if (["decks", "deck", "stats"].includes(UI.view)) render();
+    if (["decks", "deck", "stats", "quiz"].includes(UI.view) && !(QZ && QZ.run)) render();
     flushCloud();
   } catch (e) { setSync("warn", e.code === "offline" ? "нет связи, работаю на устройстве" : "синхронизация недоступна"); }
 }
@@ -512,7 +711,7 @@ function setSync(kind, text) { const el = $("#syncStat"); if (el) el.innerHTML =
 function updateSide() {
   const p = $("#planStat"); if (p) p.innerHTML = ACC ? (isPro() ? `<span class="lock">PRO</span> ${esc(ACC.user.name || ACC.user.email)}` : esc(ACC.user.name || ACC.user.email)) : "без аккаунта";
   if (!isPro()) setSync("", "на этом устройстве");
-  const a = $("#aiStat"); if (a) a.innerHTML = aiOn() ? `<span class="dot ai"></span>ИИ: ${esc(serverAi() ? "встроенный" : (PROVIDERS[AICFG.provider] || {}).title || AICFG.provider)}` : `<span class="dot warn"></span>ИИ: не подключён`;
+  const a = $("#aiStat"); if (a) a.innerHTML = aiOn() ? `<span class="dot ai ${AISTAT.busy ? "pulse" : ""}"></span>ИИ: ${esc(serverAi() ? "общий" : (PROVIDERS[AICFG.provider] || {}).title || AICFG.provider)}${AISTAT.busy ? " · думает…" : ""}` : `<span class="dot warn"></span>ИИ: не подключён`;
 }
 function defaultMeta() { return { order: [], days: {}, exams: [], newToday: {}, settings: { newPerSession: 20, rate: 1 } }; }
 let _pristine = true;
@@ -542,16 +741,20 @@ function cardMastery(c) {
 }
 function ticketStat(deck, t) {
   const cs = deck.cards.filter(c => c.t === t.id);
-  if (!cs.length) return { m: t.exam != null ? t.exam / 100 : null, n: 0, seen: 0, due: 0 };
+  const extra = (m) => { if (t.exam != null) m = m == null ? t.exam / 100 : 0.7 * m + 0.3 * (t.exam / 100); if (t.quiz != null) m = m == null ? t.quiz / 100 : 0.8 * m + 0.2 * (t.quiz / 100); return m; };
+  if (!cs.length) return { m: extra(null), n: 0, seen: 0, due: 0 };
   const ms = cs.map(cardMastery), seen = ms.filter(x => x != null).length;
-  let m = seen ? sum(ms.map(x => x ?? 0)) / cs.length : null;
-  if (t.exam != null) m = m == null ? t.exam / 100 : 0.7 * m + 0.3 * (t.exam / 100);
+  let m = extra(seen ? sum(ms.map(x => x ?? 0)) / cs.length : null);
   const due = cs.filter(c => c.hist && c.hist.length && c.due <= Date.now()).length;
   return { m, n: cs.length, seen, due };
 }
 function lvClass(m) { return m == null ? "lv-none" : m < 0.45 ? "lv-weak" : m < 0.75 ? "lv-mid" : "lv-ok"; }
 function lvLabel(m) { return m == null ? "не начат" : m < 0.45 ? "слабый" : m < 0.75 ? "в процессе" : "уверенно"; }
 function lvColor(m) { return m == null ? "var(--lv0)" : m < 0.45 ? "var(--bad)" : m < 0.75 ? "var(--amber)" : "var(--cyan)"; }
+function deckReady(d) { const ts = d.tickets; if (!ts.length) return 0; return Math.round(sum(ts.map(t => ticketStat(d, t).m ?? 0)) / ts.length * 100); }
+function daysLeft(d) { if (!d.examDate) return null; const t = new Date(d.examDate + "T09:00:00").getTime(); return Math.ceil((t - Date.now()) / DAY); }
+function dailyPlan(d) { const left = daysLeft(d); if (left == null || left <= 0) return null; const todo = d.cards.filter(c => (cardMastery(c) ?? 0) < 0.75).length; return Math.max(1, Math.ceil(todo * 2 / left)); }
+function ringSvg(pct, size = 46, col) { const r = size / 2 - 4, C = 2 * Math.PI * r; return `<svg class="mini-ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--lv0)" stroke-width="4"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col || (pct >= 75 ? "var(--good)" : pct >= 45 ? "var(--amber)" : "var(--pink)")}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${size * 0.27}" font-weight="700" fill="currentColor">${pct}%</text></svg>`; }
 function deckDue(deck) { const now = Date.now(); return deck.cards.filter(c => c.hist && c.hist.length && c.due <= now).length; }
 function deckNew(deck) { return deck.cards.filter(c => !c.hist || !c.hist.length).length; }
 
@@ -607,8 +810,9 @@ async function renderMermaid(box) {
   try {
     await loadLib("mermaid");
     if (!_mmInit) {
-      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", fontFamily: "IBM Plex Sans, sans-serif",
-        themeVariables: { background: "#070912", primaryColor: "#16203a", primaryBorderColor: "#3ee6f0", primaryTextColor: "#e4e7f5", lineColor: "#8b91b4", secondaryColor: "#2a1430", secondaryBorderColor: "#ff3d9a", tertiaryColor: "#11152a", textColor: "#e4e7f5", actorBkg: "#16203a", actorBorder: "#3ee6f0", actorTextColor: "#e4e7f5", signalColor: "#8b91b4", signalTextColor: "#e4e7f5", noteBkgColor: "#2a1430", noteTextColor: "#e4e7f5", noteBorderColor: "#ff3d9a", fontSize: "14px" } });
+      const LT = themeNow() === "light";
+      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: LT ? "default" : "base", fontFamily: "Manrope, sans-serif",
+        themeVariables: LT ? { primaryColor: "#e8f7fc", primaryBorderColor: "#0796bb", primaryTextColor: "#1d1538", lineColor: "#6a6390", secondaryColor: "#fde8f1", tertiaryColor: "#f5f2fc", fontSize: "14px" } : { background: "#070912", primaryColor: "#16203a", primaryBorderColor: "#3ee6f0", primaryTextColor: "#e4e7f5", lineColor: "#8b91b4", secondaryColor: "#2a1430", secondaryBorderColor: "#ff3d9a", tertiaryColor: "#11152a", textColor: "#e4e7f5", actorBkg: "#16203a", actorBorder: "#3ee6f0", actorTextColor: "#e4e7f5", signalColor: "#8b91b4", signalTextColor: "#e4e7f5", noteBkgColor: "#2a1430", noteTextColor: "#e4e7f5", noteBorderColor: "#ff3d9a", fontSize: "14px" } });
       _mmInit = true;
     }
     const { svg } = await mermaid.render(id, src);
@@ -723,23 +927,43 @@ async function directAI(c, prompt, images, maxTokens, signal) {
 }
 async function ai(prompt, o = {}) {
   if (!aiOn()) { openAiSetup(); throw { code: "cancelled" }; }
-  const body = serverAi() ? { use_server_ai: true, prompt } : { provider: AICFG.provider, model: AICFG.model, key: AICFG.key, base_url: AICFG.base_url, prompt };
-  if (o.images) body.images = await Promise.all(Array.from(o.images).map(fileToDataUrl));
+  const images = o.images ? await Promise.all(Array.from(o.images).map(fileToDataUrl)) : undefined;
   if (o.signal && o.signal.aborted) throw { code: "cancelled" };
-  const text = STANDALONE ? await directAI(AICFG, prompt, body.images, 4000, o.signal) : (await api("POST", "/api/ai", body, o.signal)).text;
+  const viaOwn = () => STANDALONE ? directAI(AICFG, prompt, images, 4000, o.signal)
+    : api("POST", "/api/ai", { provider: AICFG.provider, model: AICFG.model, key: AICFG.key, base_url: AICFG.base_url, prompt, images }, o.signal).then(j => j.text);
+  let text;
+  AISTAT.busy++; updateSide();
+  try {
+    if (serverAi()) {
+      try { text = (await sharedFetch("POST", "/api/shared/ai", { prompt, images, max_tokens: o.maxTokens || 4000 }, { signal: o.signal })).text; }
+      catch (e) {
+        // общий ИИ упёрся в лимит или недоступен — пробуем свой ключ, если он есть
+        if (e && e.code !== "cancelled" && ownAi()) text = await viaOwn(); else throw e;
+      }
+    } else {
+      try { text = await viaOwn(); }
+      catch (e) {
+        if (e && ["bad_key", "provider_limit", "no_balance", "provider_unreachable", "offline"].includes(e.code) && sharedOn() && AICFG.mode !== "own") { toast("Твой ключ не сработал, ответил общий ИИ", "ai"); text = (await sharedFetch("POST", "/api/shared/ai", { prompt, images }, { signal: o.signal })).text; }
+        else throw e;
+      }
+    }
+    AISTAT.ok++; AISTAT.last = Date.now();
+  } catch (e) { if (e && e.code !== "cancelled") AISTAT.err++; throw e; }
+  finally { AISTAT.busy--; updateSide(); }
   if (o.onText) o.onText({ text, delta: text });
   return text;
 }
+const AISTAT = { busy: 0, ok: 0, err: 0, last: 0 };
 function openAiSetup() {
   openModal(`<div class="modal-h"><div><div class="eyebrow m">нейросеть</div><h2>Подключи свою нейросеть</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
-    <p>Карточки, проверку ответов и объяснения делает нейросеть, которую ты выберешь: Gemini, DeepSeek, ChatGPT, Claude и другие. Нужен только API-ключ из личного кабинета провайдера. Это бесплатно в любом тарифе.</p>
+    <p>${SHARED.st && SHARED.st.err ? `Общий ИИ сейчас недоступен (${esc(SHARED.st.err)}). ` : SHARED.avail && SHARED.st && !SHARED.st.on ? "Общий ИИ сейчас выключен администратором. " : ""}Карточки, проверку ответов и объяснения делает нейросеть. Можно подключить свою: Gemini, DeepSeek, ChatGPT, Claude и другие. Нужен только API-ключ из личного кабинета провайдера, у Gemini он бесплатный.</p>
     <p class="note">Ключ хранится только на этом устройстве. Если ключ лежит в файле, загрузи его кнопкой ниже: Gemini подключится сразу.</p>
     <div class="modal-f"><button class="btn ghost" data-act="close">Позже</button><label class="btn" for="keyFile2" style="margin-left:auto">Ключ из файла</label><input type="file" id="keyFile2" data-keyfile accept=".txt,.env,.json,.key,text/plain,application/json" hidden><button class="btn pri" data-act="goto-ai">Открыть настройки</button></div>`);
 }
 async function loadKeyFromFile(file) {
   let r = null; try { r = parseKeyFile(await file.text()); } catch (e) { }
   if (!r) { toast("В файле не нашёл ключ. Нужна одна строка с ключом (для Gemini он начинается с AIza)", "err"); return false; }
-  AICFG = Object.assign({}, AICFG, { key: r.key, provider: r.provider || AICFG.provider, model: r.provider ? "" : AICFG.model, useServer: false });
+  AICFG = Object.assign({}, AICFG, { key: r.key, provider: r.provider || AICFG.provider, model: r.provider ? "" : AICFG.model, mode: "own" });
   LS.set("bk:ai", AICFG); AIDRAFT = null; updateSide(); closeModal();
   toast(`Ключ загружен из файла: ${(PROVIDERS[AICFG.provider] || {}).title || AICFG.provider}`, "ai"); return true;
 }
@@ -902,8 +1126,9 @@ async function importBackup(file) {
     <p>В файле ${pl(Object.keys(st.decks).length, "колода", "колоды", "колод")}. Текущие данные на этом устройстве будут заменены.</p>
     <div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="bkOk">Восстановить</button></div>`);
   $("#bkOk", m).onclick = () => {
-    Object.keys(S.decks).forEach(id => removed.add("deck-" + id)); Object.keys(S.materials).forEach(id => removed.add("mat-" + id));
-    S = { decks: st.decks, materials: st.materials || {}, meta: Object.assign(defaultMeta(), st.meta || {}) };
+    Object.keys(S.decks).forEach(id => removed.add("deck-" + id)); Object.keys(S.materials).forEach(id => removed.add("mat-" + id)); Object.keys(S.quizzes).forEach(id => removed.add("quiz-" + id));
+    S = { decks: st.decks, materials: st.materials || {}, quizzes: st.quizzes || {}, meta: Object.assign(defaultMeta(), st.meta || {}) };
+    Object.keys(S.quizzes).forEach(id => { removed.delete("quiz-" + id); touch("quiz-" + id); });
     Object.keys(S.decks).forEach(id => { removed.delete("deck-" + id); touch("deck-" + id); });
     Object.keys(S.materials).forEach(id => { removed.delete("mat-" + id); touch("mat-" + id); });
     touch("meta"); closeModal(); go("decks"); toast("Данные восстановлены");
@@ -914,7 +1139,7 @@ async function importBackup(file) {
 /* ============ пример колоды, чтобы приложение открывалось в рабочем виде ============ */
 function makeDemo() {
   const now = Date.now(), R = String.raw;
-  const d1 = { id: "demomath", name: "Высшая математика", demo: true, strict: true, createdAt: now, tickets: [], cards: [] };
+  const d1 = { id: "demomath", name: "Высшая математика", demo: true, strict: true, examDate: dayKey(now + 6 * DAY), createdAt: now, tickets: [], cards: [] };
   const titles1 = ["Предел функции. Замечательные пределы", "Производная: определение и геометрический смысл", "Определённый интеграл. Формула Ньютона–Лейбница", "Ряды Тейлора и Маклорена", "Комплексные числа. Формула Эйлера", "Дифференциальные уравнения первого порядка"];
   d1.tickets = titles1.map((title, i) => ({ id: "dm-t" + (i + 1), num: i + 1, title }));
   const m1 = { id: "demomat1", deckId: "demomath", name: "Конспект лекций.pdf", kind: "PDF", addedAt: now, chunks: [
@@ -1000,7 +1225,18 @@ sequenceDiagram
 | Слиянием | \\(O(n\\log n)\\) | \\(O(n\\log n)\\) | \\(O(n)\\) |
 | Пузырьком | \\(O(n^2)\\) | \\(O(n^2)\\) | \\(O(1)\\) |`, [2], [], 0),
   ];
-  return { decks: { demomath: d1, demoinf: d2 }, materials: { demomat1: m1, demomat2: m2 }, meta: Object.assign(defaultMeta(), { order: ["demomath", "demoinf"] }) };
+  const Q = (t, q, opts, ok, why, src) => ({ id: "dq" + uid(), q, opts, ok, why, src: ["demomat2:" + src], t });
+  const z1 = { id: "demoquiz", name: "Информатика и сети — разминка", deckId: "demoinf", demo: true, createdAt: now, questions: [
+    Q("di-t1", "Какова временная сложность бинарного поиска?", ["\\(O(n)\\)", "\\(O(\\log n)\\)", "\\(O(n\\log n)\\)", "\\(O(1)\\)"], [1], "На каждом шаге отбрасывается половина массива.", 0),
+    Q("di-t1", "На каком массиве работает бинарный поиск?", ["На любом", "Только на массиве чётной длины", "Только на отсортированном", "Только на массиве чисел"], [2], "Сравнение с серединой имеет смысл, только если массив отсортирован.", 0),
+    Q("di-t2", "В каком порядке идут сообщения при установке TCP-соединения?", ["SYN → ACK → SYN-ACK", "SYN → SYN-ACK → ACK", "ACK → SYN → FIN", "SYN-ACK → SYN → ACK"], [1], "Трёхстороннее рукопожатие: клиент SYN, сервер SYN-ACK, клиент ACK.", 1),
+    Q("di-t3", "Сложность быстрой сортировки в худшем случае:", ["\\(O(n\\log n)\\)", "\\(O(\\log n)\\)", "\\(O(n^2)\\)", "\\(O(n)\\)"], [2], "В среднем O(n log n), в худшем O(n²).", 2),
+    Q("di-t3", "Какие сортировки работают за \\(O(n\\log n)\\) в среднем?", ["Быстрая", "Слиянием", "Пузырьком"], [0, 1], "Пузырёк — O(n²), подходит только для маленьких массивов.", 2),
+    Q("di-t3", "Сколько дополнительной памяти требует сортировка слиянием?", ["\\(O(1)\\)", "\\(O(\\log n)\\)", "\\(O(n^2)\\)", "\\(O(n)\\)"], [3], "Слияние всегда O(n log n), но требует O(n) дополнительной памяти.", 2),
+    Q("di-t4", "Что требует первая нормальная форма (1НФ)?", ["Атомарность всех атрибутов", "Отсутствие транзитивных зависимостей", "Полную зависимость от ключа", "Наличие внешнего ключа"], [0], "1НФ: все атрибуты атомарны.", 3),
+    Q("di-t4", "Что 3НФ требует сверх 2НФ?", ["Атомарности атрибутов", "Составного первичного ключа", "Отсутствия транзитивных зависимостей неключевых атрибутов от ключа", "Индексов на всех полях"], [2], "3НФ: 2НФ и нет транзитивных зависимостей.", 3),
+  ], attempts: [{ t: now - 2 * DAY, mode: "train", score: 5, total: 8, pct: 63, dur: 140000, points: 0, wrong: [] }, { t: now - DAY, mode: "blitz", score: 6, total: 8, pct: 75, dur: 98000, points: 870, wrong: [] }] };
+  return { decks: { demomath: d1, demoinf: d2 }, materials: { demomat1: m1, demomat2: m2 }, quizzes: { demoquiz: z1 }, meta: Object.assign(defaultMeta(), { order: ["demomath", "demoinf"] }) };
 }
 </script>
 <script>
@@ -1009,13 +1245,14 @@ function go(view, deckId) { const h = view === "deck" ? "deck-" + deckId : view;
 function route() {
   const h = location.hash.slice(1);
   if (h.startsWith("deck-") && S.decks[h.slice(5)]) { if (UI.deckId !== h.slice(5)) { UI.tab = "tickets"; UI.q = ""; } UI.view = "deck"; UI.deckId = h.slice(5); }
-  else if (["review", "exam", "stats", "profile"].includes(h)) UI.view = h;
+  else if (h.startsWith("qz=")) { UI.view = "quiz"; render(); importQuizLink(h.slice(3)); return; }
+  else if (["review", "exam", "stats", "profile", "quiz", "admin"].includes(h)) UI.view = h;
   else UI.view = "decks";
-  render(); window.scrollTo(0, 0);
+  const main = $("#main"); main.classList.remove("enter"); render(); void main.offsetWidth; main.classList.add("enter"); clearTimeout(route._t); route._t = setTimeout(() => main.classList.remove("enter"), 700); window.scrollTo(0, 0);
 }
 function render() {
   const main = $("#main");
-  const nav = UI.view === "deck" ? "decks" : UI.view;
+  const nav = UI.view === "deck" ? "decks" : UI.view === "admin" ? "profile" : UI.view;
   $$("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.nav === nav ? "page" : "false"));
   const due = sum(deckList().map(deckDue)); const bd = $("#dueBadge"); bd.hidden = !due; bd.textContent = due;
   let html = "";
@@ -1025,16 +1262,21 @@ function render() {
     else if (UI.view === "exam") html = vExam();
     else if (UI.view === "stats") html = vStats();
     else if (UI.view === "profile") html = vProfile();
+    else if (UI.view === "quiz") html = vQuiz();
+    else if (UI.view === "admin") html = vAdmin();
     else html = vDecks();
   } catch (e) { console.error(e); html = `<div class="empty">Что-то пошло не так при отрисовке: ${esc(e.message)}</div>`; }
   main.innerHTML = html;
   hydrate(main);
   if (UI.view === "review") afterReview();
   if (UI.view === "exam") afterExam();
+  if (UI.view === "quiz") afterQuiz();
+  if (UI.view === "admin") afterAdmin();
 }
 function rerenderSoft() {
   const ae = document.activeElement; if (ae && ae.matches && ae.matches("textarea,input")) return;
-  if (["decks", "deck", "stats", "profile"].includes(UI.view)) return render();
+  if (["decks", "deck", "stats", "profile", "admin"].includes(UI.view)) return render();
+  if (UI.view === "quiz" && !QZ.run) return render();
   if (UI.view === "review" && (!RV || (!RV.revealed && !RV.answer))) return render();
   if (UI.view === "exam" && (!EX || EX.state === "setup")) return render();
 }
@@ -1044,17 +1286,21 @@ function sortedTickets(deck) { return deck.tickets.slice().sort((a, b) => a.num 
 /* ============ экран: колоды ============ */
 function vDecks() {
   const decks = deckList(); const due = sum(decks.map(deckDue)), nw = sum(decks.map(deckNew));
-  return `<header class="vh"><div><div class="eyebrow">колоды</div><h1>Подготовка к экзамену по билетам</h1></div>
-    <button class="btn" data-act="new-deck">${ICON.plus} Новая колода</button></header>
-  <div class="today"><div><b>${due}</b> <span class="muted">${plural(due, "карточка ждёт", "карточки ждут", "карточек ждут")} повторения${nw ? ` · ${pl(nw, "новая карточка", "новые карточки", "новых карточек")}` : ""}</span></div>
+  const hr = new Date().getHours(), hi = hr < 5 ? "Доброй ночи" : hr < 12 ? "Доброе утро" : hr < 18 ? "Добрый день" : "Добрый вечер";
+  const days = S.meta.days || {}; let streak = 0; for (let i = 0; i < 400; i++) { if (days[dayKey(Date.now() - i * DAY)]) streak++; else if (i > 0) break; }
+  const soon = decks.filter(d => daysLeft(d) != null && daysLeft(d) >= 0).sort((a, b) => daysLeft(a) - daysLeft(b))[0];
+  return `<header class="vh"><div><div class="eyebrow">колоды</div><h1>${hi} 👋</h1><p class="muted sub">${soon ? `Ближайший экзамен — «${esc(soon.name)}» ${daysLeft(soon) === 0 ? "<b>сегодня</b>" : `через <b>${pl(daysLeft(soon), "день", "дня", "дней")}</b>`}, готовность ${deckReady(soon)}%.` : "Подготовка к экзаменам по билетам: карточки, тесты и ИИ по твоим конспектам."}</p></div>
+    <div class="row"><button class="btn" data-act="qz-gen">${ICON.spark} Тест от ИИ</button><button class="btn" data-act="new-deck">${ICON.plus} Новая колода</button></div></header>
+  <div class="today"><div><b>${due}</b> <span class="muted">${plural(due, "карточка ждёт", "карточки ждут", "карточек ждут")} повторения${nw ? ` · ${pl(nw, "новая карточка", "новые карточки", "новых карточек")}` : ""}</span></div>${streak ? `<span class="streak-chip" title="Дней подряд с повторениями">🔥 ${pl(streak, "день", "дня", "дней")} подряд</span>` : ""}
     <div class="grow"></div><button class="btn pri" data-act="start-review" ${due + nw ? "" : "disabled"}>Начать повторение</button></div>
   <div class="deck-grid">${decks.map(deckCard).join("")}
     <button class="newdeck" data-act="new-deck"><span>+ Новая колода<br><small class="muted">список билетов, конспекты, PDF</small></span></button></div>`;
 }
 function deckCard(d) {
   const ts = sortedTickets(d), st = ts.map(t => ticketStat(d, t)), ok = st.filter(s => s.m != null && s.m >= 0.75).length;
+  const dl = daysLeft(d);
   return `<article class="panel deck" data-act="open-deck" data-deck="${d.id}" tabindex="0">
-    <div class="row"><h3 class="grow">${esc(d.name)}</h3>${d.demo ? `<span class="tag ex">пример</span>` : ""}</div>
+    <div class="row" style="flex-wrap:nowrap"><div class="grow" style="min-width:0"><h3>${esc(d.name)}</h3><div class="row" style="gap:6px;margin-top:6px">${d.demo ? `<span class="tag ex">пример</span>` : ""}${dl != null ? `<span class="tag ${dl <= 3 && dl >= 0 ? "ai" : ""}">${dl > 0 ? "📅 через " + pl(dl, "день", "дня", "дней") : dl === 0 ? "📅 сегодня" : "экзамен прошёл"}</span>` : ""}</div></div>${ts.length ? ringSvg(deckReady(d)) : ""}</div>
     <div class="kv"><div><b>${ts.length}</b>билетов</div><div><b>${d.cards.length}</b>карточек</div><div><b class="due">${deckDue(d)}</b>к повтору</div></div>
     <div><div class="strip">${st.map((s, i) => `<i class="${lvClass(s.m)}" title="№${ts[i].num}: ${esc(lvLabel(s.m))}"></i>`).join("") || `<span class="muted mono" style="font-size:12px">билетов пока нет</span>`}</div>
     <div class="mlab">уверенно: ${ok} из ${ts.length} ${plural(ts.length, "билета", "билетов", "билетов")}</div></div>
@@ -1084,6 +1330,8 @@ function vDeck() {
     ${!mats.length && d.tickets.length ? `<div class="today" style="border-left-color:var(--pink);background:linear-gradient(90deg,rgba(255,61,154,.07),transparent 70%)"><span>Загрузи конспекты или PDF во вкладке «Материалы»: в режиме «строго по материалам» ИИ отвечает только по ним.</span><div class="grow"></div><button class="btn sm" data-act="tab" data-tab="mats">Открыть материалы</button></div>` : ""}
     ${ts.length ? `<div class="tlist">${ts.map(t => ticketRow(d, t)).join("")}</div>`
       : `<div class="empty">${q ? "Ничего не нашлось" : "Добавь билеты: вставь список из методички или найди их в загруженном файле."}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" data-act="import-tickets">Импорт списка билетов</button></div></div>`}`;
+  } else if (UI.tab === "chat") {
+    body = chatView(d, mats);
   } else {
     body = `<label class="drop" id="drop" for="fileIn">
         <input type="file" id="fileIn" multiple accept=".pdf,.docx,.txt,.md,.markdown,image/png,image/jpeg,image/webp" hidden>
@@ -1098,10 +1346,60 @@ function vDeck() {
   }
   return `<header class="vh"><div><div class="eyebrow"><a href="#decks" style="color:inherit;text-decoration:none">колоды</a> / ${d.demo ? "пример" : "колода"}</div><h1>${esc(d.name)}</h1>
       <div class="row" style="margin-top:10px">${d.strict ? `<span class="tag ok">строго по материалам</span>` : `<span class="tag ex">ИИ может дополнять общими знаниями</span>`}<span class="mono muted" style="font-size:12px">${pl(d.tickets.length, "билет", "билета", "билетов")} · ${pl(d.cards.length, "карточка", "карточки", "карточек")} · ${deckDue(d)} к повтору</span></div></div>
-    <div class="row"><button class="btn pri" data-act="review-deck" data-deck="${d.id}" ${d.cards.length ? "" : "disabled"}>Повторить</button><button class="btn" data-act="exam-deck" data-deck="${d.id}" ${d.tickets.length ? "" : "disabled"}>Экзамен</button><button class="ib" data-act="deck-settings" title="Настройки колоды" aria-label="Настройки колоды">${ICON.gear}</button></div></header>
-  <div class="tabs" role="tablist"><button role="tab" data-act="tab" data-tab="tickets" aria-selected="${UI.tab === "tickets"}">Билеты</button><button role="tab" data-act="tab" data-tab="mats" aria-selected="${UI.tab === "mats"}">Материалы (${mats.length})</button></div>
+    <div class="row"><button class="btn pri" data-act="review-deck" data-deck="${d.id}" ${d.cards.length ? "" : "disabled"}>Повторить</button><button class="btn ai" data-act="qz-deck" data-deck="${d.id}">${ICON.spark} Тест</button><button class="btn" data-act="exam-deck" data-deck="${d.id}" ${d.tickets.length ? "" : "disabled"}>Экзамен</button><button class="ib" data-act="deck-settings" title="Настройки колоды" aria-label="Настройки колоды">${ICON.gear}</button></div></header>
+  ${d.tickets.length ? examStrip(d) : ""}
+  <div class="tabs" role="tablist"><button role="tab" data-act="tab" data-tab="tickets" aria-selected="${UI.tab === "tickets"}">Билеты</button><button role="tab" data-act="tab" data-tab="mats" aria-selected="${UI.tab === "mats"}">Материалы (${mats.length})</button><button role="tab" data-act="tab" data-tab="chat" aria-selected="${UI.tab === "chat"}">💬 Спроси конспект</button></div>
   ${body}`;
 }
+function examStrip(d) {
+  const dl = daysLeft(d), rd = deckReady(d), plan = dailyPlan(d);
+  if (dl == null) return `<div class="exam-strip"><span class="es-ic">📅</span><span class="grow muted">Укажи дату экзамена — покажу, сколько дней осталось и сколько карточек повторять в день.</span><button class="btn sm" data-act="deck-settings">Указать дату</button></div>`;
+  return `<div class="exam-strip">${ringSvg(rd, 54)}<div class="grow"><b>${dl > 0 ? `До экзамена ${pl(dl, "день", "дня", "дней")}` : dl === 0 ? "Экзамен сегодня — удачи! 🍀" : "Экзамен прошёл"}</b>
+    <div class="muted" style="font-size:13.5px">Готовность ${rd}%${plan ? ` · план: ~${pl(plan, "повторение", "повторения", "повторений")} в день, чтобы к экзамену выйти на уверенный уровень` : ""}</div></div>
+    <span class="mono muted" style="font-size:12px">${new Date(d.examDate + "T09:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}</span></div>`;
+}
+/* --- «Спроси конспект»: чат с материалами колоды со ссылками на абзацы --- */
+const CHAT = { busy: null };
+function chatView(d, mats) {
+  const msgs = d.chat || [];
+  const sugg = [`Объясни простыми словами билет №${(sortedTickets(d)[0] || { num: 1 }).num}`, "Что самое важное в конспекте?", "Составь план ответа на любой билет", "Какие термины нужно знать наизусть?"];
+  return `<div class="chat">
+    ${!mats.length ? `<div class="today" style="margin-bottom:12px"><span>Материалов нет: ИИ будет отвечать по карточкам и общими знаниями. Загрузи конспект во вкладке «Материалы».</span></div>` : ""}
+    <div class="chat-log" id="chatLog">${msgs.length ? msgs.map(m => chatMsg(m)).join("") : `<div class="chat-empty"><div class="em-ic">💬</div><b>Спроси что угодно по своим материалам</b><p class="muted">ИИ отвечает по конспекту и ставит ссылки на абзацы — нажми на ссылку, чтобы проверить источник.</p></div>`}
+      ${CHAT.busy === d.id ? `<div class="msg a"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>` : ""}</div>
+    ${msgs.length ? "" : `<div class="chips" style="margin:10px 0">${sugg.map(q => `<button class="chip" data-act="chat-sugg" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}
+    <form id="chatForm" class="chat-in"><div class="answer-box grow"><textarea id="chatQ" rows="2" placeholder="Вопрос по материалам… Enter — отправить, Shift+Enter — новая строка" ${CHAT.busy ? "disabled" : ""}></textarea>${micBtn("#chatQ")}</div>
+      <div class="stack" style="gap:6px"><button class="btn ai solid" type="submit" ${CHAT.busy ? "disabled" : ""}>${ICON.spark} Спросить</button>${msgs.length ? `<button class="btn sm ghost" type="button" data-act="chat-clear">Очистить</button>` : ""}</div></form><div class="partial"></div></div>`;
+}
+function chatMsg(m) {
+  if (m.r === "u") return `<div class="msg u"><div class="bubble">${esc(m.t)}</div></div>`;
+  let html = renderRich(m.t);
+  html = html.replace(/\[F(\d+)\]/g, (x, n) => { const cid = (m.src || [])[+n - 1]; return cid ? `<button class="src mini" data-act="show-src" data-cid="${esc(cid)}" title="${esc(srcLabel(cid))}">¶${esc(srcLabel(cid).split(" ·")[0].slice(1))}</button>` : ""; });
+  return `<div class="msg a"><div class="bubble rich">${html}</div></div>`;
+}
+async function chatAsk(d, q) {
+  q = String(q || "").trim(); if (!q || CHAT.busy) return;
+  if (!aiOn()) { openAiSetup(); return; }
+  d.chat = (d.chat || []).concat({ r: "u", t: q }); CHAT.busy = d.id; render(); chatScroll();
+  const frags = retrieve(d, q + " " + d.chat.filter(m => m.r === "u").slice(-3, -1).map(m => m.t).join(" "), 6);
+  const cards = !frags.length ? d.cards.slice(0, 25).map(c => "• " + c.q + "\n" + c.a).join("\n").slice(0, 8000) : "";
+  const hist = d.chat.slice(-7, -1).map(m => (m.r === "u" ? "Студент: " : "Ассистент: ") + m.t.slice(0, 600)).join("\n");
+  const prompt = `Ты — ассистент для подготовки к экзамену. Отвечай на вопрос студента по его учебным материалам.
+Предмет: ${d.name}. Билеты: ${sortedTickets(d).slice(0, 30).map(t => t.num + ". " + t.title).join("; ")}
+${d.strict ? "Отвечай только по фрагментам ниже. Если ответа в них нет, прямо скажи, что в материалах этого нет, и предложи, что загрузить." : "Опирайся на фрагменты; если их не хватает, можешь дополнить общими знаниями и отметь это."}
+
+${frags.length ? "Фрагменты материалов:\n" + fragBlock(frags) : cards ? "Карточки студента:\n" + cards : "(материалов нет)"}
+${hist ? "\nПредыдущий диалог:\n" + hist : ""}
+
+Вопрос студента: ${q}
+
+Ответ: до 160 слов, по-русски, Markdown (списки, **жирный**). После каждого утверждения из материалов ставь ссылку на фрагмент в квадратных скобках, например [F2]. ${FORMAT_RULES}`;
+  try { const text = await ai(prompt); d.chat.push({ r: "a", t: text, src: frags.map(f => f.id) }); }
+  catch (e) { if (!e || e.code !== "cancelled") d.chat.push({ r: "a", t: "⚠️ " + aiErrText(e), src: [] }); else d.chat.pop(); }
+  d.chat = d.chat.slice(-40); CHAT.busy = null; touch("deck-" + d.id);
+  if (UI.view === "deck" && UI.tab === "chat") { render(); chatScroll(); }
+}
+function chatScroll() { const l = $("#chatLog"); if (l) l.scrollTop = l.scrollHeight; }
 function ticketRow(d, t) {
   const st = ticketStat(d, t), open = UI.open.has(t.id), busy = UI.busy.has(t.id);
   const cards = d.cards.filter(c => c.t === t.id);
@@ -1119,13 +1417,16 @@ function ticketRow(d, t) {
 }
 function cardItem(d, c) {
   const nextIn = c.hist && c.hist.length ? (c.due <= Date.now() ? "пора повторить" : "через " + fmtIvl((c.due - Date.now()) / DAY)) : "новая";
+  if (UI.busy.has(c.id)) return `<div class="citem"><div class="skel"><i></i><i></i><i></i></div><div class="muted" style="font-size:13px"><span class="spin"></span> ИИ переписывает карточку…</div></div>`;
   return `<div class="citem"><div class="cq rich">${renderRich(c.q)}</div>
     <details><summary>Ответ</summary><div class="rich">${renderRich(c.a)}</div></details>
+    ${c.note ? `<div class="cnote">📝 ${esc(c.note)}</div>` : ""}
     <div class="cfoot">${c.ai ? `<span class="tag ai">ИИ</span>` : `<span class="tag">вручную</span>`}
       ${(c.src || []).map(s => `<button class="src" data-act="show-src" data-cid="${esc(s)}" data-card="${c.id}">${esc(srcLabel(s))}</button>`).join("")}
       ${(c.check || []).slice(0, 4).map(x => `<span class="chk" title="Сверь с источником">проверь: ${esc(x)}</span>`).join("")}
       <span class="grow"></span><span>${nextIn}</span>
-      <button class="ib" data-act="edit-card" data-cid="${c.id}" title="Редактировать" aria-label="Редактировать карточку">${ICON.edit}</button>
+      <button class="ib" data-act="regen-card" data-cid="${c.id}" title="Перегенерировать карточку с ИИ" aria-label="Перегенерировать карточку">${ICON.spark}</button>
+      <button class="ib" data-act="edit-card" data-cid="${c.id}" title="Редактировать и добавить заметку" aria-label="Редактировать карточку">${ICON.edit}</button>
       <button class="ib" data-act="del-card" data-cid="${c.id}" title="Удалить" aria-label="Удалить карточку">${ICON.del}</button></div></div>`;
 }
 
@@ -1308,7 +1609,7 @@ function vReview() {
     const sug = RV.check && RV.check.res ? RV.check.res.grade : null;
     lower = `${RV.answer ? `<div style="margin-top:18px"><div class="lbl">Твой ответ</div><div class="muted" style="white-space:pre-wrap">${esc(RV.answer)}</div></div>` : ""}
       ${checkPanel()}
-      <div class="atext"><div class="lbl">Ответ по материалам</div><div class="rich">${renderRich(c.a)}</div>
+      <div class="atext"><div class="lbl">Ответ по материалам</div><div class="rich">${renderRich(c.a)}</div>${c.note ? `<div class="cnote" style="margin-top:10px">📝 ${esc(c.note)}</div>` : ""}
         <div class="cfoot" style="margin-top:12px">${(c.src || []).map(s => `<button class="src" data-act="show-src" data-cid="${esc(s)}" data-card="${c.id}">${esc(srcLabel(s))}</button>`).join("")}${(c.check || []).slice(0, 4).map(x => `<span class="chk">проверь: ${esc(x)}</span>`).join("")}</div></div>
       <div class="grades">${["Не вспомнил", "Трудно", "Хорошо", "Легко"].map((l, g) => `<button class="g${g} ${sug === g ? "sug" : ""}" data-act="rv-grade" data-g="${g}">${l}<small>${g === 0 ? "через 10 мин" : "через " + fmtIvl(schedule(c, g, true))}</small><kbd>${g + 1}</kbd></button>`).join("")}</div>`;
   }
@@ -1711,6 +2012,11 @@ function vStats() {
       ${ts.length ? `<div class="heat">${ts.map(t => { const s = ticketStat(d, t); return `<button class="${lvClass(s.m)}" data-act="open-ticket" data-deck="${d.id}" data-tid="${t.id}" title="№${t.num} ${esc(t.title)} — ${lvLabel(s.m)}${s.m != null ? " " + Math.round(s.m * 100) + "%" : ""}">${t.num}</button>`; }).join("")}</div>` : `<div class="muted">Билетов нет</div>`}
       </section>`; }).join("")}
       <div class="legend"><span><i class="lv-weak"></i>слабый &lt;45%</span><span><i class="lv-mid"></i>в процессе</span><span><i class="lv-ok"></i>уверенно ≥75%</span><span><i class="lv-none"></i>не начат</span></div>
+      <details class="panel how"><summary><b>Как считается уверенность по билету?</b></summary><ol class="note" style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+        <li>Берём последние 5 оценок каждой карточки билета: «не вспомнил» = 0, «трудно» = ⅓, «хорошо» = ⅔, «легко» = 1. Свежие ответы весят больше.</li>
+        <li>Если карточку пора повторить, а ты не повторил, уверенность понемногу падает (до −45%): знания забываются.</li>
+        <li>Пропущенные и новые карточки считаются как 0 — поэтому билет может быть «слабым», даже если ты не ошибался, а просто не дошёл до карточек.</li>
+        <li>Оценка ИИ-экзаменатора по билету даёт 30% итога, результаты тестов — 20%.</li></ol></details>
     </div>
     <div class="stack">
       <section class="panel"><div class="row" style="margin-bottom:10px"><h2 class="grow" style="margin:0">Слабые билеты</h2>${weak.length ? `<button class="btn sm pri" data-act="weak-all">Повторить</button>` : ""}</div>
@@ -1770,25 +2076,31 @@ function modalNewDeck() {
   const m = openModal(`<div class="modal-h"><div><div class="eyebrow">новая колода</div><h2>Предмет</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
     <div class="stack"><div><label class="lbl" for="ndName">Название</label><input type="text" id="ndName" placeholder="Например, Гражданское право" autofocus></div>
     <div><label class="lbl" for="ndList">Список билетов (можно позже)</label>${ATTACH_HTML}<textarea id="ndList" rows="7" placeholder="1. Понятие и признаки юридического лица&#10;2. Сделки: виды и форма&#10;3. ..."></textarea><div class="mlab" id="ndCount"></div></div>
-    <label class="switch"><input type="checkbox" id="ndStrict" checked> Строго по материалам: ИИ не добавляет ничего от себя</label></div>
+    <div><label class="lbl" for="ndMats">Конспекты и материалы — можно сразу вместе с билетами</label><label class="drop" for="ndMats" id="ndMatsL" style="display:block;cursor:pointer;margin:0;padding:12px 14px;text-align:center">📎 Выбрать файлы конспекта <span class="mono" style="font-size:12px">PDF · DOCX · TXT · фото</span></label><input type="file" id="ndMats" multiple accept=".pdf,.docx,.txt,.md,.markdown,image/png,image/jpeg,image/webp" hidden></div>
+    <div class="row" style="gap:18px;align-items:flex-end"><div style="width:200px"><label class="lbl" for="ndDate">Дата экзамена (необязательно)</label><input type="date" id="ndDate"></div>
+    <label class="switch"><input type="checkbox" id="ndStrict" checked> Строго по материалам: ИИ не добавляет ничего от себя</label></div></div>
     <div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="ndOk">Создать</button></div>`);
   const upd = () => { const n = parseTicketList($("#ndList", m).value).length; $("#ndCount", m).textContent = n ? "распознано: " + pl(n, "билет", "билета", "билетов") : ""; };
   $("#ndList", m).addEventListener("input", upd); attachZone(m, $("#ndList", m), upd, "");
+  $("#ndMats", m).addEventListener("change", e => { const n = e.target.files.length; $("#ndMatsL", m).innerHTML = n ? `📎 Выбрано: ${pl(n, "файл", "файла", "файлов")} — загружу после создания` : "📎 Выбрать файлы конспекта"; });
   $("#ndOk", m).onclick = () => {
     const name = $("#ndName", m).value.trim(); if (!name) { $("#ndName", m).focus(); return; }
-    const id = "d" + uid(); const d = { id, name, strict: $("#ndStrict", m).checked, createdAt: Date.now(), tickets: [], cards: [] };
+    const id = "d" + uid(); const d = { id, name, strict: $("#ndStrict", m).checked, examDate: $("#ndDate", m).value || "", createdAt: Date.now(), tickets: [], cards: [] };
+    const files = Array.from($("#ndMats", m).files || []);
     S.decks[id] = d; S.meta.order.unshift(id); addTickets(d, parseTicketList($("#ndList", m).value)); touch("meta");
     closeModal(); UI.tab = d.tickets.length ? "mats" : "tickets"; go("deck", id);
+    if (files.length) { UI.tab = "mats"; render(); addFiles(d, files).then(() => { if (d.tickets.length && aiOn()) toast("Материалы загружены. Теперь можно создать карточки для всех билетов", "ai", { label: "Создать", fn: () => { UI.tab = "tickets"; genAll(d); } }); }); }
   };
 }
 function modalDeckSettings(d) {
   const m = openModal(`<div class="modal-h"><div><div class="eyebrow">настройки колоды</div><h2>${esc(d.name)}</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
     <div class="stack"><div><label class="lbl" for="dsName">Название</label><input type="text" id="dsName" value="${esc(d.name)}"></div>
+    <div style="max-width:220px"><label class="lbl" for="dsDate">Дата экзамена</label><input type="date" id="dsDate" value="${esc(d.examDate || "")}"></div>
     <label class="switch"><input type="checkbox" id="dsStrict" ${d.strict ? "checked" : ""}> Строго по материалам</label>
     <p class="muted" style="margin:0;font-size:13px">Включено: ИИ берёт факты только из загруженных конспектов, а если ответа там нет, так и пишет. Выключено: может дополнять общими знаниями, такие карточки остаются без источника.</p>
     <div style="border-top:1px solid var(--line);padding-top:14px"><button class="btn danger" id="dsDel">${ICON.del} Удалить колоду</button></div></div>
     <div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="dsOk">Сохранить</button></div>`);
-  $("#dsOk", m).onclick = () => { d.name = $("#dsName", m).value.trim() || d.name; d.strict = $("#dsStrict", m).checked; touch("deck-" + d.id); closeModal(); render(); };
+  $("#dsOk", m).onclick = () => { d.name = $("#dsName", m).value.trim() || d.name; d.strict = $("#dsStrict", m).checked; d.examDate = $("#dsDate", m).value || ""; touch("deck-" + d.id); closeModal(); render(); };
   const del = $("#dsDel", m); let armed = false;
   del.onclick = () => {
     if (!armed) { armed = true; del.textContent = "Точно удалить вместе с карточками и материалами? Нажми ещё раз"; del.style.borderColor = "var(--bad)"; del.style.color = "var(--bad)"; return; }
@@ -1847,6 +2159,7 @@ function modalCard(d, card, tid) {
       <div class="ed-tools" role="toolbar" aria-label="Вставка">${SNIPS.map((s, i) => `<button type="button" data-snip="${i}" title="${esc(s[3])}">${esc(s[0])}</button>`).join("")}</div>
       <div><label class="lbl" for="ceQ">Вопрос</label><textarea id="ceQ" rows="3" autofocus>${card ? esc(card.q) : ""}</textarea></div>
       <div><label class="lbl" for="ceA">Ответ</label><textarea id="ceA" rows="10">${card ? esc(card.a) : ""}</textarea></div>
+      <div><label class="lbl" for="ceN">Моя заметка (видна под карточкой и после ответа при повторении)</label><textarea id="ceN" rows="2" placeholder="Например: преподаватель любит спрашивать пример">${card ? esc(card.note || "") : ""}</textarea></div>
       <details><summary class="lbl" style="cursor:pointer">Шпаргалка по разметке</summary><div class="cheat">
         <code>\\( a^2+b^2=c^2 \\)</code><span>формула в строке (можно и $...$)</span><code>\\[ ... \\]</code><span>формула отдельной строкой</span>
         <code>\\ce{CH4 + 2O2 -> CO2 + 2H2O}</code><span>химическая реакция</span><code>\`\`\`python</code><span>код с подсветкой</span>
@@ -1861,10 +2174,44 @@ function modalCard(d, card, tid) {
   upd();
   $("#ceOk", m).onclick = () => {
     const qq = q.value.trim(), aa = a.value.trim(); if (!qq || !aa) { toast("Заполни вопрос и ответ", "err"); return; }
-    if (card) { card.q = qq; card.a = aa; card.t = $("#ceT", m).value; }
-    else d.cards.push({ id: "c" + uid(), t: $("#ceT", m).value, q: qq, a: aa, src: [], quote: "", check: [], ai: false, hist: [], reps: 0, ivl: 0, ease: 2.5, due: 0, createdAt: Date.now() });
+    const note = $("#ceN", m).value.trim();
+    if (card) { card.q = qq; card.a = aa; card.t = $("#ceT", m).value; card.note = note; }
+    else d.cards.push({ id: "c" + uid(), t: $("#ceT", m).value, q: qq, a: aa, note, src: [], quote: "", check: [], ai: false, hist: [], reps: 0, ivl: 0, ease: 2.5, due: 0, createdAt: Date.now() });
     UI.open.add($("#ceT", m).value); touch("deck-" + d.id); closeModal(); render();
   };
+}
+async function regenCard(cid) {
+  const f = findCard(cid); if (!f) return; if (!aiOn()) { openAiSetup(); return; }
+  const { d, c } = f, t = ticketOf(d, c.t) || { num: "?", title: "" };
+  const frags = retrieve(d, t.title + " " + c.q, 5);
+  UI.busy.add(c.id); render();
+  const prompt = `Ты — методист. Перепиши учебную карточку «вопрос — ответ» лучше: точнее, полнее и понятнее, с примером, если он есть в материалах.
+Предмет: ${d.name}. Билет №${t.num}: «${t.title}».
+Текущая карточка:
+Q: ${c.q}
+A: ${c.a}
+${d.strict ? "Используй только факты из фрагментов ниже." : "Опирайся на фрагменты, можно дополнить общими знаниями."}
+${frags.length ? "Фрагменты:\n" + fragBlock(frags) : ""}
+Ответ — до 110 слов, со структурой. ${FORMAT_RULES}
+Формат строго:
+@@CARD
+Q: вопрос
+A:
+ответ
+SRC: F1, F2
+QUOTE: дословная цитата до 15 слов
+CHECK: что сверить, через ;
+@@END`;
+  try {
+    const p = parseTagged((await ai(prompt)).split("@@CARD").slice(1).join("").split("@@END")[0], ["Q", "A", "SRC", "QUOTE", "CHECK"]);
+    if (!p.Q || !p.A) throw { code: "x", message: "ИИ вернул карточку в неожиданном формате" };
+    const old = { q: c.q, a: c.a, src: c.src, quote: c.quote, check: c.check };
+    c.q = p.Q; c.a = p.A; c.ai = true;
+    const ids = Array.from(new Set(((p.SRC || "").match(/F\d+/gi) || []).map(x => frags[+x.slice(1) - 1]).filter(Boolean).map(x => x.id))); if (ids.length) c.src = ids;
+    c.quote = (p.QUOTE || "").replace(/^["«]|["»]$/g, ""); c.check = (p.CHECK || "").split(/[;\n]/).map(x => x.trim()).filter(x => x && !/^нет\.?$/i.test(x)).slice(0, 5);
+    touch("deck-" + d.id); toast("Карточка обновлена", "ai", { label: "Вернуть старую", fn: () => { Object.assign(c, old); touch("deck-" + d.id); render(); } });
+  } catch (e) { if (!e || e.code !== "cancelled") toast(e && e.code === "x" ? e.message : aiErrText(e), "err"); }
+  UI.busy.delete(c.id); render();
 }
 function findCard(cid) { for (const d of deckList()) { const c = d.cards.find(x => x.id === cid); if (c) return { d, c }; } return null; }
 function modalSrc(cid, cardId) {
@@ -1924,6 +2271,9 @@ const ACT = {
   "rv-reveal": () => { if (RV) { RV.answer = ($("#rvAns")?.value || "").trim(); RV.revealed = true; render(); } },
   "rv-check": () => rvCheck(),
   "toggle-weak": () => { UI.weak = !UI.weak; render(); },
+  "chat-sugg": el => chatAsk(S.decks[UI.deckId], el.dataset.q),
+  "chat-clear": () => { const d = S.decks[UI.deckId]; d.chat = []; touch("deck-" + d.id); render(); },
+  "regen-card": el => regenCard(el.dataset.cid),
   "rv-grade": el => rvGrade(+el.dataset.g),
   "rv-exit": () => { RV = null; render(); },
   "rv-weak-again": () => startReview(RV ? RV.deckIds : deckList().map(d => d.id), "weak", RV ? RV.method : RVSET.method),
@@ -1946,7 +2296,7 @@ const ACT = {
   "gen-copy": () => { if (!GEN || !GEN.list) return; const txt = `${exDeck().name}\n\n` + GEN.list.map((t, i) => `Билет №${i + 1}\n` + t.map((q, j) => `${j + 1}. ${q}`).join("\n")).join("\n\n"); navigator.clipboard.writeText(txt).then(() => toast("Скопировано")).catch(() => { openModal(`<div class="modal-h"><h2>Скопируй вручную</h2><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div><textarea rows="16" readonly>${esc(txt)}</textarea>`); }); },
 };
 document.addEventListener("click", e => {
-  const nav = e.target.closest("[data-nav]"); if (nav) { go(nav.dataset.nav); return; }
+  const nav = e.target.closest("[data-nav]"); if (nav) { if (nav.dataset.nav === "quiz" && !(QZ.run && !QZ.run.done)) { QZ.id = null; QZ.run = null; } go(nav.dataset.nav); return; }
   const a = e.target.closest("[data-act]"); if (!a || a.disabled) return;
   const fn = ACT[a.dataset.act]; if (!fn) return;
   if (a.tagName === "ARTICLE" && e.target.closest("button,a,input") && e.target.closest("button,a,input") !== a) return;
@@ -1964,6 +2314,8 @@ document.addEventListener("keydown", e => {
     else if (RV.revealed && ["1", "2", "3", "4"].includes(e.key)) rvGrade(+e.key - 1);
   }
 });
+document.addEventListener("submit", e => { if (e.target.id === "chatForm") { e.preventDefault(); const q = $("#chatQ").value; chatAsk(S.decks[UI.deckId], q); } });
+document.addEventListener("keydown", e => { if (e.target.id === "chatQ" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); chatAsk(S.decks[UI.deckId], e.target.value); } });
 document.addEventListener("input", e => { if (e.target.id === "tq") { UI.q = e.target.value; const pos = e.target.selectionStart; render(); const el = $("#tq"); if (el) { el.focus(); el.setSelectionRange(pos, pos); } } });
 document.addEventListener("change", e => {
   if (e.target.id === "fileIn" && e.target.files.length) addFiles(S.decks[UI.deckId], e.target.files);
@@ -2011,10 +2363,13 @@ function vProfile() {
       <p class="note">Оплата картой появится позже. Сейчас Pro включается промокодом.</p>
       <div class="keyrow"><input type="text" id="promo" placeholder="Промокод" aria-label="Промокод" ${u ? "" : "disabled"}><button class="btn pro" data-act="redeem" ${u ? "" : "disabled"}>Активировать</button></div>
       ${u ? "" : `<p class="note">Чтобы активировать промокод, войди в аккаунт.</p>`}`;
-  const srvAi = testMode() || (pro && u && u.server_ai);
-  const aiSec = `${testMode() ? `<div class="okline" style="margin-bottom:4px"><b>Тестовый режим.</b> Встроенный Gemini работает без твоего ключа: до ${SERVER_CFG.ai_daily || 40} запросов в день на человека. Для безлимита подключи свой ключ ниже.</div>` : ""}
-    ${srvAi ? `<label class="switch"><input type="checkbox" id="aiServer" ${AIDRAFT.useServer ? "checked" : ""}> Встроенный ИИ${testMode() ? " (Gemini, тестовый режим)" : " (без своего ключа)"}</label>` : ""}
-    <div class="stack" ${srvAi && AIDRAFT.useServer ? "hidden" : ""}>
+  const sh = SHARED.st, shOn = sharedOn(), mode = AIDRAFT.mode || "auto";
+  const aiSec = `${shOn ? `<div class="shared-box"><div class="row"><span class="dot ai"></span><b class="grow">Общий ИИ работает</b><span class="tag ai">${esc((PROVIDERS[sh.provider] || {}).title || sh.provider)}${sh.model ? " · " + esc(sh.model) : ""}</span></div>
+      <p class="note" style="margin:6px 0 0">Ключ не нужен: карточки, тесты и проверку ответов делает нейросеть, которую подключил администратор${sh.daily_limit ? `. Лимит: ${sh.daily_limit} запросов в день на человека` : ""}. Можно подключить и свой ключ: тогда лимита нет.</p></div>`
+      : SHARED.avail ? `<div class="shared-box off"><b>Общий ИИ ${sh && sh.err ? "недоступен" : "выключен"}.</b> <span class="note">${sh && sh.err ? esc(sh.err) : "Администратор ещё не вписал ключ."} Пока можно подключить свой ключ ниже.</span></div>` : ""}
+    ${shOn ? `<div><div class="lbl">Какой ИИ использовать</div><div class="seg">${[["auto", "Авто"], ["shared", "Общий"], ["own", "Свой ключ"]].map(([k, l]) => `<button type="button" data-act="ai-mode" data-v="${k}" aria-pressed="${mode === k}">${l}</button>`).join("")}</div>
+      <p class="note" style="margin-top:4px">${mode === "auto" ? "Свой ключ, если он указан; иначе общий. Если твой ключ не сработает, ответит общий ИИ." : mode === "shared" ? "Всегда общий ИИ, свой ключ не используется." : "Только твой ключ."}</p></div>` : ""}
+    <div class="stack" ${shOn && mode === "shared" ? "hidden" : ""}>
       <div><label class="lbl" for="aiProv">Провайдер</label><select id="aiProv">${Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}" ${k === AIDRAFT.provider ? "selected" : ""}>${esc(p.title)}</option>`).join("")}</select></div>
       ${AIDRAFT.provider === "custom" ? `<div><label class="lbl" for="aiBase">Адрес API</label><input type="url" id="aiBase" value="${esc(AIDRAFT.base_url)}" placeholder="https://.../v1"></div>` : ""}
       <div><label class="lbl" for="aiModel">Модель</label><input type="text" id="aiModel" value="${esc(AIDRAFT.model)}" placeholder="${esc(P.model || "название модели")}"><p class="note" style="margin-top:4px">Оставь пустым, чтобы взять модель по умолчанию. Названия моделей у провайдеров меняются: актуальные смотри в их документации.</p></div>
@@ -2038,6 +2393,12 @@ function vProfile() {
         ${CAP.tts ? `<div><div class="lbl">Скорость озвучки</div><div class="seg">${[0.8, 1, 1.2, 1.4].map(r => `<button data-act="voice-rate" data-v="${r}" aria-pressed="${rate === r}">${r}×</button>`).join("")}</div></div>
         <div><button class="btn" data-act="voice-test">${ICON.spk} Проверить озвучку</button></div>` : `<p class="note">Озвучка недоступна в этом браузере.</p>`}
         <p class="note">${CAP.dict ? "Ответы можно надиктовывать: кнопка с микрофоном рядом с полем ответа." : "Голосовой ввод в этом браузере недоступен. Он работает в Chrome и в приложении для Android."}</p></section>
+      <section class="panel stack"><h2 style="margin:0">Оформление</h2>
+        <div class="seg">${[["dark", "🌙 Тёмная"], ["light", "☀️ Светлая"], ["auto", "Как в системе"]].map(([k, l]) => `<button data-act="theme-set" data-v="${k}" aria-pressed="${LS.get("bk:theme", "dark") === k}">${l}</button>`).join("")}</div>
+        <p class="note">Тема сохраняется на этом устройстве. Быстро переключить — кнопка внизу боковой панели.</p></section>
+      <section class="panel stack"><h2 style="margin:0">Администрирование</h2>
+        <p class="note">Ключ общего ИИ для всех пользователей, лимиты, объявление и QR-код сайта. Нужен пароль администратора.</p>
+        <div class="row"><button class="btn" data-act="goto-admin">Открыть админку</button>${sharedOn() ? `<span class="tag ok">общий ИИ работает</span>` : ""}</div></section>
       <section class="panel stack"><h2 style="margin:0">Данные</h2>
         <p class="note">Резервная копия — один файл со всеми колодами, материалами и статистикой. Пригодится, чтобы перенести данные без Pro.</p>
         <div class="row"><button class="btn" data-act="backup-export">Скачать копию</button><label class="btn" for="bkIn">Восстановить из файла</label><input type="file" id="bkIn" accept=".json,application/json" hidden></div>
@@ -2050,7 +2411,6 @@ function readAiForm() {
   const g = id => { const el = $("#" + id); return el ? el.value.trim() : null; };
   const v = { provider: g("aiProv"), model: g("aiModel"), key: g("aiKey"), base_url: g("aiBase") };
   for (const k in v) if (v[k] != null) AIDRAFT[k] = v[k];
-  const sv = $("#aiServer"); if (sv) AIDRAFT.useServer = sv.checked;
 }
 async function authSubmit() {
   const email = $("#auEmail").value.trim(), password = $("#auPw").value, name = $("#auName") ? $("#auName").value.trim() : "";
@@ -2073,13 +2433,21 @@ Object.assign(ACT, {
     try { const j = await api("POST", "/api/billing/redeem", { code }); setAccount({ token: ACC.token, user: j.user }); toast("Pro активирован", "ai"); syncPull(); render(); }
     catch (e) { toast(e.message || "Не получилось", "err"); }
   },
-  "ai-gemini": () => { readAiForm(); AIDRAFT.provider = "gemini"; AIDRAFT.model = ""; AIDRAFT.useServer = false; PF.test = null; render(); setTimeout(() => $("#aiKey")?.focus(), 30); },
+  "ai-gemini": () => { readAiForm(); AIDRAFT.provider = "gemini"; AIDRAFT.model = ""; PF.test = null; render(); setTimeout(() => $("#aiKey")?.focus(), 30); },
+  "ai-mode": el => { readAiForm(); AIDRAFT.mode = el.dataset.v; AICFG.mode = el.dataset.v; LS.set("bk:ai", AICFG); updateSide(); PF.test = null; render(); },
+  "theme-toggle": () => setTheme(themeNow() === "light" ? "dark" : "light"),
+  "theme-set": el => { setTheme(el.dataset.v); },
+  "notice-x": () => { LS.set("bk:notice", (SHARED.st && SHARED.st.notice) || ""); showNotice(); },
   "key-toggle": () => { readAiForm(); PF.showKey = !PF.showKey; render(); },
   "ai-save": () => { readAiForm(); AICFG = Object.assign({}, AIDRAFT); LS.set("bk:ai", AICFG); updateSide(); PF.test = null; toast("Настройки нейросети сохранены"); render(); },
   "ai-test": async () => {
     readAiForm(); PF.testing = true; PF.test = null; render();
-    const d = AIDRAFT, body = d.useServer && (testMode() || isPro()) ? { use_server_ai: true } : { provider: d.provider, model: d.model, key: d.key, base_url: d.base_url };
-    try { const t = STANDALONE ? await directAI(d, "Ответь одним словом: работает", [], 20) : (await api("POST", "/api/ai/test", body)).text; PF.test = { ok: true, msg: "Работает. Ответ модели: " + String(t).slice(0, 100) }; }
+    const d = AIDRAFT, useSh = sharedOn() && (d.mode === "shared" || (d.mode !== "own" && !(d.provider === "custom" ? d.base_url : d.key)));
+    try {
+      const t = useSh ? (await sharedFetch("POST", "/api/shared/ai", { prompt: "Ответь одним словом: работает", max_tokens: 20 })).text
+        : STANDALONE ? await directAI(d, "Ответь одним словом: работает", [], 20) : (await api("POST", "/api/ai/test", { provider: d.provider, model: d.model, key: d.key, base_url: d.base_url })).text;
+      PF.test = { ok: true, msg: (useSh ? "Общий ИИ работает. " : "Работает. ") + "Ответ модели: " + String(t).slice(0, 100) };
+    }
     catch (e) { PF.test = { ok: false, msg: aiErrText(e) }; }
     PF.testing = false; render();
   },
@@ -2092,7 +2460,6 @@ Object.assign(ACT, {
 document.addEventListener("submit", e => { if (e.target.id === "authForm") { e.preventDefault(); authSubmit(); } });
 document.addEventListener("change", e => {
   if (e.target.id === "aiProv") { readAiForm(); AIDRAFT.model = ""; PF.test = null; render(); }
-  if (e.target.id === "aiServer") { readAiForm(); render(); }
   if (e.target.id === "bkIn" && e.target.files[0]) importBackup(e.target.files[0]);
   if (e.target.matches && e.target.matches("[data-keyfile]") && e.target.files[0]) { const f = e.target.files[0]; e.target.value = ""; loadKeyFromFile(f).then(ok => { if (ok && UI.view === "profile") { render(); ACT["ai-test"](); } }); }
 });
@@ -2274,13 +2641,689 @@ document.addEventListener("submit", e => {
 });
 </script>
 <script>
+/* ============ тесты и квизы: вопросы с вариантами ответа ============ */
+const QZ = { id: null, run: null, set: { mode: "train", shuffle: true, shuffleOpts: true, onlyWrong: false, limit: 0, minutes: 0 }, gen: null };
+const LET = "ABCDEFGH";
+function quizList() { return Object.values(S.quizzes || {}).sort((a, b) => (b._upd || b.createdAt || 0) - (a._upd || a.createdAt || 0)); }
+function quizBest(z) { const a = z.attempts || []; return a.length ? Math.max(...a.map(x => x.pct)) : null; }
+function markOf(pct) { return pct >= 85 ? 5 : pct >= 70 ? 4 : pct >= 50 ? 3 : 2; }
+function newQuiz(name, deckId, questions) {
+  const id = "z" + uid();
+  S.quizzes[id] = { id, name: name || "Новый тест", deckId: deckId || null, createdAt: Date.now(), questions: questions || [], attempts: [] };
+  touch("quiz-" + id); return S.quizzes[id];
+}
+const mkQ = (q, opts, ok, extra = {}) => ({ id: "q" + uid(), q, opts, ok, why: "", src: [], t: null, ...extra });
+
+/* --- разбор текста: «1. Вопрос / + верный / - неверный / Ответ: B» и похожие форматы --- */
+function parseQuizText(text) {
+  const out = [], bad = []; let cur = null;
+  const OPT = /^\s*(?:([+*✓✔-])\s*|([A-Fa-fА-Еа-е])\s*[).:]\s+|(\d)\)\s+|\[( |x|х|X|Х)\]\s*)(.+)$/;
+  const flush = () => {
+    if (!cur) return;
+    const c = cur; cur = null;
+    c.q = c.q.replace(/^\s*(?:вопрос|задание)?\s*№?\s*\d{1,3}\s*[.):]\s*/i, "").trim();
+    if (!c.q) return;
+    if (c.opts.length < 2) { bad.push(c.q); return; }
+    let ok = c.opts.map((o, i) => o.ok ? i : -1).filter(i => i >= 0);
+    if (c.ans) {
+      const toks = c.ans.toUpperCase().split(/[\s,;.)(:]+/).filter(Boolean);
+      const letters = toks.filter(t => /^[A-FА-Е]$/.test(t)), nums0 = toks.filter(t => /^\d$/.test(t));
+      if (letters.length) ok = letters.map(l => { const i = "ABCDEF".indexOf(l); return i >= 0 ? i : "АБВГДЕ".indexOf(l); }).filter(i => i >= 0 && i < c.opts.length);
+      else { const nums = nums0.length ? nums0 : null; if (nums) ok = nums.map(n => +n - 1).filter(i => i >= 0 && i < c.opts.length); else { const a = c.ans.toLowerCase(); const i = c.opts.findIndex(o => o.t.toLowerCase() === a || o.t.toLowerCase().includes(a)); if (i >= 0) ok = [i]; } }
+    }
+    out.push(mkQ(c.q, c.opts.map(o => o.t), ok, { why: c.why || "" }));
+  };
+  for (const raw of String(text || "").replace(/\r/g, "").split("\n")) {
+    const t = raw.trim();
+    if (!t) { if (cur && cur.opts.length) flush(); continue; }
+    let m;
+    if (cur && (m = t.match(/^(?:правильн\w*\s+ответ\w*|верн\w*\s+ответ\w*|ответ|answer|correct)\s*[:\-–—]\s*(.+)$/i))) { cur.ans = m[1]; continue; }
+    if (cur && (m = t.match(/^(?:пояснение|объяснение|почему|why|комментарий)\s*[:\-–—]\s*(.+)$/i))) { cur.why = m[1]; continue; }
+    m = t.match(OPT);
+    const isQnum = /^\s*(?:вопрос\s*)?№?\s*\d{1,3}\s*[.)]\s+\S/i.test(t) && !(cur && cur.opts.length && /^\d\)\s/.test(t) && cur.opts.length < 8 && !/[?:]$/.test(t));
+    if (cur && m && !(isQnum && cur.opts.length >= 2 && /^\d{1,3}\./.test(t))) {
+      let body = m[5].trim(), ok = m[1] === "+" || m[1] === "*" || m[1] === "✓" || m[1] === "✔" || /[xхXХ]/.test(m[4] || "");
+      if (/\s*(\(\+\)|\(верно\)|\(правильно\)|✓|✔|\*)$/i.test(body)) { ok = true; body = body.replace(/\s*(\(\+\)|\(верно\)|\(правильно\)|✓|✔|\*)$/i, "").trim(); }
+      cur.opts.push({ t: body, ok }); continue;
+    }
+    if (cur && !cur.opts.length && !isQnum) { cur.q += " " + t; continue; }
+    flush(); cur = { q: t, opts: [], ans: "", why: "" };
+  }
+  flush();
+  return { list: out, bad, noOk: out.filter(q => !q.ok.length).length };
+}
+
+/* --- ответ ИИ в формате @@Q --- */
+function parseAiQuiz(text, frags, deck) {
+  const out = [];
+  for (const block of String(text).split("@@Q").slice(1)) {
+    const b = block.split("@@END")[0]; const q = { q: "", opts: [], ok: [], why: "", src: [], t: null }; let cur = null;
+    for (const line of b.split("\n")) {
+      let m;
+      if ((m = line.match(/^\s*\**Q\**\s*:\s*(.*)$/))) { q.q = m[1]; cur = "q"; }
+      else if ((m = line.match(/^\s*\**([A-H])\**\s*[).:]\s*(.*)$/))) { q.opts.push(m[2].trim()); cur = "o"; }
+      else if ((m = line.match(/^\s*\**CORRECT\**\s*:\s*(.*)$/i))) { q.ok = (m[1].toUpperCase().match(/[A-H]/g) || []).map(l => LET.indexOf(l)); cur = null; }
+      else if ((m = line.match(/^\s*\**WHY\**\s*:\s*(.*)$/i))) { q.why = m[1]; cur = "w"; }
+      else if ((m = line.match(/^\s*\**SRC\**\s*:\s*(.*)$/i))) { q.src = Array.from(new Set((m[1].match(/F\d+/gi) || []).map(f => frags[+f.slice(1) - 1]).filter(Boolean).map(f => f.id))); cur = null; }
+      else if ((m = line.match(/^\s*\**TICKET\**\s*:\s*(.*)$/i))) { const n = parseInt(m[1], 10); const t = deck && deck.tickets.find(x => x.num === n); if (t) q.t = t.id; cur = null; }
+      else if (line.trim()) { if (cur === "q") q.q += "\n" + line; else if (cur === "w") q.why += "\n" + line; else if (cur === "o" && q.opts.length) q.opts[q.opts.length - 1] += " " + line.trim(); }
+    }
+    q.ok = q.ok.filter(i => i >= 0 && i < q.opts.length);
+    if (q.q.trim() && q.opts.length >= 2 && q.ok.length) out.push(mkQ(q.q.trim(), q.opts, q.ok, { why: q.why.trim(), src: q.src, t: q.t }));
+  }
+  return out;
+}
+function quizFrags(deck, ticketIds, srcText) {
+  if (srcText) {
+    const ch = chunkText(srcText), pick = [], step = Math.max(1, ch.length / 18);
+    for (let i = 0; i < ch.length && pick.length < 18; i += step) pick.push(ch[Math.floor(i)]);
+    let tot = 0; return pick.map((text, n) => ({ id: "txt:" + n, mat: { name: "текст" }, n, text })).filter(f => (tot += f.text.length) < 15000);
+  }
+  if (!deck) return [];
+  const out = [];
+  const ts = ticketIds && ticketIds.length ? deck.tickets.filter(t => ticketIds.includes(t.id)) : deck.tickets;
+  for (const t of ts) retrieve(deck, t.title, 2).forEach(f => { if (!out.some(x => x.id === f.id)) out.push(f); });
+  if (!out.length) deckMaterials(deck).forEach(m => m.chunks.forEach((text, n) => out.push({ id: m.id + ":" + n, mat: m, n, text })));
+  let tot = 0; return out.filter(f => (tot += f.text.length) < 15000);
+}
+function quizPrompt({ deck, frags, cards, n, level, multi, topics, strict }) {
+  return `Ты — преподаватель. Составляешь тест с вариантами ответа для самопроверки студента перед экзаменом.
+${deck ? `Предмет: ${deck.name}\n` : ""}${topics && topics.length ? `Темы (билеты): \n${topics.map(t => `${t.num}. ${t.title}`).join("\n")}\n` : ""}
+${strict ? "РЕЖИМ «СТРОГО ПО МАТЕРИАЛАМ». Каждый вопрос и правильный ответ — только по материалам ниже. Ничего не добавляй из общих знаний." : "Опирайся на материалы ниже; если их мало, можно использовать общие знания по теме."}
+
+${frags.length ? "Фрагменты материалов студента:\n" + fragBlock(frags) : cards.length ? "Карточки студента (вопрос — ответ):\n" + cards.map((c, i) => `[K${i + 1}] ${c.q}\n${c.a}`).join("\n\n").slice(0, 14000) : "(материалов нет: составь вопросы по темам)"}
+
+Сделай ровно ${n} вопросов. Сложность: ${level === "easy" ? "лёгкая — определения и базовые факты" : level === "hard" ? "высокая — применение, сравнение, расчёт, понимание причин" : "средняя — понимание, а не только память"}.
+Правила:
+- 4 варианта ответа (A–D)${multi ? "; примерно в трети вопросов два верных варианта, в остальных один" : ", ровно один верный"}.
+- Неверные варианты правдоподобные: типичные ошибки студентов, той же длины и стиля, что верный. Не используй «все перечисленное» и «нет верного ответа».
+- Верный вариант стоит на разных позициях (A, B, C, D), а не всегда на одной.
+- Вопросы не повторяются и охватывают разные темы. Формулировки короткие и однозначные.
+- Формулы — LaTeX внутри \\( ... \\).
+
+Формат строго такой, без вступления:
+@@Q
+Q: текст вопроса
+A) вариант
+B) вариант
+C) вариант
+D) вариант
+CORRECT: буква верного варианта${multi ? " (или две через запятую)" : ""}
+WHY: 1–2 предложения, почему это верно${frags.length ? ", со ссылкой на материал" : ""}
+${frags.length ? "SRC: номера фрагментов, например F2\n" : ""}${topics && topics.length ? "TICKET: номер билета, к которому относится вопрос\n" : ""}@@END`;
+}
+
+/* --- экран: список тестов --- */
+function vQuiz() {
+  if (QZ.run) return vQuizRun();
+  const z = QZ.id && S.quizzes[QZ.id];
+  if (z) return vQuizOne(z);
+  const list = quizList();
+  return `<header class="vh"><div><div class="eyebrow">тесты</div><h1>Тесты и квизы</h1><p class="muted sub">Вопросы с вариантами ответа: из своих материалов через ИИ, из готового текста или вручную.</p></div>
+    <div class="row"><button class="btn" data-act="qz-import">Импорт</button><button class="btn" data-act="qz-new">${ICON.plus} Создать</button><button class="btn ai solid" data-act="qz-gen">${ICON.spark} Сгенерировать ИИ</button></div></header>
+  ${list.length ? `<div class="deck-grid">${list.map(quizCard).join("")}</div>`
+    : `<div class="empty big-empty"><div class="em-ic">🧩</div><b>Тестов пока нет</b><p>ИИ составит тест по конспектам за полминуты. Или вставь готовые вопросы из методички.</p><div class="row" style="justify-content:center"><button class="btn ai solid" data-act="qz-gen">${ICON.spark} Сгенерировать ИИ</button><button class="btn" data-act="qz-import">Вставить вопросы</button></div></div>`}`;
+}
+function quizCard(z) {
+  const best = quizBest(z), last = (z.attempts || []).slice(-8), d = z.deckId && S.decks[z.deckId];
+  return `<article class="panel deck quiz-card" data-act="qz-open" data-id="${z.id}" tabindex="0">
+    <div class="row"><div class="qz-ic" aria-hidden="true">${best == null ? "🧩" : best >= 85 ? "🏆" : best >= 60 ? "🎯" : "📚"}</div><h3 class="grow">${esc(z.name)}</h3>${z.demo ? `<span class="tag ex">пример</span>` : ""}</div>
+    <div class="kv"><div><b>${z.questions.length}</b>вопросов</div><div><b>${(z.attempts || []).length}</b>попыток</div><div><b style="color:${best == null ? "var(--muted)" : best >= 85 ? "var(--good)" : best >= 60 ? "var(--cyan)" : "var(--amber)"}">${best == null ? "—" : best + "%"}</b>лучший</div></div>
+    <div class="spark-row">${last.length ? last.map(a => `<i style="height:${Math.max(8, a.pct)}%;background:${a.pct >= 85 ? "var(--good)" : a.pct >= 60 ? "var(--cyan)" : a.pct >= 40 ? "var(--amber)" : "var(--bad)"}" title="${a.pct}%"></i>`).join("") : `<span class="mlab">ещё не проходили</span>`}</div>
+    <div class="row">${d ? `<span class="tag">${esc(d.name)}</span>` : ""}<span class="grow"></span><button class="btn sm pri" data-act="qz-quick" data-id="${z.id}">Пройти</button></div>
+  </article>`;
+}
+
+/* --- экран: один тест --- */
+function vQuizOne(z) {
+  const set = QZ.set, last = (z.attempts || []).slice(-1)[0], wrongN = last ? (last.wrong || []).filter(id => z.questions.some(q => q.id === id)).length : 0;
+  const d = z.deckId && S.decks[z.deckId];
+  const att = (z.attempts || []).slice(-10).reverse();
+  return `<header class="vh"><div><div class="eyebrow"><a href="#quiz">тесты</a> / тест</div><h1>${esc(z.name)}</h1>
+      <div class="row" style="margin-top:10px"><span class="mono muted" style="font-size:12px">${pl(z.questions.length, "вопрос", "вопроса", "вопросов")}${d ? " · " + esc(d.name) : ""}</span></div></div>
+    <div class="row"><button class="btn" data-act="qz-share">Поделиться</button><button class="btn" data-act="qz-print">Печать</button><button class="ib" data-act="qz-rename" title="Переименовать" aria-label="Переименовать">${ICON.edit}</button><button class="ib danger" data-act="qz-del" title="Удалить тест" aria-label="Удалить тест">${ICON.del}</button></div></header>
+  <div class="setup-grid">
+    <section class="panel stack"><h2 style="margin:0">Как проходим</h2>
+      <div class="mode-cards">${[["train", "🎓", "Тренировка", "Сразу видишь верный ответ и объяснение"], ["exam", "📝", "Контрольная", "Результат в конце, можно с таймером"], ["blitz", "⚡", "Блиц", "20 секунд на вопрос, очки за скорость и серии"]].map(([k, ic, t, s]) => `<button class="mode-card" data-act="qz-mode" data-v="${k}" aria-pressed="${set.mode === k}"><span class="mc-ic">${ic}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
+      <div class="row" style="gap:18px">
+        <label class="switch"><input type="checkbox" id="qsShuf" ${set.shuffle ? "checked" : ""}> Перемешать вопросы</label>
+        <label class="switch"><input type="checkbox" id="qsShufO" ${set.shuffleOpts ? "checked" : ""}> Перемешать варианты</label>
+        ${wrongN ? `<label class="switch"><input type="checkbox" id="qsWrong" ${set.onlyWrong ? "checked" : ""}> Только ошибки прошлой попытки (${wrongN})</label>` : ""}</div>
+      <div class="row">${z.questions.length > 10 ? `<div><div class="lbl">Сколько вопросов</div><div class="seg">${[[0, "все"], [10, "10"], [20, "20"]].filter(([n]) => !n || n < z.questions.length).map(([n, l]) => `<button data-act="qz-limit" data-v="${n}" aria-pressed="${set.limit === n}">${l}</button>`).join("")}</div></div>` : ""}
+        ${set.mode === "exam" ? `<div><div class="lbl">Таймер</div><div class="seg">${[[0, "нет"], [5, "5 мин"], [10, "10 мин"], [20, "20 мин"]].map(([n, l]) => `<button data-act="qz-min" data-v="${n}" aria-pressed="${set.minutes === n}">${l}</button>`).join("")}</div></div>` : ""}</div>
+      <div class="grow"></div><div class="row"><button class="btn pri big" data-act="qz-start" ${z.questions.length ? "" : "disabled"}>Начать ▸</button></div>
+    </section>
+    <section class="panel stack"><div class="row"><h2 style="margin:0" class="grow">Результаты</h2>${att.length ? `<span class="mono muted" style="font-size:12px">лучший ${quizBest(z)}%</span>` : ""}</div>
+      ${att.length ? `${histChart(z.attempts.slice(-14))}<table class="t"><thead><tr><th>Когда</th><th>Режим</th><th>Верно</th><th>Оценка</th></tr></thead><tbody>${att.map(a => `<tr><td>${new Date(a.t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}</td><td>${a.mode === "blitz" ? "⚡ блиц" : a.mode === "exam" ? "контрольная" : "тренировка"}</td><td class="mono">${a.score}/${a.total} · ${a.pct}%</td><td><b style="color:${markColor(markOf(a.pct))}">${markOf(a.pct)}</b>${a.points ? ` <span class="mono muted" style="font-size:12px">${a.points} очк.</span>` : ""}</td></tr>`).join("")}</tbody></table>`
+      : `<div class="muted">Попыток пока нет. Пройди тест — здесь появится график.</div>`}
+    </section></div>
+  <section style="margin-top:24px"><div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Вопросы</h2>
+    <button class="btn sm" data-act="qz-addq">${ICON.plus} Вопрос</button><button class="btn sm" data-act="qz-import" data-into="${z.id}">Вставить списком</button>${d || aiOn() ? `<button class="btn sm ai" data-act="qz-more" ${QZ.gen && QZ.gen.into === z.id ? "disabled" : ""}>${QZ.gen && QZ.gen.into === z.id ? `<span class="spin"></span> ИИ пишет…` : `${ICON.spark} Ещё 5 от ИИ`}</button>` : ""}</div>
+    ${z.questions.length ? `<div class="qlist">${z.questions.map((q, i) => `<div class="qitem"><div class="qnum">${i + 1}</div><div class="grow" style="min-width:0"><div class="rich" style="font-weight:600">${renderRich(q.q)}</div>
+      <div class="qopts">${q.opts.map((o, j) => `<div class="qopt ${q.ok.includes(j) ? "ok" : ""}"><span class="ol">${LET[j]}</span><span class="rich">${renderRich(o)}</span></div>`).join("")}</div>
+      ${q.why ? `<div class="note" style="margin-top:6px">💡 ${esc(q.why)}</div>` : ""}
+      ${q.src && q.src.length ? `<div class="cfoot" style="margin-top:6px">${q.src.map(s => `<button class="src" data-act="show-src" data-cid="${esc(s)}">${esc(srcLabel(s))}</button>`).join("")}</div>` : ""}
+      ${!q.ok.length ? `<div class="warn">Не отмечен верный ответ</div>` : ""}</div>
+      <div class="tacts" style="flex-direction:column"><button class="ib" data-act="qz-editq" data-q="${q.id}" title="Изменить" aria-label="Изменить вопрос">${ICON.edit}</button><button class="ib" data-act="qz-delq" data-q="${q.id}" title="Удалить" aria-label="Удалить вопрос">${ICON.del}</button></div></div>`).join("")}</div>`
+    : `<div class="empty">В тесте нет вопросов. Добавь вручную, вставь списком или попроси ИИ.</div>`}</section>`;
+}
+const markColor = mk => mk >= 5 ? "var(--good)" : mk >= 4 ? "var(--cyan)" : mk >= 3 ? "var(--amber)" : "var(--bad)";
+function histChart(att) {
+  if (att.length < 2) return "";
+  const W = 420, H = 90, n = att.length, x = i => 10 + i * (W - 20) / (n - 1), y = p => H - 8 - p / 100 * (H - 16);
+  const pts = att.map((a, i) => `${x(i).toFixed(1)},${y(a.pct).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" class="hist-svg" role="img" aria-label="Результаты попыток"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--cyan)" stop-opacity=".35"/><stop offset="1" stop-color="var(--cyan)" stop-opacity="0"/></linearGradient></defs>
+    <line x1="10" x2="${W - 10}" y1="${y(85)}" y2="${y(85)}" stroke="var(--good)" stroke-dasharray="4 4" opacity=".5"/>
+    <polygon points="10,${H - 8} ${pts} ${W - 10},${H - 8}" fill="url(#hg)"/><polyline points="${pts}" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${att.map((a, i) => `<circle cx="${x(i)}" cy="${y(a.pct)}" r="3.5" fill="${a.pct >= 85 ? "var(--good)" : "var(--cyan)"}"><title>${a.pct}%</title></circle>`).join("")}</svg>`;
+}
+
+/* --- прохождение --- */
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startQuiz(z, opts = {}) {
+  const set = Object.assign({}, QZ.set, opts);
+  let qs = z.questions.filter(q => q.ok.length);
+  if (set.onlyWrong) { const last = (z.attempts || []).slice(-1)[0]; if (last && last.wrong && last.wrong.length) qs = qs.filter(q => last.wrong.includes(q.id)); }
+  if (set.ids) qs = qs.filter(q => set.ids.includes(q.id));
+  if (set.shuffle) qs = shuffle(qs);
+  if (set.limit && qs.length > set.limit) qs = qs.slice(0, set.limit);
+  if (!qs.length) { toast("Нет вопросов с отмеченным верным ответом", "err"); return; }
+  QZ.run = { zid: z.id, mode: set.mode, items: qs.map(q => ({ id: q.id, order: set.shuffleOpts ? shuffle(q.opts.map((_, i) => i)) : q.opts.map((_, i) => i) })), i: 0, ans: [], sel: [], revealed: false,
+    started: Date.now(), qStart: Date.now(), points: 0, streak: 0, best: 0, minutes: set.mode === "exam" ? set.minutes : 0, done: false, gain: 0 };
+  QZ.id = z.id; go("quiz");
+}
+function qzCur() { const r = QZ.run, z = r && S.quizzes[r.zid]; if (!z) return null; const it = r.items[r.i]; if (!it) return null; const q = z.questions.find(x => x.id === it.id); return q ? { z, q, it } : null; }
+const BLITZ_SEC = 20;
+function vQuizRun() {
+  const r = QZ.run; if (r.done) return vQuizResult();
+  const cur = qzCur(); if (!cur) { r.done = true; return vQuizResult(); }
+  const { z, q, it } = cur, multi = q.ok.length > 1, rv = r.revealed, n = r.items.length;
+  const okSet = new Set(q.ok), selSet = new Set(r.sel);
+  const opts = it.order.map((oi, pos) => {
+    let cls = "";
+    if (rv) cls = okSet.has(oi) ? "right" : selSet.has(oi) ? "wrong" : "dim";
+    else if (selSet.has(oi)) cls = "chosen";
+    return `<button class="qz-opt ${cls}" data-act="qz-pick" data-o="${oi}" ${rv ? "disabled" : ""}><span class="ol">${LET[pos]}</span><span class="rich grow">${renderRich(q.opts[oi])}</span>${rv && okSet.has(oi) ? `<span class="mk">✓</span>` : rv && selSet.has(oi) ? `<span class="mk">✕</span>` : ""}</button>`;
+  }).join("");
+  const last = r.ans[r.ans.length - 1], right = rv && last && last.ok;
+  const left = r.minutes ? Math.max(0, r.minutes * 60 - Math.floor((Date.now() - r.started) / 1000)) : 0;
+  return `<div class="rv-wrap qz-run">
+    <div class="rv-head"><span class="mono">${r.i + 1} / ${n}</span><div class="prog"><i style="width:${Math.round(r.i / n * 100)}%"></i></div>
+      ${r.mode === "blitz" ? `<span class="blitz-pts">⚡ <b id="qzPts">${r.points}</b></span>${r.streak >= 2 ? `<span class="streak">🔥×${r.streak}</span>` : ""}` : r.minutes ? `<span class="timer sm ${left < 60 ? "low" : ""}" id="qzTimer">${fmtT(left)}</span>` : `<span>${r.mode === "exam" ? "контрольная" : "тренировка"}</span>`}
+      <button class="btn sm ghost" data-act="qz-stop">Завершить</button></div>
+    <section class="panel qcard qz-card ${rv ? (right ? "is-right" : "is-wrong") : ""}" id="qzCard">
+      ${r.mode === "blitz" && !rv ? `<div class="blitz-bar"><i id="qzBar" style="animation-duration:${BLITZ_SEC}s"></i></div>` : ""}
+      <div class="tl"><span>${esc(z.name)}</span>${q.t && z.deckId && S.decks[z.deckId] ? `<span style="color:var(--dim)">/</span><span>билет №${esc((ticketOf(S.decks[z.deckId], q.t) || {}).num || "?")}</span>` : ""}<span class="grow"></span>${multi ? `<span class="tag ex">несколько верных</span>` : ""}</div>
+      <div class="qtext rich">${renderRich(q.q)}</div>
+      <div class="qz-opts">${opts}</div>
+      ${!rv && multi ? `<div class="row" style="margin-top:14px"><button class="btn pri" data-act="qz-confirm" ${r.sel.length ? "" : "disabled"}>Ответить <span class="mono" style="opacity:.6;font-size:11px">[Enter]</span></button></div>` : ""}
+      ${rv ? `<div class="qz-fb ${right ? "ok" : "bad"}"><div class="row"><b class="grow">${right ? pickPhrase(OKP) : last && last.timeout ? "⏰ Время вышло" : pickPhrase(BADP)}</b>${r.mode === "blitz" && r.gain ? `<span class="gain">+${r.gain}</span>` : ""}</div>
+        ${q.why ? `<div class="rich" style="margin-top:6px">${renderRich(q.why)}</div>` : ""}
+        ${q.src && q.src.length ? `<div class="cfoot" style="margin-top:8px">${q.src.map(s => `<button class="src" data-act="show-src" data-cid="${esc(s)}">${esc(srcLabel(s))}</button>`).join("")}</div>` : ""}</div>
+        <div class="row" style="margin-top:14px"><button class="btn pri" data-act="qz-next" id="qzNext">${r.i + 1 < n ? "Дальше" : "Результат"} ▸ <span class="mono" style="opacity:.6;font-size:11px">[Enter]</span></button></div>` : ""}
+      ${!rv && r.mode === "exam" && !multi ? `<div class="row" style="margin-top:14px"><button class="btn pri" data-act="qz-confirm" ${r.sel.length ? "" : "disabled"}>${r.i + 1 < n ? "Дальше" : "Завершить"} ▸</button></div>` : ""}
+    </section>
+    <p class="note" style="text-align:center;margin-top:12px">Клавиши: 1–${it.order.length} или A–${LET[it.order.length - 1]} — выбрать${multi || r.mode === "exam" ? ", Enter — ответить" : ""}</p></div>`;
+}
+const OKP = ["Верно!", "Точно в цель 🎯", "Отлично!", "Так держать!", "Правильно 👍"], BADP = ["Не совсем", "Мимо, но теперь запомнишь", "Ошибка — разберём", "Почти"];
+const pickPhrase = a => a[Math.floor(Math.random() * a.length)];
+function qzPick(oi) {
+  const r = QZ.run, cur = qzCur(); if (!r || !cur || r.revealed) return;
+  const multi = cur.q.ok.length > 1;
+  if (multi) { r.sel = r.sel.includes(oi) ? r.sel.filter(x => x !== oi) : r.sel.concat(oi); render(); return; }
+  r.sel = [oi];
+  if (r.mode === "exam") { render(); return; }
+  qzAnswer();
+}
+function qzAnswer(timeout) {
+  const r = QZ.run, cur = qzCur(); if (!r || !cur || r.revealed) return;
+  const { q } = cur, okS = new Set(q.ok);
+  const ok = !timeout && r.sel.length === q.ok.length && r.sel.every(x => okS.has(x));
+  const ms = Date.now() - r.qStart;
+  r.ans.push({ id: q.id, sel: r.sel.slice(), ok, ms, timeout: !!timeout });
+  r.gain = 0;
+  if (ok) { r.streak++; r.best = Math.max(r.best, r.streak); if (r.mode === "blitz") { const left = Math.max(0, BLITZ_SEC - ms / 1000), mult = r.streak >= 5 ? 2 : r.streak >= 3 ? 1.5 : 1; r.gain = Math.round((100 + left * 5) * mult); r.points += r.gain; } }
+  else r.streak = 0;
+  if (r.mode === "exam") { qzNext(); return; }
+  r.revealed = true; render();
+  if (r.mode === "blitz" && ok) burst($("#qzCard"));
+}
+function qzNext() {
+  const r = QZ.run; if (!r) return;
+  r.i++; r.sel = []; r.revealed = false; r.qStart = Date.now();
+  if (r.i >= r.items.length) finishQuiz(); else render();
+}
+function finishQuiz(early) {
+  const r = QZ.run, z = r && S.quizzes[r.zid]; if (!r || !z) return;
+  if (early && r.mode === "exam") { for (let i = r.ans.length; i < r.items.length; i++) r.ans.push({ id: r.items[i].id, sel: [], ok: false, ms: 0, skipped: true }); }
+  const total = early && r.mode !== "exam" ? r.ans.length : r.items.length;
+  if (!total) { QZ.run = null; render(); return; }
+  const score = r.ans.filter(a => a.ok).length, pct = Math.round(score / total * 100);
+  r.done = true; r.res = { score, total, pct, dur: Date.now() - r.started };
+  z.attempts = (z.attempts || []).concat({ t: Date.now(), mode: r.mode, score, total, pct, dur: r.res.dur, points: r.points || 0, wrong: r.ans.filter(a => !a.ok).map(a => a.id) }).slice(-50);
+  // результат теста влияет на уверенность по билетам
+  const d = z.deckId && S.decks[z.deckId];
+  if (d) { const per = {}; r.ans.forEach(a => { const q = z.questions.find(x => x.id === a.id); if (q && q.t) { (per[q.t] = per[q.t] || []).push(a.ok ? 1 : 0); } }); for (const tid in per) { const t = ticketOf(d, tid); if (t) t.quiz = Math.round(sum(per[tid]) / per[tid].length * 100); } if (Object.keys(per).length) touch("deck-" + d.id); }
+  const k = dayKey(); S.meta.days[k] = (S.meta.days[k] || 0) + r.ans.length; touch("meta");
+  touch("quiz-" + z.id); render();
+  if (pct >= 85) setTimeout(() => confetti(pct === 100 ? 260 : 160), 250);
+}
+function vQuizResult() {
+  const r = QZ.run, z = S.quizzes[r.zid]; if (!z || !r.res) { QZ.run = null; return vQuiz(); }
+  const { score, total, pct, dur } = r.res, mk = markOf(pct);
+  const C = 2 * Math.PI * 52, wrong = r.ans.filter(a => !a.ok);
+  const d = z.deckId && S.decks[z.deckId];
+  const weakT = d ? Array.from(new Set(wrong.map(a => (z.questions.find(q => q.id === a.id) || {}).t).filter(Boolean))).map(tid => ticketOf(d, tid)).filter(Boolean) : [];
+  const msg = pct === 100 ? "Идеально! Ни одной ошибки 🏆" : pct >= 85 ? "Отличный результат!" : pct >= 70 ? "Хорошо, осталось подтянуть пару тем" : pct >= 50 ? "Неплохо, но есть что повторить" : "Стоит повторить материал и пройти ещё раз";
+  return `<div class="rv-wrap"><section class="panel qcard qz-result">
+    <div class="res-top"><div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" style="stroke:${markColor(mk)};stroke-dasharray:${C};--off:${C * (1 - pct / 100)};stroke-dashoffset:${C * (1 - pct / 100)}"/></svg><div class="ring-txt"><b data-count="${pct}">${pct}</b><span>%</span></div></div>
+      <div class="stack" style="gap:8px"><div class="eyebrow" style="margin:0">${esc(z.name)}</div><h1 style="margin:0">${msg}</h1>
+        <div class="kv"><div><b>${score}/${total}</b>верно</div><div><b style="color:${markColor(mk)}">${mk}</b>оценка</div><div><b>${fmtT(Math.round(dur / 1000))}</b>время</div>${r.mode === "blitz" ? `<div><b style="color:var(--yellow)">${r.points}</b>очков</div>` : ""}<div><b>${r.best}</b>серия</div></div></div></div>
+    ${weakT.length ? `<div class="today" style="margin:18px 0 0"><span>Проседают билеты: ${weakT.map(t => `<b class="mono" style="font-size:15px">№${t.num}</b>`).join(", ")}</span><div class="grow"></div><button class="btn sm pri" data-act="qz-weak-review">Повторить их карточки</button></div>` : ""}
+    ${wrong.length ? `<div class="lbl" style="margin-top:22px">Ошибки (${wrong.length})</div><div class="stack" style="gap:10px">${wrong.map(a => { const q = z.questions.find(x => x.id === a.id); if (!q) return ""; return `<div class="citem"><div class="rich" style="font-weight:700">${renderRich(q.q)}</div>
+        <div class="note">Твой ответ: <span style="color:var(--bad)">${a.sel.length ? a.sel.map(i => esc(q.opts[i])).join("; ") : a.timeout ? "время вышло" : "без ответа"}</span></div>
+        <div class="note">Верно: <span style="color:var(--good)">${q.ok.map(i => esc(q.opts[i])).join("; ")}</span></div>${q.why ? `<div class="note">💡 ${esc(q.why)}</div>` : ""}</div>`; }).join("")}</div>
+      <div id="qzExplain"></div>` : ""}
+    <div class="row" style="margin-top:20px">${wrong.length ? `<button class="btn pri" data-act="qz-retry-wrong">Пройти ошибки ещё раз</button><button class="btn ai" data-act="qz-explain">${ICON.spark} Разбор ошибок с ИИ</button>` : ""}<button class="btn" data-act="qz-again">Ещё раз</button><button class="btn ghost" data-act="qz-back">К тесту</button></div>
+  </section></div>`;
+}
+function afterQuiz() {
+  clearInterval(QZ.tick);
+  const r = QZ.run; if (!r || r.done) { $$(".ring-txt b[data-count]").forEach(countUp); return; }
+  if ((r.mode === "blitz" && !r.revealed) || r.minutes) QZ.tick = setInterval(() => {
+    const rr = QZ.run; if (!rr || rr.done || UI.view !== "quiz") { clearInterval(QZ.tick); return; }
+    if (rr.minutes) { const left = Math.max(0, rr.minutes * 60 - Math.floor((Date.now() - rr.started) / 1000)); const el = $("#qzTimer"); if (el) { el.textContent = fmtT(left); el.classList.toggle("low", left < 60); } if (!left) { clearInterval(QZ.tick); toast("Время вышло"); finishQuiz(true); } }
+    if (rr.mode === "blitz" && !rr.revealed && Date.now() - rr.qStart >= BLITZ_SEC * 1000) { clearInterval(QZ.tick); qzAnswer(true); }
+  }, 250);
+}
+async function explainMistakes() {
+  const r = QZ.run, z = r && S.quizzes[r.zid]; if (!z) return;
+  if (!aiOn()) { openAiSetup(); return; }
+  const box = $("#qzExplain"); if (!box) return;
+  box.innerHTML = `<div class="aires"><span class="spin"></span> ИИ разбирает ошибки…</div>`;
+  const wrong = r.ans.filter(a => !a.ok).map(a => ({ a, q: z.questions.find(x => x.id === a.id) })).filter(x => x.q).slice(0, 12);
+  const prompt = `Ты — терпеливый репетитор. Студент прошёл тест «${z.name}» и ошибся в вопросах ниже. Для каждого объясни коротко (1–2 предложения), почему верный ответ верный и в чём ловушка выбранного варианта. В конце — один абзац «Что повторить», 2–3 конкретных пункта.
+${wrong.map(({ a, q }, i) => `${i + 1}. Вопрос: ${q.q}\nВарианты: ${q.opts.map((o, j) => LET[j] + ") " + o).join("; ")}\nВерно: ${q.ok.map(j => LET[j]).join(", ")}\nСтудент выбрал: ${a.sel.length ? a.sel.map(j => LET[j]).join(", ") : "ничего (время вышло)"}${q.why ? "\nПояснение из теста: " + q.why : ""}`).join("\n\n")}
+
+Пиши по-русски, Markdown, номера вопросов сохраняй. Формулы — LaTeX \\( ... \\). До 250 слов.`;
+  try { const text = await ai(prompt); box.innerHTML = `<div class="aires"><div class="eyebrow m" style="margin:0 0 6px">разбор ошибок · ИИ</div><div class="rich">${renderRich(text)}</div></div>`; hydrate(box); }
+  catch (e) { if (e && e.code === "cancelled") { box.innerHTML = ""; return; } box.innerHTML = `<div class="aires"><span class="warn">${esc(aiErrText(e))}</span></div>`; }
+}
+
+/* --- модалки: создание, импорт, генерация, редактор вопроса --- */
+function deckOptions(sel, withNone = true) { return (withNone ? `<option value="">— без колоды —</option>` : "") + deckList().map(d => `<option value="${d.id}" ${d.id === sel ? "selected" : ""}>${esc(d.name)}</option>`).join(""); }
+function modalQuizNew() {
+  const m = openModal(`<div class="modal-h"><div><div class="eyebrow">новый тест</div><h2>Создать вручную</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+    <div class="stack"><div><label class="lbl" for="qnName">Название</label><input type="text" id="qnName" placeholder="Например, Сети — разминка" autofocus></div>
+    <div><label class="lbl" for="qnDeck">Колода (чтобы связать вопросы с билетами)</label><select id="qnDeck">${deckOptions(UI.deckId)}</select></div></div>
+    <div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="qnOk">Создать и добавить вопрос</button></div>`);
+  $("#qnOk", m).onclick = () => { const z = newQuiz($("#qnName", m).value.trim() || "Мой тест", $("#qnDeck", m).value); closeModal(); QZ.id = z.id; QZ.run = null; go("quiz"); setTimeout(() => modalQuestion(z, null), 80); };
+}
+const QFMT = `1. Сколько бит в байте?
++ 8
+- 4
+- 16
+
+2. Какие протоколы транспортного уровня?
+A) TCP *
+B) IP
+C) UDP *
+D) HTTP
+
+3. Столица Казахстана?
+а) Алматы
+б) Астана
+в) Шымкент
+Ответ: б
+Пояснение: столица с 1997 года`;
+function modalQuizImport(intoId) {
+  const into = intoId && S.quizzes[intoId];
+  const m = openModal(`<div class="modal-h"><div><div class="eyebrow">импорт вопросов</div><h2>${into ? "Добавить в «" + esc(into.name) + "»" : "Тест из готовых вопросов"}</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+    <div class="stack">${into ? "" : `<div class="row" style="align-items:flex-end"><div class="grow" style="min-width:200px"><label class="lbl" for="qiName">Название</label><input type="text" id="qiName" placeholder="Например, Тест по сетям"></div><div class="grow" style="min-width:180px"><label class="lbl" for="qiDeck">Колода</label><select id="qiDeck">${deckOptions(UI.deckId)}</select></div></div>`}
+    <div><label class="lbl" for="qiText">Вопросы</label>
+      <label class="drop" id="qiDrop" for="qiFile" style="display:block;cursor:pointer;margin:0 0 10px;padding:12px 14px;text-align:center">Прикрепи файл с тестом или перетащи сюда <span class="mono" style="font-size:12px">TXT · DOCX · PDF · фото</span></label><input type="file" id="qiFile" accept=".pdf,.docx,.txt,.md,image/*" hidden>
+      <textarea id="qiText" rows="11" class="mono" style="font-size:13px" placeholder="${esc(QFMT)}"></textarea><div class="mlab" id="qiCount"></div></div>
+    <details><summary class="lbl" style="cursor:pointer">Какие форматы понимает</summary><div class="note" style="margin-top:6px">Вопрос — строка (можно с номером). Варианты — строки с «+» (верный) и «-» (неверный), или «A)», «б)», «1)». Верный можно отметить звёздочкой в конце, «(+)» или строкой «Ответ: Б». Строка «Пояснение: …» — объяснение. Вопросы разделяй пустой строкой.</div></details></div>
+    <div class="modal-f">${aiOn() ? `<button class="btn ai" id="qiAi" style="margin-right:auto" title="Если формат не распознаётся, ИИ приведёт текст к нужному виду">${ICON.spark} Распознать с ИИ</button>` : ""}<button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="qiOk" disabled>Добавить</button></div>`, { wide: true });
+  const ta = $("#qiText", m), cnt = $("#qiCount", m), ok = $("#qiOk", m);
+  const upd = () => { const r = parseQuizText(ta.value); cnt.innerHTML = r.list.length ? `распознано: <b>${pl(r.list.length, "вопрос", "вопроса", "вопросов")}</b>${r.noOk ? ` · <span style="color:var(--amber)">без отмеченного ответа: ${r.noOk}</span>` : ""}${r.bad.length ? ` · <span style="color:var(--bad)">не понял: ${r.bad.length}</span>` : ""}` : ta.value.trim() ? `<span style="color:var(--amber)">пока не вижу вопросов с вариантами</span>` : ""; ok.disabled = !r.list.length; ok.textContent = r.list.length ? `Добавить ${pl(r.list.length, "вопрос", "вопроса", "вопросов")}` : "Добавить"; };
+  ta.addEventListener("input", upd);
+  const inp = $("#qiFile", m), zone = $("#qiDrop", m);
+  const run = async f => { if (!f) return; const old = zone.innerHTML; zone.innerHTML = `<span class="spin"></span> Читаю ${esc(f.name)}…`; try { const r = await fileText(f, "На изображении — тест с вариантами ответов. Перепиши его как есть: вопрос, затем варианты с буквами, пометку верного ответа сохрани."); if (r) { ta.value = (ta.value.trim() ? ta.value.trim() + "\n\n" : "") + r.text.trim(); upd(); } } catch (e) { toast(e && e.code ? aiErrText(e) : (e.message || "Не удалось прочитать файл"), "err"); } zone.innerHTML = old; };
+  inp.addEventListener("change", () => { const f = inp.files[0]; inp.value = ""; run(f); });
+  ["dragenter", "dragover"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove("over"); }));
+  zone.addEventListener("drop", e => run(e.dataTransfer.files[0]));
+  const aiB = $("#qiAi", m);
+  if (aiB) aiB.onclick = async () => {
+    if (!ta.value.trim()) { toast("Сначала вставь текст теста"); return; }
+    aiB.disabled = true; aiB.innerHTML = `<span class="spin"></span> Разбираю…`;
+    try { const out = await ai(`Ниже — тест с вариантами ответов в произвольном формате. Перепиши его строго в формате: вопрос с номером, затем варианты, каждый с новой строки; перед верным вариантом поставь «+», перед неверным «-». Если верный ответ не указан, определи его сам. Между вопросами пустая строка. Ничего не добавляй.\n\n${ta.value.slice(0, 20000)}`); ta.value = out.trim(); upd(); }
+    catch (e) { toast(aiErrText(e), "err"); }
+    aiB.disabled = false; aiB.innerHTML = `${ICON.spark} Распознать с ИИ`;
+  };
+  ok.onclick = () => {
+    const r = parseQuizText(ta.value); if (!r.list.length) return;
+    let z = into;
+    if (!z) z = newQuiz($("#qiName", m).value.trim() || "Импортированный тест", $("#qiDeck", m).value);
+    z.questions.push(...r.list); touch("quiz-" + z.id); closeModal(); QZ.id = z.id; QZ.run = null; go("quiz");
+    toast(`Добавлено: ${pl(r.list.length, "вопрос", "вопроса", "вопросов")}${r.noOk ? ". Отметь верные ответы у " + r.noOk : ""}`);
+  };
+}
+function modalQuizGen(deckId) {
+  if (!aiOn()) { openAiSetup(); return; }
+  const g = Object.assign({ src: "deck", deckId: deckId || UI.deckId || (deckList()[0] || {}).id || "", n: 10, level: "mid", multi: false, scope: "all" }, QZ.genDraft || {});
+  if (deckId) { g.deckId = deckId; g.src = "deck"; }
+  const draw = () => {
+    const d = S.decks[g.deckId];
+    const weakN = d ? d.tickets.filter(t => { const s = ticketStat(d, t); return s.m != null && s.m < 0.6; }).length : 0;
+    return `<div class="modal-h"><div><div class="eyebrow m">тест от ИИ</div><h2>Сгенерировать тест</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+    <div class="stack">
+      <div class="seg">${[["deck", "Из колоды"], ["text", "Из своего текста"]].map(([k, l]) => `<button type="button" data-g="src" data-v="${k}" aria-pressed="${g.src === k}">${l}</button>`).join("")}</div>
+      ${g.src === "deck" ? `<div><label class="lbl" for="qgDeck">Колода</label><select id="qgDeck">${deckOptions(g.deckId, false)}</select>
+          ${d ? `<p class="note" style="margin-top:4px">${pl(deckMaterials(d).length, "материал", "материала", "материалов")} · ${pl(d.tickets.length, "билет", "билета", "билетов")} · ${pl(d.cards.length, "карточка", "карточки", "карточек")}${!deckMaterials(d).length && !d.cards.length ? ` — <span style="color:var(--amber)">нет ни материалов, ни карточек: вопросы будут по названиям билетов</span>` : ""}</p>` : ""}</div>
+        ${d && d.tickets.length ? `<div><div class="lbl">Какие билеты</div><div class="seg">${[["all", "Все"], ["weak", `Слабые${weakN ? " (" + weakN + ")" : ""}`]].map(([k, l]) => `<button type="button" data-g="scope" data-v="${k}" aria-pressed="${g.scope === k}" ${k === "weak" && !weakN ? "disabled" : ""}>${l}</button>`).join("")}</div></div>` : ""}`
+      : `<div><label class="lbl" for="qgText">Текст (лекция, конспект, статья)</label><textarea id="qgText" rows="7" placeholder="Вставь текст, по которому составить тест">${esc(g.text || "")}</textarea></div>`}
+      <div class="row" style="gap:18px;align-items:flex-start">
+        <div><div class="lbl">Вопросов</div><div class="seg">${[5, 10, 15, 20].map(n => `<button type="button" data-g="n" data-v="${n}" aria-pressed="${g.n === n}">${n}</button>`).join("")}</div></div>
+        <div><div class="lbl">Сложность</div><div class="seg">${[["easy", "Лёгкая"], ["mid", "Средняя"], ["hard", "Сложная"]].map(([k, l]) => `<button type="button" data-g="level" data-v="${k}" aria-pressed="${g.level === k}">${l}</button>`).join("")}</div></div></div>
+      <label class="switch"><input type="checkbox" id="qgMulti" ${g.multi ? "checked" : ""}> Иногда несколько верных ответов</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button><button class="btn ai solid" id="qgOk">${ICON.spark} Сгенерировать</button></div>`;
+  };
+  const m = openModal(draw());
+  const keep = () => { const t = $("#qgText", m); if (t) g.text = t.value; const dk = $("#qgDeck", m); if (dk) g.deckId = dk.value; const mu = $("#qgMulti", m); if (mu) g.multi = mu.checked; };
+  const rewire = () => {
+    $$("[data-g]", m).forEach(b => b.onclick = () => { keep(); const k = b.dataset.g; g[k] = k === "n" ? +b.dataset.v : b.dataset.v; m.innerHTML = draw(); rewire(); });
+    const dk = $("#qgDeck", m); if (dk) dk.onchange = () => { keep(); g.scope = "all"; m.innerHTML = draw(); rewire(); };
+    $("#qgOk", m).onclick = () => { keep(); QZ.genDraft = { src: g.src, deckId: g.deckId, n: g.n, level: g.level, multi: g.multi, scope: g.scope }; closeModal(); genQuiz(g); };
+  };
+  rewire();
+}
+async function genQuiz(g, into) {
+  const d = g.src === "deck" ? S.decks[g.deckId] : null;
+  if (g.src === "text" && !(g.text || "").trim()) { toast("Вставь текст для теста", "err"); return; }
+  if (g.src === "deck" && !d) { toast("Выбери колоду", "err"); return; }
+  const ticketIds = d && g.scope === "weak" ? d.tickets.filter(t => { const s = ticketStat(d, t); return s.m != null && s.m < 0.6; }).map(t => t.id) : null;
+  const frags = quizFrags(d, ticketIds, g.src === "text" ? g.text : "");
+  const cards = d && !frags.length ? d.cards.filter(c => !ticketIds || ticketIds.includes(c.t)).slice(0, 40) : [];
+  const topics = d ? (ticketIds ? d.tickets.filter(t => ticketIds.includes(t.id)) : sortedTickets(d)).slice(0, 40) : [];
+  const existing = into ? into.questions.map(q => q.q.slice(0, 100)) : [];
+  QZ.gen = { into: into ? into.id : null, state: "loading" };
+  if (!into) showGenOverlay(g.n);
+  else render();
+  try {
+    let prompt = quizPrompt({ deck: d, frags, cards, n: g.n, level: g.level, multi: g.multi, topics, strict: d ? d.strict && (frags.length || cards.length) : true });
+    if (existing.length) prompt += `\n\nТакие вопросы уже есть, не повторяй их:\n- ${existing.join("\n- ")}`;
+    const text = await ai(prompt, { maxTokens: 6000 });
+    const qs = parseAiQuiz(text, frags, d);
+    if (!qs.length) throw { code: "x", message: "ИИ ответил в неожиданном формате, попробуй ещё раз" };
+    let z = into;
+    if (!z) z = newQuiz(d ? `${d.name} — ${g.scope === "weak" ? "слабые билеты" : "тест"}` : "Тест по тексту", d ? d.id : null);
+    z.questions.push(...qs); z._upd = Date.now(); touch("quiz-" + z.id);
+    QZ.gen = null; hideGenOverlay(); QZ.id = z.id; QZ.run = null;
+    if (UI.view !== "quiz") go("quiz"); else render();
+    toast(`ИИ составил ${pl(qs.length, "вопрос", "вопроса", "вопросов")}`, "ai");
+  } catch (e) {
+    QZ.gen = null; hideGenOverlay(); if (UI.view === "quiz") render();
+    if (!e || e.code !== "cancelled") toast(e && e.code === "x" ? e.message : aiErrText(e), "err");
+  }
+}
+function showGenOverlay(n) {
+  hideGenOverlay();
+  const el = document.createElement("div"); el.className = "gen-ov"; el.id = "genOv";
+  el.innerHTML = `<div class="gen-card"><div class="gen-orb"><span></span><span></span><span></span></div><b>ИИ составляет тест</b><p class="muted" id="genMsg">Читаю материалы…</p><div class="skel-list">${Array.from({ length: 3 }, () => `<div class="skel"><i></i><i></i><i></i></div>`).join("")}</div></div>`;
+  document.body.appendChild(el);
+  const msgs = ["Читаю материалы…", "Выбираю важные темы…", `Пишу ${n} вопросов…`, "Придумываю правдоподобные ловушки…", "Проверяю ответы по конспекту…"]; let i = 0;
+  el._t = setInterval(() => { const mm = $("#genMsg"); if (mm) mm.textContent = msgs[Math.min(++i, msgs.length - 1)]; }, 2600);
+}
+function hideGenOverlay() { const el = $("#genOv"); if (el) { clearInterval(el._t); el.remove(); } }
+function modalQuestion(z, q) {
+  const d = z.deckId && S.decks[z.deckId];
+  const st = { opts: q ? q.opts.slice() : ["", "", "", ""], ok: q ? q.ok.slice() : [0] };
+  const draw = () => `<div class="modal-h"><div><div class="eyebrow">${q ? "вопрос" : "новый вопрос"}</div><h2>${esc(z.name)}</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+    <div class="stack"><div><label class="lbl" for="qeQ">Вопрос</label><textarea id="qeQ" rows="3" autofocus>${esc(q ? q.q : (st.qv || ""))}</textarea></div>
+    <div><div class="lbl">Варианты · отметь верные</div><div class="stack" style="gap:8px" id="qeOpts">${st.opts.map((o, i) => `<div class="row qe-row" style="flex-wrap:nowrap"><label class="qe-ok" title="Верный ответ"><input type="checkbox" data-ok="${i}" ${st.ok.includes(i) ? "checked" : ""}><span>${LET[i]}</span></label><input type="text" data-opt="${i}" value="${esc(o)}" placeholder="Вариант ${LET[i]}"><button type="button" class="ib" data-rm="${i}" ${st.opts.length <= 2 ? "disabled" : ""} aria-label="Убрать вариант">✕</button></div>`).join("")}</div>
+      ${st.opts.length < 8 ? `<button type="button" class="btn sm ghost" id="qeAdd" style="margin-top:8px">${ICON.plus} Вариант</button>` : ""}</div>
+    <div><label class="lbl" for="qeWhy">Пояснение (необязательно)</label><input type="text" id="qeWhy" value="${esc(q ? q.why : (st.wv || ""))}" placeholder="Почему этот ответ верный"></div>
+    ${d && d.tickets.length ? `<div><label class="lbl" for="qeT">Билет</label><select id="qeT"><option value="">— не связан —</option>${sortedTickets(d).map(t => `<option value="${t.id}" ${q && q.t === t.id ? "selected" : ""}>№${t.num}. ${esc(t.title.slice(0, 70))}</option>`).join("")}</select></div>` : ""}</div>
+    <div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button>${q ? "" : `<button class="btn" id="qeMore">Сохранить и ещё</button>`}<button class="btn pri" id="qeOk">Сохранить</button></div>`;
+  const m = openModal(draw());
+  const read = () => { st.opts = $$("[data-opt]", m).map(i => i.value); st.ok = $$("[data-ok]", m).filter(c => c.checked).map(c => +c.dataset.ok); st.qv = $("#qeQ", m).value; st.wv = $("#qeWhy", m).value; };
+  const wire = () => {
+    $$("[data-rm]", m).forEach(b => b.onclick = () => { read(); const i = +b.dataset.rm; st.opts.splice(i, 1); st.ok = st.ok.filter(x => x !== i).map(x => x > i ? x - 1 : x); m.innerHTML = draw(); wire(); });
+    const add = $("#qeAdd", m); if (add) add.onclick = () => { read(); st.opts.push(""); m.innerHTML = draw(); wire(); $$("[data-opt]", m).pop().focus(); };
+    const save = again => {
+      read(); const text = st.qv.trim(), opts = st.opts.map(s => s.trim());
+      const keep = opts.map((o, i) => o ? i : -1).filter(i => i >= 0);
+      if (!text) { toast("Напиши вопрос", "err"); return; }
+      if (keep.length < 2) { toast("Нужно минимум два варианта", "err"); return; }
+      const ok = st.ok.filter(i => opts[i]).map(i => keep.indexOf(i));
+      if (!ok.length) { toast("Отметь верный вариант", "err"); return; }
+      const t = $("#qeT", m) ? $("#qeT", m).value || null : null;
+      const nq = { q: text, opts: keep.map(i => opts[i]), ok, why: st.wv.trim(), t };
+      if (q) Object.assign(q, nq); else z.questions.push(mkQ(nq.q, nq.opts, nq.ok, { why: nq.why, t }));
+      touch("quiz-" + z.id); render();
+      if (again) { closeModal(); modalQuestion(z, null); } else closeModal();
+    };
+    $("#qeOk", m).onclick = () => save(false); const more = $("#qeMore", m); if (more) more.onclick = () => save(true);
+  };
+  wire();
+}
+
+/* --- поделиться ссылкой и печать --- */
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+async function packQuiz(z) {
+  const data = JSON.stringify({ v: 1, n: z.name, q: z.questions.map(q => [q.q, q.opts, q.ok, q.why || ""]) });
+  if (window.CompressionStream) { const buf = await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer(); return "1" + b64u(buf); }
+  return "0" + b64u(new TextEncoder().encode(data));
+}
+async function unpackQuiz(s) {
+  const kind = s[0], u = unb64u(s.slice(1));
+  const txt = kind === "1" ? await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() : new TextDecoder().decode(u);
+  const j = JSON.parse(txt); if (!j || !Array.isArray(j.q)) throw new Error("bad");
+  return { name: String(j.n || "Тест").slice(0, 120), questions: j.q.slice(0, 300).map(x => mkQ(String(x[0] || ""), (x[1] || []).map(String).slice(0, 8), (x[2] || []).map(Number), { why: String(x[3] || "") })).filter(q => q.q && q.opts.length >= 2) };
+}
+async function shareQuiz(z) {
+  let link; try { link = siteUrl() + "#qz=" + await packQuiz(z); } catch (e) { toast("Не удалось собрать ссылку", "err"); return; }
+  const m = openModal(`<div class="modal-h"><div><div class="eyebrow">поделиться</div><h2>${esc(z.name)}</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+    <p class="muted" style="margin:0 0 10px">Отправь ссылку одногруппникам: тест откроется у них в БилетКарт, регистрация не нужна. Вопросы зашиты в саму ссылку.</p>
+    <textarea readonly rows="3" class="mono" style="font-size:12px" id="shLink">${esc(link)}</textarea>
+    ${link.length < 1300 ? `<div class="qr-box" id="shQr" style="margin-top:12px"></div>` : `<p class="note">Тест большой, поэтому QR-код не поместится — отправь ссылку.</p>`}
+    <div class="modal-f">${navigator.share ? `<button class="btn" id="shNative">Отправить…</button>` : ""}<button class="btn pri" id="shCopy">Скопировать ссылку</button></div>`);
+  if (link.length < 1300) drawQR($("#shQr", m), link, 4);
+  $("#shCopy", m).onclick = () => navigator.clipboard.writeText(link).then(() => toast("Ссылка скопирована")).catch(() => { $("#shLink", m).select(); });
+  const nb = $("#shNative", m); if (nb) nb.onclick = () => navigator.share({ title: z.name, text: "Тест в БилетКарт: " + z.name, url: link }).catch(() => { });
+}
+async function importQuizLink(s) {
+  let data; try { data = await unpackQuiz(s); } catch (e) { toast("Ссылка на тест повреждена", "err"); return; }
+  history.replaceState(null, "", location.pathname + location.search + "#quiz");
+  const m = openModal(`<div class="modal-h"><div><div class="eyebrow">тебе прислали тест</div><h2>${esc(data.name)}</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div>
+    <p>${pl(data.questions.length, "вопрос", "вопроса", "вопросов")} с вариантами ответа. Сохранить тест себе?</p>
+    <div class="modal-f"><button class="btn ghost" data-act="close">Не надо</button><button class="btn pri" id="ilOk">Сохранить и пройти</button></div>`);
+  $("#ilOk", m).onclick = () => { const z = newQuiz(data.name, null, data.questions); closeModal(); QZ.id = z.id; QZ.run = null; route(); };
+}
+function printQuiz(z) {
+  const w = window.open("", "_blank"); if (!w) { toast("Браузер заблокировал окно печати", "err"); return; }
+  const qs = z.questions.map((q, i) => `<div class="q"><b>${i + 1}. ${renderRich(q.q)}</b><ol type="A">${q.opts.map(o => `<li>${renderRich(o)}</li>`).join("")}</ol></div>`).join("");
+  const key = z.questions.map((q, i) => `${i + 1} — ${q.ok.map(j => LET[j]).join(", ")}`).join(" · ");
+  w.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>${esc(z.name)}</title><style>body{font:14px/1.5 system-ui,Segoe UI,sans-serif;max-width:760px;margin:30px auto;padding:0 20px;color:#111}h1{font-size:20px}.q{margin:14px 0;break-inside:avoid}.q p{display:inline;margin:0}ol{margin:6px 0 0}.key{break-before:page;margin-top:30px;border-top:1px dashed #999;padding-top:12px}.meta{color:#666;font-size:12px}</style></head><body>
+    <h1>${esc(z.name)}</h1><div class="meta">ФИО: ____________________ Группа: ________ Дата: ________</div>${qs}<div class="key"><b>Ключ ответов:</b><br>${key}</div><p class="meta">Сделано в БилетКарт</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+
+/* --- конфетти и мелкие анимации --- */
+function confetti(n = 160) {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.createElement("canvas"); cv.className = "confetti"; document.body.appendChild(cv);
+  const W = cv.width = innerWidth * devicePixelRatio, H = cv.height = innerHeight * devicePixelRatio, g = cv.getContext("2d");
+  const cols = ["#5fe3ff", "#ff6fae", "#ffe46b", "#9b7bff", "#74f0bd"];
+  const ps = Array.from({ length: n }, () => ({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.35, vx: (Math.random() - 0.5) * 26 * devicePixelRatio, vy: (-Math.random() * 22 - 8) * devicePixelRatio, r: (4 + Math.random() * 5) * devicePixelRatio, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6, va: (Math.random() - 0.5) * 0.4 }));
+  const t0 = performance.now();
+  (function f(t) {
+    const k = (t - t0) / 1000; g.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.vy += 0.55 * devicePixelRatio; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.a += p.va; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.globalAlpha = Math.max(0, 1 - k / 3.2); g.fillStyle = p.c; g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
+    if (k < 3.3) requestAnimationFrame(f); else cv.remove();
+  })(t0);
+}
+function burst(el) { if (!el) return; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+function countUp(el) {
+  const to = +el.dataset.count; if (!isFinite(to) || el.dataset.done) return; el.dataset.done = 1;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = 900; (function f(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); })(t0);
+}
+
+/* --- действия --- */
+Object.assign(ACT, {
+  "qz-new": () => modalQuizNew(),
+  "qz-import": el => modalQuizImport(el.dataset.into || null),
+  "qz-gen": () => modalQuizGen(),
+  "qz-deck": el => modalQuizGen(el.dataset.deck),
+  "qz-open": el => { QZ.id = el.dataset.id; QZ.run = null; go("quiz"); },
+  "qz-quick": el => { const z = S.quizzes[el.dataset.id]; if (z) startQuiz(z, { onlyWrong: false }); },
+  "qz-mode": el => { QZ.set.mode = el.dataset.v; render(); },
+  "qz-limit": el => { QZ.set.limit = +el.dataset.v; render(); },
+  "qz-min": el => { QZ.set.minutes = +el.dataset.v; render(); },
+  "qz-start": () => { const z = S.quizzes[QZ.id]; if (!z) return; QZ.set.shuffle = !!$("#qsShuf")?.checked; QZ.set.shuffleOpts = !!$("#qsShufO")?.checked; QZ.set.onlyWrong = !!$("#qsWrong")?.checked; startQuiz(z); },
+  "qz-pick": el => qzPick(+el.dataset.o),
+  "qz-confirm": () => qzAnswer(),
+  "qz-next": () => qzNext(),
+  "qz-stop": () => { const r = QZ.run; if (r && r.ans.length) finishQuiz(true); else { QZ.run = null; render(); } },
+  "qz-again": () => { const z = S.quizzes[QZ.run.zid]; const mode = QZ.run.mode; QZ.run = null; startQuiz(z, { mode, onlyWrong: false }); },
+  "qz-retry-wrong": () => { const r = QZ.run, z = S.quizzes[r.zid]; const ids = r.ans.filter(a => !a.ok).map(a => a.id); QZ.run = null; startQuiz(z, { mode: "train", ids, onlyWrong: false, limit: 0 }); },
+  "qz-back": () => { QZ.run = null; render(); },
+  "qz-explain": () => explainMistakes(),
+  "qz-weak-review": () => { const r = QZ.run, z = S.quizzes[r.zid], d = S.decks[z.deckId]; const tids = new Set(r.ans.filter(a => !a.ok).map(a => (z.questions.find(q => q.id === a.id) || {}).t).filter(Boolean)); const ids = d.cards.filter(c => tids.has(c.t)).map(c => c.id); if (!ids.length) { toast("По этим билетам ещё нет карточек"); return; } RV = { deckIds: [d.id], mode: "all", method: RVSET.method, queue: shuffle(ids).map(id => ({ d: d.id, c: id, p: 0 })), i: 0, revealed: false, answer: "", check: null, stats: [0, 0, 0, 0], touched: new Set() }; QZ.run = null; go("review"); },
+  "qz-addq": () => modalQuestion(S.quizzes[QZ.id], null),
+  "qz-editq": el => { const z = S.quizzes[QZ.id]; const q = z && z.questions.find(x => x.id === el.dataset.q); if (q) modalQuestion(z, q); },
+  "qz-delq": el => { const z = S.quizzes[QZ.id]; if (!z) return; const i = z.questions.findIndex(x => x.id === el.dataset.q); if (i < 0) return; const [q] = z.questions.splice(i, 1); touch("quiz-" + z.id); render(); toast("Вопрос удалён", "", { label: "Вернуть", fn: () => { z.questions.splice(i, 0, q); touch("quiz-" + z.id); render(); } }); },
+  "qz-more": () => { const z = S.quizzes[QZ.id]; if (!z) return; if (!aiOn()) { openAiSetup(); return; } const d = z.deckId && S.decks[z.deckId]; if (!d) { modalQuizGen(); return; } genQuiz({ src: "deck", deckId: d.id, n: 5, level: "mid", multi: false, scope: "all" }, z); },
+  "qz-share": () => shareQuiz(S.quizzes[QZ.id]),
+  "qz-print": () => printQuiz(S.quizzes[QZ.id]),
+  "qz-rename": () => { const z = S.quizzes[QZ.id]; const m = openModal(`<div class="modal-h"><h2>Название теста</h2><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div><input type="text" id="qrn" value="${esc(z.name)}" autofocus><div class="modal-f"><button class="btn ghost" data-act="close">Отмена</button><button class="btn pri" id="qrnOk">Сохранить</button></div>`); $("#qrnOk", m).onclick = () => { z.name = $("#qrn", m).value.trim() || z.name; touch("quiz-" + z.id); closeModal(); render(); }; },
+  "qz-del": el => { const z = S.quizzes[QZ.id]; if (!z) return; if (!el.dataset.armed) { el.dataset.armed = 1; el.classList.add("armed"); toast("Нажми ещё раз, чтобы удалить тест"); setTimeout(() => { delete el.dataset.armed; el.classList.remove("armed"); }, 3000); return; } delete S.quizzes[z.id]; removed.add("quiz-" + z.id); dirty.delete("quiz-" + z.id); saveLocalSoon(); saveCloudSoon(); QZ.id = null; render(); toast("Тест удалён", "", { label: "Вернуть", fn: () => { S.quizzes[z.id] = z; removed.delete("quiz-" + z.id); touch("quiz-" + z.id); render(); } }); },
+});
+document.addEventListener("keydown", e => {
+  if (UI.view !== "quiz" || !QZ.run || QZ.run.done || $("#modalRoot").firstChild) return;
+  if (e.target.matches && e.target.matches("textarea,input,select")) return;
+  const r = QZ.run, cur = qzCur(); if (!cur) return;
+  if (e.key === "Enter") { e.preventDefault(); if (r.revealed) qzNext(); else if (r.sel.length) qzAnswer(); return; }
+  if (r.revealed) return;
+  let pos = -1;
+  if (/^[1-8]$/.test(e.key)) pos = +e.key - 1;
+  else { const k = e.key.toUpperCase(); pos = LET.indexOf(k); if (pos < 0) pos = "АБВГДЕЖЗ".indexOf(k); }
+  if (pos >= 0 && pos < cur.it.order.length) { e.preventDefault(); qzPick(cur.it.order[pos]); }
+});
+</script>
+<script>
+/* ============ экран: админка общего ИИ ============ */
+const ADM = { pw: (() => { try { return sessionStorage.getItem("bk:adm") || ""; } catch (e) { return ""; } })(), data: null, busy: false, err: "", test: null, testing: false, prov: null };
+async function admLoad(pw) {
+  ADM.busy = true; ADM.err = ""; render();
+  try { ADM.data = await sharedFetch("GET", "/api/shared/admin/config", undefined, { admin: pw }); ADM.pw = pw; ADM.prov = null; try { sessionStorage.setItem("bk:adm", pw); } catch (e) { } }
+  catch (e) { ADM.data = null; ADM.err = e.message || "Не получилось"; if (e.code === "bad_admin") { ADM.pw = ""; try { sessionStorage.removeItem("bk:adm"); } catch (er) { } } }
+  ADM.busy = false; render();
+}
+function admTime(ms) { if (!ms) return "—"; const d = new Date(ms); return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); }
+function vAdmin() {
+  const head = `<header class="vh"><div><div class="eyebrow m">администратор</div><h1>Общий ИИ для всех пользователей</h1></div>${ADM.data ? `<button class="btn ghost" data-act="adm-out">Выйти из админки</button>` : ""}</header>`;
+  if (!SHARED.avail) return head + `<section class="panel stack" style="max-width:760px"><h2 style="margin:0">Прокси ещё не подключён</h2>
+    <p class="muted" style="margin:0">Сайт на GitHub Pages не может сам хранить ключ: любой посетитель увидел бы его. Поэтому ключ живёт на маленьком прокси (Cloudflare Worker), а сайт обращается к нему.</p>
+    <ol class="steps"><li>Разверни воркер из файла <span class="mono">worker/biletkart-ai.js</span> (инструкция в <span class="mono">worker/README.md</span>).</li><li>Впиши его адрес в <span class="mono">config.js</span>: <span class="mono">aiProxy: "https://….workers.dev"</span>.</li><li>Открой эту вкладку снова, войди паролем ADMIN_PASSWORD и вставь ключ.</li></ol></section>`;
+  if (!ADM.data) return head + `<section class="panel stack adm-login">
+      <div class="adm-lock" aria-hidden="true">🔐</div><h2 style="margin:0">Вход для администратора</h2>
+      <p class="muted" style="margin:0;font-size:14px">${STANDALONE ? "Пароль задаётся в настройках воркера Cloudflare (секрет ADMIN_PASSWORD)." : "Пароль задаётся в server/.env (ADMIN_PASSWORD) или лежит в файле server/admin_password.txt."}</p>
+      <form id="admForm" class="keyrow"><input type="password" id="admPw" placeholder="Пароль администратора" autocomplete="current-password" autofocus><button class="btn pri" type="submit" ${ADM.busy ? "disabled" : ""}>${ADM.busy ? `<span class="spin"></span>` : "Войти"}</button></form>
+      ${ADM.err ? `<div class="errline">${esc(ADM.err)}</div>` : ""}
+      <p class="note">Статус общего ИИ сейчас: ${sharedOn() ? `<b style="color:var(--good)">работает</b>` : `<b style="color:var(--amber)">${SHARED.st && SHARED.st.err ? "нет связи с прокси" : "выключен"}</b>`}</p></section>`;
+  const c = ADM.data.config, st = ADM.data.stats || {}, prov = ADM.prov || c.provider, P = PROVIDERS[prov] || {};
+  const tst = ADM.test ? `<div class="stack" style="gap:6px">${ADM.test.err ? `<div class="errline">${esc(ADM.test.err)}</div>` : ADM.test.results.map(r => `<div class="${r.ok ? "okline" : "errline"}"><span class="mono">${esc(r.key)}</span> · ${r.ok ? `работает, ${r.ms} мс` : esc(r.error)}</div>`).join("")}</div>` : "";
+  return head + `<div class="adm-grid">
+    <section class="panel stack adm-status ${ADM.data.on ? "on" : "off"}">
+      <div class="row"><div class="adm-orb" aria-hidden="true"></div><div class="grow"><div class="eyebrow" style="margin:0">${ADM.data.where === "cloudflare" ? "Cloudflare Worker" : "сервер БилетКарт"}</div><h2 style="margin:0">${ADM.data.on ? "Общий ИИ работает" : "Общий ИИ выключен"}</h2></div><button class="btn sm" data-act="adm-reload">Обновить</button></div>
+      <div class="kpis" style="margin:0">
+        <div class="kpi"><span>запросов сегодня</span><b>${st.requests || 0}</b></div>
+        <div class="kpi"><span>ошибок</span><b style="color:${st.errors ? "var(--bad)" : "inherit"}">${st.errors || 0}</b></div>
+        <div class="kpi"><span>ключей</span><b>${c.key_count}</b></div>
+        <div class="kpi"><span>лимит на человека</span><b>${c.daily_limit || "∞"}</b></div></div>
+      <div class="note">Провайдер: <b>${esc((PROVIDERS[c.provider] || {}).title || c.provider)}</b> · модель: <span class="mono">${esc(c.model || (PROVIDERS[c.provider] || {}).model || "—")}</span>${c.fallback_model ? ` · запасная: <span class="mono">${esc(c.fallback_model)}</span>` : ""}</div>
+      <div class="note">Последний удачный ответ: ${admTime(st.last_ok)}${st.last_error ? `<br>Последняя ошибка: <span style="color:var(--bad)">${esc(st.last_error)}</span>` : ""}</div>
+      ${c.from_env ? `<div class="note">Сейчас используется ключ из настроек ${ADM.data.where === "cloudflare" ? "воркера (AI_KEY)" : "сервера (.env или gemini_key.txt)"}. Ключ, сохранённый здесь, заменит его.</div>` : ""}
+      ${c.updated_at ? `<div class="note">Настройки менялись: ${admTime(c.updated_at)}</div>` : ""}
+    </section>
+    <section class="panel stack"><h2 style="margin:0">Настройки</h2>
+      <form id="admCfg" class="stack" autocomplete="off">
+        <label class="switch"><input type="checkbox" id="acOn" ${c.enabled ? "checked" : ""}> Общий ИИ включён для всех</label>
+        <div><label class="lbl" for="acProv">Провайдер</label><select id="acProv">${Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}" ${k === prov ? "selected" : ""}>${esc(p.title)}</option>`).join("")}</select></div>
+        ${prov === "custom" ? `<div><label class="lbl" for="acBase">Адрес API</label><input type="url" id="acBase" value="${esc(c.base_url || "")}" placeholder="https://.../v1"></div>` : ""}
+        <div class="row" style="align-items:flex-start"><div class="grow" style="min-width:160px"><label class="lbl" for="acModel">Модель</label><input type="text" id="acModel" value="${esc(prov === c.provider ? c.model : "")}" placeholder="${esc(P.model || "название модели")}"></div>
+          <div class="grow" style="min-width:160px"><label class="lbl" for="acFb">Запасная модель</label><input type="text" id="acFb" value="${esc(prov === c.provider ? c.fallback_model : "")}" placeholder="необязательно"></div></div>
+        <div><label class="lbl" for="acKeys">API-ключи (по одному в строке)</label><textarea id="acKeys" rows="3" class="mono" spellcheck="false" placeholder="${c.key_count ? "Сейчас: " + esc(c.keys.join(", ")) + ". Оставь пустым, чтобы не менять" : "Вставь ключ, например AIza…"}"></textarea>
+          <p class="note" style="margin-top:4px">Ключи хранятся на прокси и не уходят пользователям. Несколько ключей работают по очереди: если один упрётся в лимит, ответит следующий. ${KEY_HELP[prov] ? `Ключ: <a href="${KEY_HELP[prov][1]}" target="_blank" rel="noopener">${KEY_HELP[prov][0]}</a>` : ""}</p>
+          ${c.key_count ? `<label class="switch" style="font-size:13.5px;margin-top:4px"><input type="checkbox" id="acClear"> Удалить сохранённые ключи</label>` : ""}</div>
+        <div style="max-width:220px"><label class="lbl" for="acLim">Запросов в день на человека</label><input type="number" id="acLim" min="0" value="${c.daily_limit}"><p class="note" style="margin-top:4px">0 — без лимита</p></div>
+        <div><label class="lbl" for="acNote">Объявление для всех пользователей</label><textarea id="acNote" rows="2" maxlength="400" placeholder="Например: защита проекта 18 декабря, ИИ работает без ключа">${esc(c.notice || "")}</textarea></div>
+        <div class="row"><button class="btn pri" type="submit" ${ADM.busy ? "disabled" : ""}>${ADM.busy ? `<span class="spin"></span>` : ""}Сохранить</button><button class="btn ai" type="button" data-act="adm-test" ${ADM.testing ? "disabled" : ""}>${ADM.testing ? `<span class="spin"></span> Проверяю…` : "Проверить ключи"}</button></div>
+        ${ADM.err ? `<div class="errline">${esc(ADM.err)}</div>` : ""}${tst}
+      </form></section>
+    <section class="panel stack"><h2 style="margin:0">Ссылка для защиты</h2>
+      <p class="note" style="margin:0">Покажи QR-код на проекторе: слушатели откроют приложение на телефонах, и ИИ сразу заработает без ключа.</p>
+      <div class="qr-box" id="qrSite"><span class="muted"><span class="spin"></span> рисую QR…</span></div>
+      <div class="mono note" style="overflow-wrap:anywhere">${esc(siteUrl())}</div>
+      <div class="row"><button class="btn" data-act="copy-site">Скопировать ссылку</button><button class="btn ghost" data-act="qr-full">На весь экран</button></div></section>
+  </div>`;
+}
+function siteUrl() { return location.href.split("#")[0].split("?")[0]; }
+async function drawQR(el, text, cell = 5) {
+  if (!el) return;
+  try { await loadLib("qr"); const q = qrcode(0, "M"); q.addData(unescape(encodeURIComponent(text))); q.make(); el.innerHTML = q.createSvgTag({ cellSize: cell, margin: 3, scalable: true }); }
+  catch (e) { el.innerHTML = `<span class="warn">QR-код не построился: ${esc(e.message || "нет библиотеки")}</span>`; }
+}
+function afterAdmin() { if (ADM.data) drawQR($("#qrSite"), siteUrl()); else if (ADM.pw && !ADM.busy && !ADM.err && SHARED.avail) admLoad(ADM.pw); }
+function admForm() {
+  const g = id => $("#" + id);
+  const b = { enabled: g("acOn").checked, provider: g("acProv").value, model: g("acModel").value.trim(), fallback_model: g("acFb").value.trim(), daily_limit: parseInt(g("acLim").value, 10) || 0, notice: g("acNote").value.trim() };
+  if (g("acBase")) b.base_url = g("acBase").value.trim();
+  const k = g("acKeys").value.trim(); if (k) b.keys = k;
+  if (g("acClear") && g("acClear").checked) b.clear_keys = true;
+  return b;
+}
+Object.assign(ACT, {
+  "goto-admin": () => go("admin"),
+  "adm-out": () => { ADM.data = null; ADM.pw = ""; ADM.test = null; try { sessionStorage.removeItem("bk:adm"); } catch (e) { } render(); },
+  "adm-reload": () => admLoad(ADM.pw),
+  "adm-test": async () => {
+    const b = admForm(); ADM.testing = true; ADM.test = null; render();
+    try { ADM.test = await sharedFetch("POST", "/api/shared/admin/test", { provider: b.provider, model: b.model, base_url: b.base_url, keys: b.keys || "" }, { admin: ADM.pw }); }
+    catch (e) { ADM.test = { err: e.message || "Не получилось" }; }
+    ADM.testing = false; render();
+  },
+  "copy-site": () => navigator.clipboard.writeText(siteUrl()).then(() => toast("Ссылка скопирована")).catch(() => toast(siteUrl())),
+  "qr-full": () => { const m = openModal(`<div class="modal-h"><div><div class="eyebrow">БилетКарт</div><h2>Открой на телефоне</h2></div><button class="ib" data-act="close" aria-label="Закрыть">✕</button></div><div class="qr-box big" id="qrBig"></div><p class="mono note" style="text-align:center;overflow-wrap:anywhere">${esc(siteUrl())}</p>`); drawQR($("#qrBig", m), siteUrl(), 10); },
+});
+document.addEventListener("submit", async e => {
+  if (e.target.id === "admForm") { e.preventDefault(); const pw = $("#admPw").value; if (pw) admLoad(pw); }
+  if (e.target.id === "admCfg") {
+    e.preventDefault(); const b = admForm(); ADM.busy = true; ADM.err = ""; render();
+    try { ADM.data = await sharedFetch("POST", "/api/shared/admin/config", b, { admin: ADM.pw }); ADM.prov = null; toast("Настройки общего ИИ сохранены", "ai"); MEM_RESET_SHARED(); }
+    catch (er) { ADM.err = er.message || "Не получилось сохранить"; }
+    ADM.busy = false; render();
+  }
+});
+document.addEventListener("change", e => { if (e.target.id === "acProv") { ADM.prov = e.target.value; render(); } });
+function MEM_RESET_SHARED() { setTimeout(() => loadShared().then(() => { if (UI.view === "admin") render(); }), 300); }
+</script>
+<script>
 /* ============ запуск ============ */
 (async function boot() {
   let loaded = null;
   try { const raw = localStorage.getItem("biletkart:v1"); if (raw) loaded = JSON.parse(raw); } catch (e) { }
-  if (loaded && loaded.decks) { S = loaded; S.meta = Object.assign(defaultMeta(), S.meta || {}); S.meta.settings = Object.assign(defaultMeta().settings, S.meta.settings || {}); S.materials = S.materials || {}; _pristine = false; }
+  if (loaded && loaded.decks) { S = loaded; S.meta = Object.assign(defaultMeta(), S.meta || {}); S.meta.settings = Object.assign(defaultMeta().settings, S.meta.settings || {}); S.materials = S.materials || {}; S.quizzes = S.quizzes || {}; _pristine = false; }
   else S = makeDemo();
   CAP.tts = makeTTS(); CAP.dict = makeDict(); if (CAP.dict) wireDictation(CAP.dict);
+  applyTheme(LS.get("bk:theme", "dark"));
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => { if (LS.get("bk:theme", "dark") === "auto") setTheme("auto"); });
   updateSide();
   window.addEventListener("hashchange", route);
   await Promise.race([Promise.all([loadLib("marked"), loadLib("purify"), loadLib("hljs")]).catch(() => { }), new Promise(r => setTimeout(r, 4000))]);
@@ -2288,7 +3331,8 @@ document.addEventListener("submit", e => {
   route();
   loadLib("mathjax").catch(() => { });
   api("GET", "/api/config").then(c => { SERVER_OK.v = true; Object.assign(SERVER_CFG, c);
-    if (c.test_mode && !AICFG.key && !LS.get("bk:ai:auto", false)) { AICFG.useServer = true; LS.set("bk:ai", AICFG); LS.set("bk:ai:auto", true); AIDRAFT = null; updateSide(); } if (c.providers) for (const k in c.providers) PROVIDERS[k] = Object.assign(PROVIDERS[k] || {}, c.providers[k]); if (UI.view === "profile") render(); }).catch(() => { SERVER_OK.v = false; });
+    if (c.providers) for (const k in c.providers) PROVIDERS[k] = Object.assign(PROVIDERS[k] || {}, c.providers[k]); if (UI.view === "profile") render(); }).catch(() => { SERVER_OK.v = false; });
+  loadShared().then(() => { if (["profile", "admin"].includes(UI.view)) render(); });
   if (ACC) { await refreshMe(); if (isPro()) syncPull(); if (UI.view === "profile") render(); }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && isPro()) syncPull(); });
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !isNative()) navigator.serviceWorker.register("sw.js").catch(() => { });
