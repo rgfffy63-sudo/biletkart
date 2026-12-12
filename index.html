@@ -933,7 +933,8 @@ async function ai(prompt, o = {}) {
     : api("POST", "/api/ai", { provider: AICFG.provider, model: AICFG.model, key: AICFG.key, base_url: AICFG.base_url, prompt, images }, o.signal).then(j => j.text);
   let text;
   AISTAT.busy++; updateSide();
-  try {
+  // бесплатные ключи упираются в лимит запросов в минуту: ждём и пробуем ещё раз, а не бросаем работу
+  const once = async () => {
     if (serverAi()) {
       try { text = (await sharedFetch("POST", "/api/shared/ai", { prompt, images, max_tokens: o.maxTokens || 4000 }, { signal: o.signal })).text; }
       catch (e) {
@@ -945,6 +946,17 @@ async function ai(prompt, o = {}) {
       catch (e) {
         if (e && ["bad_key", "provider_limit", "no_balance", "provider_unreachable", "offline"].includes(e.code) && sharedOn() && AICFG.mode !== "own") { toast("Твой ключ не сработал, ответил общий ИИ", "ai"); text = (await sharedFetch("POST", "/api/shared/ai", { prompt, images }, { signal: o.signal })).text; }
         else throw e;
+      }
+    }
+  };
+  try {
+    for (let attempt = 0; ; attempt++) {
+      try { await once(); break; }
+      catch (e) {
+        if (!e || !["provider_limit", "rate_limited"].includes(e.code) || attempt >= 3) throw e;
+        const wait = [15, 30, 45][attempt];
+        toast(`Нейросеть перегружена, пробую снова через ${wait} с`, "ai");
+        await new Promise((res, rej) => { const t = setTimeout(res, wait * 1000); if (o.signal) o.signal.addEventListener("abort", () => { clearTimeout(t); rej({ code: "cancelled" }); }, { once: true }); });
       }
     }
     AISTAT.ok++; AISTAT.last = Date.now();
