@@ -1,7 +1,7 @@
 """
-БилетКарт: Claude на этом компьютере вместо API-ключа.
+Tiketto: Claude на этом компьютере вместо API-ключа.
 
-Программа принимает запросы сайта БилетКарт и передаёт их команде `claude` (Claude Code),
+Программа принимает запросы сайта Tiketto и передаёт их команде `claude` (Claude Code),
 в которой ты вошёл в свой аккаунт Claude Pro или Max. Ключ API не нужен.
 
 Запуск: 4_connect_claude.bat или  python claude_bridge.py
@@ -25,7 +25,7 @@ MODEL = os.environ.get("BRIDGE_MODEL", "haiku")   # haiku: самая быстр
 DAILY = int(os.environ.get("BRIDGE_DAILY", "200") or 200)
 TIMEOUT = 170
 MAX_BODY, MAX_PROMPT = 24 * 1024 * 1024, 300_000
-SYSTEM = ("Ты помогаешь студенту готовиться к экзамену в приложении БилетКарт. Выполняй задание из сообщения и "
+SYSTEM = ("Ты помогаешь студенту готовиться к экзамену в приложении Tiketto. Выполняй задание из сообщения и "
           "строго соблюдай формат ответа, который в нём описан. Не добавляй вступлений и пояснений от себя.")
 CODE_FILE = Path(os.environ.get("BRIDGE_CODE_FILE", str(Path(__file__).resolve().with_name("pair_code.txt"))))
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
@@ -162,7 +162,7 @@ def ask(prompt, images):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "BiletKartBridge"
+    server_version = "TikettoBridge"
     timeout = 60
 
     def log_message(self, *a):
@@ -260,7 +260,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
     except AttributeError:
         pass
-    print("\n  БилетКарт: подключение Claude\n")
+    print("\n  Tiketto: подключение Claude\n")
     if not find_claude():
         print("  Claude Code не найден. Открой PowerShell и вставь команду:\n\n      irm https://claude.ai/install.ps1 | iex\n\n  Потом набери claude, войди в аккаунт и запусти этот файл ещё раз.\n")
         return 1
