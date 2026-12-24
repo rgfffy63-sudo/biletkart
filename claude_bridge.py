@@ -19,7 +19,7 @@ from pathlib import Path
 
 HOST, PORT = "127.0.0.1", 8765                 # порт записан и в приложении (BRIDGE.port), менять вместе
 SITE = "https://rgfffy63-sudo.github.io/biletkart/"
-ALLOWED = {"https://rgfffy63-sudo.github.io", "http://localhost:8000", "http://127.0.0.1:8000"}
+ALLOWED = {"https://rgfffy63-sudo.github.io", "https://tiketto.example", "http://localhost:8000", "http://127.0.0.1:8000"}   # tiketto.example: приложение для Windows
 ALLOWED |= {o.strip().rstrip("/") for o in os.environ.get("BRIDGE_ORIGINS", "").split(",") if o.strip()}
 MODEL = os.environ.get("BRIDGE_MODEL", "haiku")   # haiku: самая быстрая модель, меньше всего расходует лимиты подписки
 DAILY = int(os.environ.get("BRIDGE_DAILY", "200") or 200)
