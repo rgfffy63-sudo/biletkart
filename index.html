@@ -2387,7 +2387,7 @@ function setPro() {
       <section class="plan-c p"><h3>Pro</h3><div class="pr">${pro ? `Активен до ${new Date(until).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}, ещё ${pl(days, "день", "дня", "дней")}` : p.price ? esc(p.price) : "По коду или пробный период"}</div><ul>${li(PRO_LIST())}</ul></section></div>
     ${acts ? `<div class="row">${acts}</div>` : ""}
     ${STANDALONE || ACC ? `<section class="panel stack"><form id="codeForm" autocomplete="off"><label class="lbl" for="proCode">Код доступа</label><div class="keyrow"><input type="text" id="proCode" placeholder="${STANDALONE ? "XXXX-XXXX" : "Код"}" spellcheck="false" autocapitalize="characters"><button class="btn ${acts ? "" : "pri"}" type="submit" ${PF.busy ? "disabled" : ""}>Активировать</button></div></form>
-      ${PF.proErr ? `<div class="errline">${esc(PF.proErr)}</div>` : ""}<p class="note">${p.contact ? `Код можно получить здесь: ${/^https?:\/\//i.test(p.contact) ? `<a href="${esc(p.contact)}" target="_blank" rel="noopener">${esc(p.contact.replace(/^https?:\/\//i, ""))}</a>` : esc(p.contact)}` : "Коды выдаёт владелец сайта."}${STANDALONE ? ". Pro действует в этом браузере." : ""}</p></section>` : ""}`;
+      ${PF.proErr ? `<div class="errline">${esc(PF.proErr)}</div>` : ""}<p class="note">${p.contact ? `Код можно получить здесь: ${/^https?:\/\//i.test(p.contact) ? `<a href="${esc(p.contact)}" target="_blank" rel="noopener">${esc(p.contact.replace(/^https?:\/\//i, ""))}</a>` : esc(p.contact)}` : "Коды выдаёт владелец сайта"}.${STANDALONE ? " Pro действует в этом браузере." : ""}</p></section>` : ""}`;
 }
 /* --- вид и голос --- */
 function setLook() {
